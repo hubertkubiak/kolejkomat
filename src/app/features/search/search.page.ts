@@ -1,0 +1,147 @@
+import { Component, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import {
+  ActionSheetController,
+  IonButton,
+  IonButtons,
+  IonChip,
+  IonContent,
+  IonHeader,
+  IonIcon,
+  IonItem,
+  IonLabel,
+  IonList,
+  IonSearchbar,
+  IonTitle,
+  IonToolbar,
+  ModalController,
+} from '@ionic/angular';
+import { BenefitsRepository } from '../../core/data/benefits.repository';
+import { RecentSearchesRepository, RecentSearch } from '../../core/data/recent-searches.repository';
+import { radiusLabel } from '../../core/data/results';
+import { SearchStore } from '../../core/data/search.store';
+import { SettingsService } from '../../core/data/settings.service';
+import { BenefitTarget, CHILD_AGE_LABELS, ChildAge } from '../../core/domain/models';
+import { Suggestion, synonymTarget, SynonymEntry } from '../../core/search/search-engine';
+import { normalizePl } from '../../core/util/text';
+import { LocationPickerComponent, LocationPickerResult } from '../../shared/location-picker.component';
+
+@Component({
+  selector: 'k-search',
+  imports: [IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonIcon, IonContent, IonSearchbar, IonList, IonItem, IonLabel, IonChip],
+  templateUrl: './search.page.html',
+  styleUrl: './search.page.scss',
+})
+export class SearchPage {
+  private readonly router = inject(Router);
+  private readonly modal = inject(ModalController);
+  private readonly actionSheet = inject(ActionSheetController);
+  private readonly benefits = inject(BenefitsRepository);
+  private readonly recentRepo = inject(RecentSearchesRepository);
+  private readonly settings = inject(SettingsService);
+  readonly store = inject(SearchStore);
+
+  readonly term = signal('');
+  readonly suggestions = signal<Suggestion[]>([]);
+  readonly showUrgentInfo = signal(false);
+  readonly recent = this.recentRepo.recent;
+
+  /** Tests NFZ does not publish in "Terminy leczenia" (checked against API v1.4 dictionary). */
+  readonly notPublishedHint = computed(() =>
+    /\b(usg|rtg|rentgen|mammograf|densytometr|holter|echo|ekg|spirometr|morfolog|badani[ae] krwi|cytolog)/.test(normalizePl(this.term()))
+      ? 'Badań takich jak USG, RTG, EKG czy mammografia NFZ nie publikuje w „Terminach leczenia”. Zwykle wykonuje się je w przychodni na zlecenie lekarza – zapytaj w rejestracji. Poniżej poradnie, które mogą Ci pomóc.'
+      : null,
+  );
+
+  readonly popular = computed(() => (this.benefits.ready() ? this.benefits.engine.popular(12) : []));
+  readonly locationLabel = computed(() => {
+    const loc = this.store.location();
+    if (!loc) return 'Cała Polska';
+    return this.store.radius() === 'country' ? 'Cała Polska' : `${loc.name} · ${radiusLabel(this.store.radius())}`;
+  });
+  readonly childLabel = computed(() => {
+    const c = this.store.child();
+    return c ? `Dla dziecka · ${CHILD_AGE_LABELS[c]}` : 'Dla dziecka';
+  });
+
+  onInput(value: string): void {
+    this.term.set(value);
+    // debounce (300 ms) is done by ion-searchbar; matching is local, no API call
+    this.suggestions.set(value.trim().length >= 2 ? this.benefits.engine.suggest(value, 8) : []);
+  }
+
+  submit(): void {
+    const first = this.suggestions()[0];
+    if (first) this.choose(first.target);
+  }
+
+  chooseSynonym(entry: SynonymEntry): void {
+    this.choose(synonymTarget(entry));
+  }
+
+  choose(target: BenefitTarget): void {
+    const query = this.store.buildQuery(target);
+    void this.store.run(query);
+    this.term.set('');
+    this.suggestions.set([]);
+    void this.router.navigate(['/results']);
+  }
+
+  openRecent(r: RecentSearch): void {
+    // keep the current location/radius, but restore what and for whom
+    this.store.urgent.set(r.query.urgent);
+    this.store.child.set(r.query.child);
+    this.choose(r.query.target);
+  }
+
+  removeRecent(r: RecentSearch, e: Event): void {
+    e.stopPropagation();
+    void this.recentRepo.remove(r.id);
+  }
+
+  toggleUrgent(): void {
+    this.store.urgent.update((v) => !v);
+    this.showUrgentInfo.set(this.store.urgent());
+  }
+
+  async toggleChild(): Promise<void> {
+    if (this.store.child()) {
+      this.store.child.set(null);
+      return;
+    }
+    const sheet = await this.actionSheet.create({
+      header: 'Wiek dziecka',
+      subHeader: 'Pokażemy poradnie dziecięce i miejsca przyjmujące dzieci w tym wieku.',
+      buttons: [
+        ...(Object.keys(CHILD_AGE_LABELS) as ChildAge[]).map((age) => ({
+          text: CHILD_AGE_LABELS[age],
+          handler: () => this.store.child.set(age),
+        })),
+        { text: 'Anuluj', role: 'cancel' },
+      ],
+    });
+    await sheet.present();
+  }
+
+  async pickLocation(): Promise<void> {
+    const m = await this.modal.create({
+      component: LocationPickerComponent,
+      componentProps: { initialRadius: this.store.radius() },
+    });
+    await m.present();
+    const { data, role } = await m.onWillDismiss<LocationPickerResult>();
+    if (role !== 'confirm' || !data) return;
+    this.store.locationOverride.set(null);
+    this.store.radiusOverride.set(null);
+    await this.settings.update({ location: data.location, radius: data.radius });
+  }
+
+  openSettings(): void {
+    void this.router.navigate(['/settings']);
+  }
+
+  recentLabel(r: RecentSearch): string {
+    const extra = [r.query.child ? 'dla dziecka' : null, r.query.urgent ? 'pilne' : null].filter(Boolean).join(', ');
+    return extra ? `${r.query.target.label} (${extra})` : r.query.target.label;
+  }
+}

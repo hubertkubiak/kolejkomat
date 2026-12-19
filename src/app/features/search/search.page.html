@@ -1,0 +1,109 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Kolejkomat</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openSettings()" aria-label="Ustawienia">
+        <ion-icon slot="icon-only" name="settings-outline" />
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="page-narrow">
+    <h1 class="hero">Gdzie najszybciej dostaniesz się do&nbsp;specjalisty na&nbsp;NFZ?</h1>
+
+    <form role="search" (submit)="$event.preventDefault(); submit()">
+      <ion-searchbar
+        class="big-search"
+        data-cy="search-input"
+        placeholder="Czego szukasz? np. okulista, rezonans, ortopeda"
+        [debounce]="300"
+        [value]="term()"
+        (ionInput)="onInput($any($event).detail.value ?? '')"
+        (ionClear)="onInput('')"
+        enterkeyhint="search"
+        aria-label="Czego szukasz?"
+        show-clear-button="focus"
+      />
+    </form>
+
+    @if (term().length >= 2) {
+      @if (notPublishedHint(); as hint) {
+        <div class="notice hint-box" role="note">
+          <ion-icon name="information-circle-outline" aria-hidden="true" color="primary" />
+          <span>{{ hint }}</span>
+        </div>
+      }
+      <ion-list class="suggestions k-card" lines="full" aria-label="Podpowiedzi" data-cy="suggestions">
+        @for (s of suggestions(); track s.key) {
+          <ion-item button (click)="choose(s.target)" [detail]="false">
+            <ion-icon slot="start" [name]="s.icon" aria-hidden="true" color="primary" />
+            <ion-label>
+              <h3>{{ s.label }}</h3>
+              <p class="official">{{ s.source === 'synonym' ? s.official : 'nazwa świadczenia w NFZ' }}</p>
+            </ion-label>
+          </ion-item>
+        } @empty {
+          <ion-item lines="none">
+            <ion-label class="ion-text-wrap">
+              <h3>Nic nie znaleziono</h3>
+              <p>Spróbuj innego słowa, np. nazwy specjalisty („okulista”) albo badania („rezonans”).</p>
+            </ion-label>
+          </ion-item>
+        }
+      </ion-list>
+    } @else {
+      <div class="chips" role="group" aria-label="Opcje wyszukiwania">
+        <ion-chip (click)="pickLocation()" class="chip-active" data-cy="location-chip">
+          <ion-icon name="location-outline" aria-hidden="true" />
+          <ion-label>{{ locationLabel() }}</ion-label>
+        </ion-chip>
+        <ion-chip [class.chip-active]="store.urgent()" (click)="toggleUrgent()" role="switch" [attr.aria-checked]="store.urgent()">
+          <ion-icon name="flash-outline" aria-hidden="true" />
+          <ion-label>Pilne</ion-label>
+        </ion-chip>
+        <ion-chip [class.chip-active]="!!store.child()" (click)="toggleChild()" role="switch" [attr.aria-checked]="!!store.child()">
+          <ion-icon name="happy-outline" aria-hidden="true" />
+          <ion-label>{{ childLabel() }}</ion-label>
+        </ion-chip>
+      </div>
+
+      @if (showUrgentInfo()) {
+        <div class="notice" role="note">
+          <ion-icon name="information-circle-outline" aria-hidden="true" color="primary" />
+          <span>Przypadek <strong>pilny</strong> wymaga oznaczenia „pilne” na skierowaniu przez lekarza. Bez tego zapisujesz się jako przypadek stabilny.</span>
+        </div>
+      }
+
+      <h2 class="section-title">Popularne</h2>
+      <div class="tiles">
+        @for (p of popular(); track p.id) {
+          <button type="button" class="tile k-card" (click)="chooseSynonym(p)" [attr.data-cy]="'tile-' + p.id">
+            <ion-icon [name]="p.icon ?? 'medkit-outline'" aria-hidden="true" />
+            <span>{{ p.label }}</span>
+          </button>
+        }
+      </div>
+
+      @if (recent().length) {
+        <h2 class="section-title">Ostatnie wyszukiwania</h2>
+        <ion-list class="k-card recent" lines="full">
+          @for (r of recent(); track r.id) {
+            <ion-item button (click)="openRecent(r)" [detail]="false">
+              <ion-icon slot="start" name="time-outline" aria-hidden="true" />
+              <ion-label class="ion-text-wrap">{{ recentLabel(r) }}</ion-label>
+              <ion-button slot="end" fill="clear" color="medium" (click)="removeRecent(r, $event)" [attr.aria-label]="'Usuń z ostatnich: ' + r.query.target.label">
+                <ion-icon slot="icon-only" name="close-outline" />
+              </ion-button>
+            </ion-item>
+          }
+        </ion-list>
+      }
+
+      <p class="disclaimer">
+        Dane: publiczne prognozy NFZ („Terminy leczenia”). Aplikacja jest nieoficjalna, nie umawia wizyt i nie jest poradą medyczną.
+      </p>
+    }
+  </div>
+</ion-content>
