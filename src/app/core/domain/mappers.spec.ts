@@ -1,37 +1,5 @@
-import { QueueDto } from '../api/nfz-dto';
+import { SAMPLE_QUEUE } from '../../../testing/fixtures';
 import { mapQueue, parseAgeRanges } from './mappers';
-
-export const SAMPLE_QUEUE: QueueDto = {
-  type: 'queue',
-  id: 'q1',
-  attributes: {
-    case: 1,
-    benefit: 'ODDZIAŁ KARDIOLOGICZNY',
-    'many-places': 'Y',
-    provider: 'SAMODZIELNY PUBLICZNY ZESPÓŁ ZAKŁADÓW OPIEKI ZDROWOTNEJ W OSTROWI MAZOWIECKIEJ',
-    place: 'ODDZIAŁ KARDIOLOGICZNY',
-    address: 'DUBOIS 68',
-    locality: 'OSTRÓW MAZOWIECKA',
-    county: 'OSTROWSKI',
-    phone: '29 746 37 24',
-    'information-phone': '29 746 37 22',
-    'registration-phone': '29 746 37 24',
-    'additional-phone': '',
-    website: 'WWW.SZPITALOSTROWMAZ.PL',
-    'benefits-for-children': 'Y',
-    'age-range': '---,---,---,16-18',
-    toilet: 'Y',
-    ramp: 'Y',
-    'car-park': '',
-    elevator: 'N',
-    'type-building': 2,
-    'public-transport-lines': '4;7',
-    latitude: null,
-    longitude: null,
-    statistics: { 'provider-data': { awaiting: 230, removed: 85, 'average-period': 34, update: '2026-11' }, 'computed-data': null },
-    dates: { applicable: true, pcus: '11 dni', 'date-situation-as-at': '2026-12-02' },
-  },
-};
 
 describe('mapQueue', () => {
   const q = mapQueue(SAMPLE_QUEUE);
