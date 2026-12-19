@@ -1,12 +1,23 @@
 {
   "name": "kolejkomat",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "test:ci": "ng test --watch=false",
+    "lint": "ng lint",
+    "e2e": "cypress run",
+    "e2e:open": "cypress open",
+    "e2e:ci": "start-server-and-test \"ng serve --port 4200\" http://localhost:4200 e2e",
+    "validate:synonyms": "node scripts/validate-synonyms.mjs",
+    "validate:synonyms:offline": "node scripts/validate-synonyms.mjs --offline",
+    "android:sync": "ng build && cap sync android",
+    "android:run": "npm run android:sync && cap run android",
+    "android:apk": "npm run android:sync && cd android && ./gradlew :app:assembleDebug",
+    "android:aab": "npm run android:sync && cd android && ./gradlew :app:bundleRelease"
   },
   "private": true,
   "packageManager": "npm@11.16.0",
@@ -41,12 +52,20 @@
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.0",
     "@capacitor/cli": "^9.2.0",
+    "@eslint/js": "^10.0.1",
     "@types/leaflet": "^1.9.23",
     "@types/leaflet.markercluster": "^1.5.6",
+    "angular-eslint": "22.8.0",
+    "cypress": "^16.6.0",
+    "eslint": "^10.14.0",
     "fake-indexeddb": "^6.2.9",
     "jsdom": "^31.0.0",
     "prettier": "^3.8.1",
+    "start-server-and-test": "^3.0.13",
     "typescript": "~6.0.2",
+    "typescript-eslint": "8.72.2",
     "vitest": "^5.0.0"
-  }
+  },
+  "description": "Kolejkomat — NFZ waiting times for Android (Angular + Ionic + Capacitor). Unofficial, no ads, no accounts.",
+  "license": "MIT"
 }

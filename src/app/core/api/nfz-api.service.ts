@@ -120,8 +120,9 @@ export class NfzApiService {
   async cached<T>(path: string, params: Params, ttlMs: number, opts: { force?: boolean } = {}): Promise<CachedResponse<T>> {
     const key = `http:${path}?${buildQuery(params)}`;
     const hit = await this.kv.get<CacheEntry<T>>(key);
-    if (hit && !opts.force && Date.now() - hit.ts < ttlMs) {
-      return { data: hit.data, fromCache: true, fetchedAt: hit.ts, offline: false };
+    const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+    if (hit && (isOffline || (!opts.force && Date.now() - hit.ts < ttlMs))) {
+      return { data: hit.data, fromCache: true, fetchedAt: hit.ts, offline: isOffline };
     }
     try {
       const data = await this.get<T>(path, params);

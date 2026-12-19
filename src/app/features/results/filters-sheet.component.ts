@@ -1,5 +1,5 @@
 import { Component, inject, signal, OnInit } from '@angular/core';
-import { IonButton, IonCheckbox, IonContent, IonItem, IonLabel, IonList, IonRange, IonToggle, ModalController } from '@ionic/angular';
+import { IonButton, IonCheckbox, IonContent, IonItem, IonList, IonRange, IonToggle, ModalController } from '@ionic/angular';
 import { AMENITY_LABELS, AmenityKey, ResultFilters } from '../../core/domain/models';
 import { EMPTY_FILTERS } from '../../core/data/search.store';
 

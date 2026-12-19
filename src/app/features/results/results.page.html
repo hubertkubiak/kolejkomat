@@ -122,7 +122,7 @@
 
   @if (view() === 'map') {
     <div class="map-wrap">
-      <k-results-map [results]="mapResults()" [center]="query()?.location?.coords ?? null" (select)="selected.set($event)" />
+      <k-results-map [results]="mapResults()" [center]="query()?.location?.coords ?? null" (pinSelect)="selected.set($event)" />
       @if (withoutCoords() > 0) {
         <div class="map-note" role="status">{{ withoutCoords() }} {{ withoutCoords() === 1 ? 'miejsce bez' : 'miejsc bez' }} współrzędnych – są na liście.</div>
       }

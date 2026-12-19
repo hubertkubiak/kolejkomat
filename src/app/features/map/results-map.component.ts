@@ -38,7 +38,7 @@ export class ResultsMapComponent implements AfterViewInit, OnDestroy {
   readonly zoom = input(11);
   /** Show the user's position marker at `center`. */
   readonly showMe = input(true);
-  readonly select = output<QueueResult>();
+  readonly pinSelect = output<QueueResult>();
 
   private readonly el = viewChild.required<ElementRef<HTMLDivElement>>('map');
   private L: L | null = null;
@@ -113,7 +113,7 @@ export class ResultsMapComponent implements AfterViewInit, OnDestroy {
         title: `${r.providerLabel}: ${r.wait.days !== null ? 'ok. ' + r.wait.label : r.wait.label}`,
         alt: r.providerLabel,
       });
-      m.on('click', () => this.select.emit(r));
+      m.on('click', () => this.pinSelect.emit(r));
       group.addLayer(m);
     }
     group.addTo(map);

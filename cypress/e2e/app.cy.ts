@@ -1,0 +1,84 @@
+/// <reference types="cypress" />
+
+describe('Kolejkomat', () => {
+  beforeEach(() => {
+    cy.stubNfz();
+  });
+
+  it('shows onboarding on first launch and can skip it', () => {
+    cy.visitApp('/', { onboarded: false });
+    cy.contains('Sprawdź, gdzie najszybciej dostaniesz się do specjalisty na NFZ');
+    cy.get('[data-cy=onboarding-skip]').click();
+    cy.url().should('include', '/tabs/search');
+    cy.contains('Popularne');
+  });
+
+  it('suggests MRI for "rezonans kolana" and "mri" (acceptance)', () => {
+    cy.visitApp('/tabs/search');
+    cy.get('[data-cy=search-input] input').type('rezonans kolana');
+    cy.get('[data-cy=suggestions] ion-item').first().should('contain', 'Rezonans magnetyczny (MRI)').and('contain', 'Rezonans magnetyczny');
+    cy.get('[data-cy=search-input] input').clear().type('mri');
+    cy.get('[data-cy=suggestions] ion-item').first().should('contain', 'Rezonans magnetyczny (MRI)');
+  });
+
+  it('finds an inflected form: "kardiologa" (acceptance)', () => {
+    cy.visitApp('/tabs/search');
+    cy.get('[data-cy=search-input] input').type('kardiologa');
+    cy.get('[data-cy=suggestions] ion-item').first().should('contain', 'Kardiolog');
+  });
+
+  it('shows results sorted by wait, filters radius, unreadable PCUS last (acceptance)', () => {
+    cy.visitApp('/tabs/search');
+    cy.get('[data-cy=tile-okulista]').click();
+    cy.url().should('include', '/results');
+    cy.wait('@queues');
+    cy.get('k-place-card').should('have.length', 3); // Kraków is outside 25 km
+    cy.get('k-place-card').eq(0).should('contain', 'Centrum Medyczne Zdrowie').and('contain', '11');
+    cy.get('k-place-card').eq(1).should('contain', 'sp. z o.o.');
+    cy.get('k-place-card').eq(2).should('contain', 'brak danych');
+    cy.get('[data-cy=results-subtitle]').should('contain', '3 miejsca').and('contain', 'Warszawa · 25 km');
+  });
+
+  it('opens place details with stats in plain language', () => {
+    cy.visitApp('/tabs/search');
+    cy.get('[data-cy=tile-okulista]').click();
+    cy.get('k-place-card').first().find('button.main').click();
+    cy.url().should('include', '/place/q-fast');
+    cy.contains('Prognoza NFZ: ok. 11 dni');
+    cy.contains('W kolejce czeka 230 osób.');
+    cy.contains('W listopadzie przyjęto 85 osób.');
+    cy.contains('orientacyjnie');
+    cy.contains('+48 22 880 90 80');
+  });
+
+  it('adds a favourite and lists it in Ulubione', () => {
+    cy.visitApp('/tabs/search');
+    cy.get('[data-cy=tile-okulista]').click();
+    cy.get('k-place-card').first().find('button.main').click();
+    cy.get('[data-cy=favorite]').click();
+    cy.visit('/tabs/favorites');
+    cy.contains('Centrum Medyczne Zdrowie');
+  });
+
+  it('watches a search', () => {
+    cy.visitApp('/tabs/search');
+    cy.get('[data-cy=tile-okulista]').click();
+    cy.get('[data-cy=watch-search]').click();
+    cy.contains('Obserwujesz to wyszukiwanie');
+    cy.visit('/tabs/watches');
+    cy.get('[data-cy=watch-item]').should('have.length', 1).and('contain', 'Okulista');
+  });
+
+  it('shows last results from memory when offline (acceptance)', () => {
+    cy.visitApp('/tabs/search');
+    cy.get('[data-cy=tile-okulista]').click();
+    cy.get('k-place-card').should('have.length', 3);
+    cy.window().then((win) => {
+      Object.defineProperty(win.navigator, 'onLine', { configurable: true, get: () => false });
+    });
+    cy.get('ion-back-button').click();
+    cy.get('[data-cy=tile-okulista]').click();
+    cy.get('[data-cy=offline-notice]').should('contain', 'Dane z pamięci');
+    cy.get('k-place-card').should('have.length', 3);
+  });
+});
