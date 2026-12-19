@@ -65,7 +65,7 @@ jobs:
             echo "::error title=npm ci failed::$(grep -v "^npm warn" "$RUNNER_TEMP/npm-ci.log" | head -c 1500 | tr '\n' ' ')"
             exit 1
           }
-      - uses: cypress-io/github-action@v6
+      - uses: cypress-io/github-action@v7
         env:
           CYPRESS_BASE_URL: http://127.0.0.1:4200
         with:

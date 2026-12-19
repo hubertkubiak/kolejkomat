@@ -11,7 +11,7 @@
     "lint": "ng lint",
     "e2e": "cypress run",
     "e2e:open": "cypress open",
-    "e2e:ci": "start-server-and-test \"ng serve --port 4200\" http://localhost:4200 e2e",
+    "e2e:ci": "start-server-and-test \"ng serve --host 127.0.0.1 --port 4200\" http://127.0.0.1:4200 e2e",
     "validate:synonyms": "node scripts/validate-synonyms.mjs",
     "validate:synonyms:offline": "node scripts/validate-synonyms.mjs --offline",
     "android:sync": "ng build && cap sync android",
