@@ -15,6 +15,8 @@ export interface AppSettings {
   largeText: boolean;
   /** Debug tools (simulate drops) — toggled by tapping the version 7 times. */
   debug: boolean;
+  /** Watched search shown on the Android home-screen widget. */
+  widgetWatchId: string | null;
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
@@ -26,6 +28,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'system',
   largeText: false,
   debug: false,
+  widgetWatchId: null,
 };
 
 const KEY = 'settings.v1';

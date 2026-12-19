@@ -23,6 +23,8 @@ import { BackgroundSyncService } from '../../core/notifications/background-sync.
 import { deltaDays } from '../../core/notifications/compare';
 import { WatchCheckerService } from '../../core/notifications/watch-checker.service';
 import { parsePcus } from '../../core/util/pcus';
+import { WidgetService } from '../../core/platform/widget.service';
+import { Capacitor } from '@capacitor/core';
 import { EmptyStateComponent } from '../../shared/empty-state.component';
 import { WaitBadgeComponent } from '../../shared/wait-badge.component';
 
@@ -41,6 +43,8 @@ export class WatchesPage {
   private readonly toast = inject(ToastController);
   readonly checker = inject(WatchCheckerService);
   readonly settings = inject(SettingsService);
+  readonly widget = inject(WidgetService);
+  readonly native = Capacitor.isNativePlatform();
 
   readonly searches = this.repo.searches;
   readonly places = this.repo.places;
@@ -119,6 +123,17 @@ export class WatchesPage {
   async simulatePlace(p: WatchedPlace, e: Event): Promise<void> {
     e.stopPropagation();
     await this.checker.simulatePlaceDrop(p);
+  }
+
+  isOnWidget(w: WatchedSearch): boolean {
+    return this.widget.selected()?.id === w.id;
+  }
+
+  async showOnWidget(w: WatchedSearch, e: Event): Promise<void> {
+    e.stopPropagation();
+    await this.widget.choose(w.id);
+    const t = await this.toast.create({ message: 'To wyszukiwanie będzie widoczne na widżecie ekranu głównego.', duration: 2500 });
+    await t.present();
   }
 
   goSearch(): void {

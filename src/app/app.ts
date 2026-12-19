@@ -1,4 +1,5 @@
 import { Component, effect, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { App as CapApp } from '@capacitor/app';
 import { IonApp, IonRouterOutlet } from '@ionic/angular';
 import { AppointmentsRepository } from './core/data/appointments.repository';
@@ -9,6 +10,7 @@ import { SettingsService } from './core/data/settings.service';
 import { WatchesRepository } from './core/data/watches.repository';
 import { NotificationsService } from './core/notifications/notifications.service';
 import { WatchCheckerService } from './core/notifications/watch-checker.service';
+import { WidgetService } from './core/platform/widget.service';
 import { registerIcons } from './icons';
 
 registerIcons();
@@ -31,6 +33,8 @@ export class App {
   private readonly appointments = inject(AppointmentsRepository);
   private readonly notifications = inject(NotificationsService);
   private readonly checker = inject(WatchCheckerService);
+  private readonly widget = inject(WidgetService);
+  private readonly router = inject(Router);
   private readonly media = window.matchMedia?.('(prefers-color-scheme: dark)');
 
   constructor() {
@@ -46,6 +50,11 @@ export class App {
         document.documentElement.classList.toggle('ion-palette-dark', this.media.matches);
       }
     });
+    // Keep the home-screen widget in sync with the watched searches.
+    effect(() => {
+      this.watches.searches();
+      void this.widget.publish();
+    });
     void this.init();
   }
 
@@ -56,6 +65,11 @@ export class App {
     void this.notifications.init();
     // Check watched searches/places on every start and when returning to the app.
     void this.checker.checkIfDue();
+    // Deep links from the widget: kolejkomat://open/<route>
+    void CapApp.addListener('appUrlOpen', ({ url }) => {
+      const m = url.match(/^kolejkomat:\/\/open(\/.*)?$/);
+      if (m) void this.router.navigateByUrl(m[1] || '/tabs/watches');
+    }).catch(() => undefined);
     void CapApp.addListener('appStateChange', ({ isActive }) => {
       if (isActive) void this.checker.checkIfDue();
     }).catch(() => undefined);

@@ -89,6 +89,12 @@
               @if (w.last?.placeName) {
                 <button type="button" class="best" (click)="openBest(w, $event)">Najszybciej: {{ w.last!.placeName }}</button>
               }
+              @if (native && searches().length > 1) {
+                <ion-button size="small" fill="clear" (click)="showOnWidget(w, $event)" [disabled]="isOnWidget(w)">
+                  <ion-icon slot="start" name="phone-portrait-outline" aria-hidden="true" />
+                  {{ isOnWidget(w) ? 'Na widżecie' : 'Pokaż na widżecie' }}
+                </ion-button>
+              }
               @if (debug()) {
                 <ion-button size="small" fill="outline" color="medium" (click)="simulate(w, $event)" data-cy="simulate-drop">Debug: symuluj spadek</ion-button>
               }
