@@ -133,7 +133,7 @@ export class SearchEngine {
       });
     }
     out.sort((a, b) => b.score - a.score);
-    out.forEach((s) => s.target.benefits.forEach((b) => covered.add(b)));
+    out.forEach((s) => [...s.target.benefits, ...(s.target.kidsBenefits ?? [])].forEach((b) => covered.add(b)));
 
     // Raw dictionary: substring hits are strong, fuzzy hits weaker.
     const dictHits = new Map<string, number>();

@@ -1,0 +1,10 @@
+{
+  "/nfz-api": {
+    "target": "https://apinfz.nfz.gov.pl/app-itl-api-pcus",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": { "^/nfz-api": "" },
+    "headers": { "User-Agent": "Kolejkomat-dev/1.0 (unofficial NFZ waiting times app)" },
+    "logLevel": "warn"
+  }
+}

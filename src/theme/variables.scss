@@ -1,0 +1,154 @@
+// Kolejkomat palette — calm, trustworthy, "public but pretty".
+// Deep sea-teal primary, warm white background, coral accent for main actions.
+// Wait colours always come with text; they are never the only carrier of meaning.
+
+html:root {
+  --ion-font-family: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --ion-color-primary: #0f4c5c;
+  --ion-color-primary-rgb: 15, 76, 92;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #0d4351;
+  --ion-color-primary-tint: #275e6c;
+
+  --ion-color-secondary: #3a7d8c;
+  --ion-color-secondary-rgb: 58, 125, 140;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #336e7b;
+  --ion-color-secondary-tint: #4e8a98;
+
+  // coral accent (CTA: "Zadzwoń")
+  --ion-color-tertiary: #c4492f;
+  --ion-color-tertiary-rgb: 196, 73, 47;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #ac4029;
+  --ion-color-tertiary-tint: #ca5b44;
+
+  --ion-color-success: #2e7d4f;
+  --ion-color-success-rgb: 46, 125, 79;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #286e46;
+  --ion-color-success-tint: #438a61;
+
+  --ion-color-warning: #b7791f;
+  --ion-color-warning-rgb: 183, 121, 31;
+  --ion-color-warning-contrast: #ffffff;
+  --ion-color-warning-contrast-rgb: 255, 255, 255;
+  --ion-color-warning-shade: #a16a1b;
+  --ion-color-warning-tint: #be8635;
+
+  --ion-color-danger: #b3261e;
+  --ion-color-danger-rgb: 179, 38, 30;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #9e211a;
+  --ion-color-danger-tint: #bb3c35;
+
+  --ion-color-medium: #5f6b70;
+  --ion-color-medium-rgb: 95, 107, 112;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #545e63;
+  --ion-color-medium-tint: #6f7a7e;
+
+  --ion-background-color: #fbf8f4;
+  --ion-background-color-rgb: 251, 248, 244;
+  --ion-text-color: #1b2629;
+  --ion-text-color-rgb: 27, 38, 41;
+  --ion-toolbar-background: #fbf8f4;
+  --ion-tab-bar-background: #ffffff;
+  --ion-item-background: transparent;
+  --ion-card-background: #ffffff;
+
+  // app tokens
+  --k-surface: #ffffff;
+  --k-surface-2: #f3eee7;
+  --k-border: #e6dfd5;
+  --k-muted: #5f6b70;
+  --k-shadow: 0 1px 2px rgba(15, 40, 50, 0.06), 0 4px 14px rgba(15, 40, 50, 0.06);
+  --k-radius: 18px;
+
+  --k-wait-short: #2e7d4f;
+  --k-wait-medium: #b88a00;
+  --k-wait-long: #d2691e;
+  --k-wait-very-long: #b3261e;
+  --k-wait-unknown: #8a9599;
+
+  --k-wait-short-bg: #e4f2e9;
+  --k-wait-medium-bg: #faf1d2;
+  --k-wait-long-bg: #fbe6d4;
+  --k-wait-very-long-bg: #f8dedb;
+  --k-wait-unknown-bg: #eceff0;
+}
+
+// Dark theme: tuned, not just inverted. Ionic's class palette is imported in styles.scss.
+html:root.ion-palette-dark {
+  --ion-color-primary: #7cc4d3;
+  --ion-color-primary-rgb: 124, 196, 211;
+  --ion-color-primary-contrast: #062229;
+  --ion-color-primary-contrast-rgb: 6, 34, 41;
+  --ion-color-primary-shade: #6dacba;
+  --ion-color-primary-tint: #89cad7;
+
+  --ion-color-secondary: #9ccfd9;
+  --ion-color-secondary-rgb: 156, 207, 217;
+  --ion-color-secondary-contrast: #062229;
+  --ion-color-secondary-contrast-rgb: 6, 34, 41;
+  --ion-color-secondary-shade: #89b6bf;
+  --ion-color-secondary-tint: #a6d4dd;
+
+  --ion-color-tertiary: #f2937c;
+  --ion-color-tertiary-rgb: 242, 147, 124;
+  --ion-color-tertiary-contrast: #2a0d06;
+  --ion-color-tertiary-contrast-rgb: 42, 13, 6;
+  --ion-color-tertiary-shade: #d5816d;
+  --ion-color-tertiary-tint: #f39e89;
+
+  --ion-color-success: #7ccf9c;
+  --ion-color-success-rgb: 124, 207, 156;
+  --ion-color-success-contrast: #06210f;
+  --ion-color-success-contrast-rgb: 6, 33, 15;
+  --ion-color-success-shade: #6db689;
+  --ion-color-success-tint: #89d4a6;
+
+  --ion-color-danger: #f2a49e;
+  --ion-color-danger-rgb: 242, 164, 158;
+  --ion-color-danger-contrast: #2a0806;
+  --ion-color-danger-contrast-rgb: 42, 8, 6;
+
+  --ion-color-medium: #a3b0b4;
+  --ion-color-medium-rgb: 163, 176, 180;
+  --ion-color-medium-contrast: #0b1417;
+  --ion-color-medium-contrast-rgb: 11, 20, 23;
+
+  --ion-background-color: #0d171a;
+  --ion-background-color-rgb: 13, 23, 26;
+  --ion-text-color: #e8eef0;
+  --ion-text-color-rgb: 232, 238, 240;
+  --ion-toolbar-background: #0d171a;
+  --ion-tab-bar-background: #12201f;
+  --ion-card-background: #15242a;
+  --ion-item-background: transparent;
+
+  --k-surface: #15242a;
+  --k-surface-2: #1b2e35;
+  --k-border: #24393f;
+  --k-muted: #a3b0b4;
+  --k-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+
+  --k-wait-short: #7ccf9c;
+  --k-wait-medium: #e8c766;
+  --k-wait-long: #f0a76a;
+  --k-wait-very-long: #f2a49e;
+  --k-wait-unknown: #8a9a9f;
+
+  --k-wait-short-bg: #15352a;
+  --k-wait-medium-bg: #393014;
+  --k-wait-long-bg: #3d2817;
+  --k-wait-very-long-bg: #3e1e1c;
+  --k-wait-unknown-bg: #22323a;
+}
