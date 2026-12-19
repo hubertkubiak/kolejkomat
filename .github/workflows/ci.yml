@@ -66,10 +66,12 @@ jobs:
             exit 1
           }
       - uses: cypress-io/github-action@v6
+        env:
+          CYPRESS_BASE_URL: http://127.0.0.1:4200
         with:
           install: false
-          start: npx ng serve --port 4200
-          wait-on: 'http://localhost:4200'
+          start: npx ng serve --host 127.0.0.1 --port 4200
+          wait-on: 'http://127.0.0.1:4200'
           wait-on-timeout: 180
       - uses: actions/upload-artifact@v5
         if: failure()
@@ -89,12 +91,12 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
           cache: gradle
-      - uses: android-actions/setup-android@v3
+      # ubuntu-latest ships the Android SDK (ANDROID_HOME); AGP downloads missing platforms itself
       - name: npm ci
         shell: bash
         run: |
