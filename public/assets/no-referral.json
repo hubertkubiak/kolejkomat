@@ -1,0 +1,18 @@
+{
+  "_comment": "Specjaliści dostępni bez skierowania (stan wiedzy przy tworzeniu aplikacji). PRZED PUBLIKACJĄ zweryfikować z nfz.gov.pl.",
+  "verifiedAt": null,
+  "items": [
+    { "label": "Ginekolog i położnik", "benefits": ["PORADNIA GINEKOLOGICZNA", "PORADNIA POŁOŻNICZO-GINEKOLOGICZNA", "PORADNIA GINEKOLOGICZNA DLA DZIEWCZĄT", "PORADNIA PATOLOGII CIĄŻY"] },
+    { "label": "Dentysta", "benefits": ["PORADNIA STOMATOLOGICZNA", "PORADNIA STOMATOLOGICZNA DLA DZIECI"] },
+    { "label": "Onkolog", "benefits": ["ŚWIADCZENIA Z ZAKRESU ONKOLOGII"] },
+    { "label": "Psychiatra", "benefits": ["PORADNIA ZDROWIA PSYCHICZNEGO", "PORADNIA ZDROWIA PSYCHICZNEGO DLA DZIECI"] },
+    { "label": "Wenerolog", "benefits": ["PORADNIA WENEROLOGICZNA"] },
+    { "label": "Leczenie uzależnień (dla osób uzależnionych i ich bliskich)", "benefits": ["PORADNIA LECZENIA UZALEŻNIEŃ", "PORADNIA TERAPII UZALEŻNIENIA OD ALKOHOLU I WSPÓŁUZALEŻNIENIA", "PORADNIA TERAPII UZALEŻNIENIA OD SUBSTANCJI PSYCHOAKTYWNYCH"] },
+    { "label": "Leczenie HIV/AIDS", "benefits": ["PORADNIA PROFILAKTYCZNO-LECZNICZA (HIV/AIDS)"] }
+  ],
+  "groups": [
+    "Inwalidzi wojenni i wojskowi, kombatanci, osoby represjonowane",
+    "Cywilne niewidome ofiary działań wojennych",
+    "Weterani poszkodowani w misjach poza granicami kraju"
+  ]
+}

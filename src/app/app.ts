@@ -1,11 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-root',
-  styleUrl: './app.scss',
-  templateUrl: './app.html',
+  template: '',
 })
-export class App {
-  protected readonly title = signal('kolejkomat');
-}
+export class App {}

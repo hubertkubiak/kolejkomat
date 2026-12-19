@@ -1,0 +1,2412 @@
+[
+  {
+    "label": "Okulista",
+    "phrases": [
+      "okulista",
+      "okulistka",
+      "lekarz od oczu",
+      "oczy",
+      "oko",
+      "wzrok",
+      "poradnia okulistyczna",
+      "okulistyka",
+      "badanie wzroku",
+      "okularowe"
+    ],
+    "benefits": [
+      "ŚWIADCZENIA Z ZAKRESU OKULISTYKI"
+    ],
+    "category": "specjalista",
+    "icon": "eye-outline",
+    "popular": 1
+  },
+  {
+    "label": "Ortopeda",
+    "phrases": [
+      "ortopeda",
+      "ortopedia",
+      "kości",
+      "kosci",
+      "stawy",
+      "kolano",
+      "bark",
+      "kręgosłup",
+      "traumatolog",
+      "uraz",
+      "złamanie",
+      "poradnia ortopedyczna"
+    ],
+    "benefits": [
+      "ŚWIADCZENIA Z ZAKRESU ORTOPEDII I TRAUMATOLOGII NARZĄDU RUCHU"
+    ],
+    "category": "specjalista",
+    "icon": "body-outline",
+    "popular": 2
+  },
+  {
+    "label": "Neurolog",
+    "phrases": [
+      "neurolog",
+      "neurologia",
+      "nerwy",
+      "migrena",
+      "bóle głowy",
+      "padaczka",
+      "drętwienie",
+      "poradnia neurologiczna",
+      "udar"
+    ],
+    "benefits": [
+      "ŚWIADCZENIA Z ZAKRESU NEUROLOGII"
+    ],
+    "category": "specjalista",
+    "icon": "pulse-outline",
+    "popular": 3
+  },
+  {
+    "label": "Endokrynolog",
+    "phrases": [
+      "endokrynolog",
+      "endokrynologia",
+      "tarczyca",
+      "hormony",
+      "hashimoto",
+      "niedoczynność tarczycy",
+      "nadczynność tarczycy",
+      "poradnia endokrynologiczna"
+    ],
+    "benefits": [
+      "ŚWIADCZENIA Z ZAKRESU ENDOKRYNOLOGII"
+    ],
+    "category": "specjalista",
+    "icon": "flask-outline",
+    "popular": 4
+  },
+  {
+    "label": "Kardiologia (oddział)",
+    "phrases": [
+      "kardiolog",
+      "kardiologia",
+      "serce",
+      "lekarz od serca",
+      "poradnia kardiologiczna",
+      "arytmia",
+      "zawał"
+    ],
+    "benefits": [
+      "ODDZIAŁ KARDIOLOGICZNY"
+    ],
+    "kidsBenefits": [
+      "ODDZIAŁ KARDIOLOGICZNY DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "heart-outline",
+    "popular": 5
+  },
+  {
+    "label": "Dermatolog",
+    "phrases": [
+      "dermatolog",
+      "dermatologia",
+      "skóra",
+      "skora",
+      "znamiona",
+      "pieprzyki",
+      "trądzik",
+      "łuszczyca",
+      "wysypka",
+      "poradnia dermatologiczna"
+    ],
+    "benefits": [
+      "PORADNIA DERMATOLOGICZNA"
+    ],
+    "kidsBenefits": [
+      "PORADNIA DERMATOLOGICZNA DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "hand-left-outline",
+    "popular": 6
+  },
+  {
+    "label": "Rezonans magnetyczny (MRI)",
+    "phrases": [
+      "rezonans",
+      "mri",
+      "rm",
+      "mr",
+      "rezonans kolana",
+      "rezonans głowy",
+      "rezonans kręgosłupa",
+      "rezonans mózgu",
+      "rezonans barku",
+      "rezonans biodra",
+      "rezonans brzucha",
+      "rezonans magnetyczny"
+    ],
+    "benefits": [
+      "REZONANS MAGNETYCZNY"
+    ],
+    "category": "badanie",
+    "icon": "scan-outline",
+    "popular": 7
+  },
+  {
+    "label": "Tomografia komputerowa (TK)",
+    "phrases": [
+      "tomografia",
+      "tk",
+      "ct",
+      "tomograf",
+      "tomografia głowy",
+      "tomografia klatki piersiowej",
+      "tomografia brzucha",
+      "tomografia komputerowa"
+    ],
+    "benefits": [
+      "TOMOGRAFIA KOMPUTEROWA"
+    ],
+    "category": "badanie",
+    "icon": "aperture-outline",
+    "popular": 8
+  },
+  {
+    "label": "Laryngolog",
+    "phrases": [
+      "laryngolog",
+      "otolaryngolog",
+      "laryngologia",
+      "ucho",
+      "uszy",
+      "nos",
+      "gardło",
+      "zatoki",
+      "lekarz od uszu",
+      "poradnia laryngologiczna",
+      "chrapanie"
+    ],
+    "benefits": [
+      "ŚWIADCZENIA Z ZAKRESU OTOLARYNGOLOGII"
+    ],
+    "category": "specjalista",
+    "icon": "ear-outline",
+    "popular": 9
+  },
+  {
+    "label": "Gastroskopia",
+    "phrases": [
+      "gastroskopia",
+      "gastro",
+      "endoskopia żołądka",
+      "badanie żołądka",
+      "wziernikowanie żołądka"
+    ],
+    "benefits": [
+      "GASTROSKOPIA"
+    ],
+    "category": "badanie",
+    "icon": "search-outline",
+    "popular": 10
+  },
+  {
+    "label": "Operacja zaćmy",
+    "phrases": [
+      "zaćma",
+      "zacma",
+      "katarakta",
+      "operacja zaćmy",
+      "wymiana soczewki",
+      "soczewka"
+    ],
+    "benefits": [
+      "ZABIEGI W ZAKRESIE SOCZEWKI (ZAĆMA)"
+    ],
+    "category": "zabieg",
+    "icon": "eye-off-outline",
+    "popular": 11
+  },
+  {
+    "label": "Fizjoterapia",
+    "phrases": [
+      "fizjoterapia",
+      "fizjoterapeuta",
+      "rehabilitacja",
+      "rehabilitant",
+      "zabiegi rehabilitacyjne",
+      "ćwiczenia",
+      "fizykoterapia",
+      "rehabilitacja ambulatoryjna"
+    ],
+    "benefits": [
+      "FIZJOTERAPIA AMBULATORYJNA"
+    ],
+    "category": "rehabilitacja",
+    "icon": "fitness-outline",
+    "popular": 12
+  },
+  {
+    "label": "Kolonoskopia",
+    "phrases": [
+      "kolonoskopia",
+      "endoskopia jelita",
+      "badanie jelita grubego",
+      "jelito grube",
+      "kolonoskopia w znieczuleniu"
+    ],
+    "benefits": [
+      "KOLONOSKOPIA"
+    ],
+    "category": "badanie",
+    "icon": "search-circle-outline"
+  },
+  {
+    "label": "Urolog",
+    "phrases": [
+      "urolog",
+      "urologia",
+      "prostata",
+      "kamica nerkowa",
+      "pęcherz",
+      "kamienie nerkowe",
+      "poradnia urologiczna"
+    ],
+    "benefits": [
+      "ŚWIADCZENIA Z ZAKRESU UROLOGII"
+    ],
+    "category": "specjalista",
+    "icon": "male-outline"
+  },
+  {
+    "label": "Ginekolog",
+    "phrases": [
+      "ginekolog",
+      "ginekologia",
+      "ginekolożka",
+      "lekarz kobiecy",
+      "cytologia",
+      "poradnia ginekologiczna",
+      "poradnia kobieca"
+    ],
+    "benefits": [
+      "PORADNIA GINEKOLOGICZNA",
+      "PORADNIA POŁOŻNICZO-GINEKOLOGICZNA"
+    ],
+    "category": "specjalista",
+    "icon": "female-outline"
+  },
+  {
+    "label": "Ginekolog dla dziewcząt",
+    "phrases": [
+      "ginekolog dla dziewczyn",
+      "ginekolog dziecięcy",
+      "ginekologia dziecięca",
+      "ginekolog dla nastolatek"
+    ],
+    "benefits": [
+      "PORADNIA GINEKOLOGICZNA DLA DZIEWCZĄT"
+    ],
+    "category": "specjalista",
+    "icon": "female-outline"
+  },
+  {
+    "label": "Patologia ciąży",
+    "phrases": [
+      "ciąża",
+      "ciaza",
+      "patologia ciąży",
+      "ciąża zagrożona",
+      "ciąża wysokiego ryzyka"
+    ],
+    "benefits": [
+      "PORADNIA PATOLOGII CIĄŻY"
+    ],
+    "category": "specjalista",
+    "icon": "female-outline"
+  },
+  {
+    "label": "Gastrolog",
+    "phrases": [
+      "gastrolog",
+      "gastroenterolog",
+      "gastroenterologia",
+      "żołądek",
+      "jelita",
+      "refluks",
+      "trzustka",
+      "poradnia gastroenterologiczna",
+      "zgaga"
+    ],
+    "benefits": [
+      "ŚWIADCZENIA Z ZAKRESU GASTROENTEROLOGII"
+    ],
+    "category": "specjalista",
+    "icon": "nutrition-outline"
+  },
+  {
+    "label": "Hepatolog",
+    "phrases": [
+      "hepatolog",
+      "hepatologia",
+      "wątroba",
+      "watroba",
+      "stłuszczenie wątroby"
+    ],
+    "benefits": [
+      "PORADNIA HEPATOLOGICZNA"
+    ],
+    "kidsBenefits": [
+      "PORADNIA HEPATOLOGICZNA DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "nutrition-outline"
+  },
+  {
+    "label": "Reumatolog",
+    "phrases": [
+      "reumatolog",
+      "reumatologia",
+      "reumatyzm",
+      "rzs",
+      "reumatoidalne zapalenie stawów",
+      "bóle stawów",
+      "toczeń",
+      "poradnia reumatologiczna",
+      "dna moczanowa"
+    ],
+    "benefits": [
+      "PORADNIA REUMATOLOGICZNA"
+    ],
+    "kidsBenefits": [
+      "PORADNIA REUMATOLOGICZNA DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "hand-right-outline"
+  },
+  {
+    "label": "Alergolog",
+    "phrases": [
+      "alergolog",
+      "alergologia",
+      "alergia",
+      "uczulenie",
+      "odczulanie",
+      "katar sienny",
+      "testy alergiczne",
+      "poradnia alergologiczna"
+    ],
+    "benefits": [
+      "PORADNIA ALERGOLOGICZNA"
+    ],
+    "kidsBenefits": [
+      "PORADNIA ALERGOLOGICZNA DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "flower-outline"
+  },
+  {
+    "label": "Pulmonolog",
+    "phrases": [
+      "pulmonolog",
+      "pulmonologia",
+      "płuca",
+      "pluca",
+      "kaszel",
+      "pochp",
+      "astma",
+      "gruźlica",
+      "duszność",
+      "choroby płuc",
+      "poradnia pulmonologiczna"
+    ],
+    "benefits": [
+      "ŚWIADCZENIA Z ZAKRESU GRUŹLICY I CHORÓB PŁUC"
+    ],
+    "category": "specjalista",
+    "icon": "cloud-outline"
+  },
+  {
+    "label": "Psychiatra",
+    "phrases": [
+      "psychiatra",
+      "psychiatria",
+      "depresja",
+      "zdrowie psychiczne",
+      "stany lękowe",
+      "poradnia zdrowia psychicznego",
+      "lęki",
+      "bezsenność"
+    ],
+    "benefits": [
+      "PORADNIA ZDROWIA PSYCHICZNEGO"
+    ],
+    "kidsBenefits": [
+      "PORADNIA ZDROWIA PSYCHICZNEGO DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "happy-outline"
+  },
+  {
+    "label": "Psycholog",
+    "phrases": [
+      "psycholog",
+      "psychologia",
+      "psychoterapia",
+      "terapia",
+      "terapeuta",
+      "rozmowa z psychologiem",
+      "poradnia psychologiczna"
+    ],
+    "benefits": [
+      "PORADNIA PSYCHOLOGICZNA"
+    ],
+    "kidsBenefits": [
+      "PORADNIA PSYCHOLOGICZNA DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "chatbubbles-outline"
+  },
+  {
+    "label": "Leczenie nerwic",
+    "phrases": [
+      "nerwica",
+      "nerwice",
+      "leczenie nerwic",
+      "zaburzenia lękowe",
+      "poradnia leczenia nerwic",
+      "ataki paniki"
+    ],
+    "benefits": [
+      "PORADNIA LECZENIA NERWIC"
+    ],
+    "kidsBenefits": [
+      "PORADNIA LECZENIA NERWIC DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "leaf-outline"
+  },
+  {
+    "label": "Psychogeriatra",
+    "phrases": [
+      "psychogeriatra",
+      "psychogeriatria",
+      "demencja",
+      "otępienie",
+      "pamięć seniora"
+    ],
+    "benefits": [
+      "PORADNIA PSYCHOGERIATRYCZNA"
+    ],
+    "category": "specjalista",
+    "icon": "people-outline"
+  },
+  {
+    "label": "Seksuolog",
+    "phrases": [
+      "seksuolog",
+      "seksuologia",
+      "poradnia seksuologiczna"
+    ],
+    "benefits": [
+      "PORADNIA SEKSUOLOGICZNA I PATOLOGII WSPÓŁŻYCIA"
+    ],
+    "category": "specjalista",
+    "icon": "heart-half-outline"
+  },
+  {
+    "label": "Onkolog",
+    "phrases": [
+      "onkolog",
+      "onkologia",
+      "nowotwór",
+      "rak",
+      "guz",
+      "chemioterapia",
+      "poradnia onkologiczna"
+    ],
+    "benefits": [
+      "ŚWIADCZENIA Z ZAKRESU ONKOLOGII"
+    ],
+    "category": "specjalista",
+    "icon": "ribbon-outline"
+  },
+  {
+    "label": "Chirurg onkolog",
+    "phrases": [
+      "chirurg onkolog",
+      "chirurgia onkologiczna",
+      "operacja nowotworu"
+    ],
+    "benefits": [
+      "PORADNIA CHIRURGII ONKOLOGICZNEJ"
+    ],
+    "kidsBenefits": [
+      "PORADNIA CHIRURGII ONKOLOGICZNEJ DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "ribbon-outline"
+  },
+  {
+    "label": "Chirurg ogólny",
+    "phrases": [
+      "chirurg",
+      "chirurgia",
+      "chirurgia ogólna",
+      "zabieg chirurgiczny",
+      "poradnia chirurgiczna"
+    ],
+    "benefits": [
+      "PORADNIA CHIRURGII OGÓLNEJ"
+    ],
+    "kidsBenefits": [
+      "PORADNIA CHIRURGII OGÓLNEJ DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "cut-outline"
+  },
+  {
+    "label": "Chirurg naczyniowy",
+    "phrases": [
+      "chirurg naczyniowy",
+      "chirurgia naczyniowa",
+      "tętnice",
+      "miażdżyca nóg",
+      "naczynia krwionośne"
+    ],
+    "benefits": [
+      "PORADNIA CHIRURGII NACZYNIOWEJ"
+    ],
+    "kidsBenefits": [
+      "PORADNIA CHIRURGII NACZYNIOWEJ DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "git-branch-outline"
+  },
+  {
+    "label": "Chirurg plastyczny",
+    "phrases": [
+      "chirurg plastyczny",
+      "chirurgia plastyczna",
+      "blizny",
+      "operacja plastyczna"
+    ],
+    "benefits": [
+      "PORADNIA CHIRURGII PLASTYCZNEJ"
+    ],
+    "kidsBenefits": [
+      "PORADNIA CHIRURGII PLASTYCZNEJ DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "color-wand-outline"
+  },
+  {
+    "label": "Chirurg ręki",
+    "phrases": [
+      "chirurg ręki",
+      "chirurgia ręki",
+      "ręka",
+      "dłoń",
+      "palce"
+    ],
+    "benefits": [
+      "PORADNIA CHIRURGII RĘKI"
+    ],
+    "kidsBenefits": [
+      "PORADNIA CHIRURGII RĘKI DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "hand-left-outline"
+  },
+  {
+    "label": "Chirurg szczękowo-twarzowy",
+    "phrases": [
+      "chirurg szczękowy",
+      "chirurgia szczękowa",
+      "szczęka",
+      "chirurgia szczękowo-twarzowa"
+    ],
+    "benefits": [
+      "PORADNIA CHIRURGII SZCZĘKOWO-TWARZOWEJ"
+    ],
+    "kidsBenefits": [
+      "PORADNIA CHIRURGII SZCZĘKOWO-TWARZOWEJ DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "happy-outline"
+  },
+  {
+    "label": "Chirurg klatki piersiowej",
+    "phrases": [
+      "chirurg klatki piersiowej",
+      "torakochirurg",
+      "torakochirurgia",
+      "chirurgia klatki piersiowej"
+    ],
+    "benefits": [
+      "PORADNIA CHIRURGII KLATKI PIERSIOWEJ"
+    ],
+    "kidsBenefits": [
+      "PORADNIA CHIRURGII KLATKI PIERSIOWEJ DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "cut-outline"
+  },
+  {
+    "label": "Kardiochirurg",
+    "phrases": [
+      "kardiochirurg",
+      "kardiochirurgia",
+      "operacja serca",
+      "zastawka"
+    ],
+    "benefits": [
+      "PORADNIA KARDIOCHIRURGICZNA"
+    ],
+    "kidsBenefits": [
+      "PORADNIA KARDIOCHIRURGICZNA DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "heart-circle-outline"
+  },
+  {
+    "label": "Neurochirurg",
+    "phrases": [
+      "neurochirurg",
+      "neurochirurgia",
+      "operacja kręgosłupa",
+      "dyskopatia",
+      "przepuklina kręgosłupa",
+      "operacja mózgu"
+    ],
+    "benefits": [
+      "PORADNIA NEUROCHIRURGICZNA"
+    ],
+    "kidsBenefits": [
+      "PORADNIA NEUROCHIRURGICZNA DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "pulse-outline"
+  },
+  {
+    "label": "Nefrolog",
+    "phrases": [
+      "nefrolog",
+      "nefrologia",
+      "nerki",
+      "niewydolność nerek",
+      "choroby nerek",
+      "poradnia nefrologiczna"
+    ],
+    "benefits": [
+      "ŚWIADCZENIA Z ZAKRESU NEFROLOGII"
+    ],
+    "category": "specjalista",
+    "icon": "water-outline"
+  },
+  {
+    "label": "Diabetolog",
+    "phrases": [
+      "diabetolog",
+      "diabetologia",
+      "cukrzyca",
+      "cukier",
+      "insulina",
+      "poradnia diabetologiczna",
+      "cukrzyk"
+    ],
+    "benefits": [
+      "ŚWIADCZENIA Z ZAKRESU DIABETOLOGII"
+    ],
+    "category": "specjalista",
+    "icon": "water-outline"
+  },
+  {
+    "label": "Stopa cukrzycowa",
+    "phrases": [
+      "stopa cukrzycowa",
+      "rany cukrzycowe",
+      "owrzodzenie stopy"
+    ],
+    "benefits": [
+      "PORADNIA LECZENIA ZESPOŁU STOPY CUKRZYCOWEJ"
+    ],
+    "kidsBenefits": [
+      "PORADNIA LECZENIA ZESPOŁU STOPY CUKRZYCOWEJ DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "footsteps-outline"
+  },
+  {
+    "label": "Geriatra",
+    "phrases": [
+      "geriatra",
+      "geriatria",
+      "lekarz dla seniora",
+      "senior",
+      "osoby starsze",
+      "poradnia geriatryczna"
+    ],
+    "benefits": [
+      "PORADNIA GERIATRYCZNA"
+    ],
+    "category": "specjalista",
+    "icon": "people-outline"
+  },
+  {
+    "label": "Hematolog",
+    "phrases": [
+      "hematolog",
+      "hematologia",
+      "krew",
+      "anemia",
+      "niedokrwistość",
+      "morfologia",
+      "poradnia hematologiczna"
+    ],
+    "benefits": [
+      "PORADNIA HEMATOLOGICZNA"
+    ],
+    "kidsBenefits": [
+      "PORADNIA HEMATOLOGICZNA DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "water-outline"
+  },
+  {
+    "label": "Immunolog",
+    "phrases": [
+      "immunolog",
+      "immunologia",
+      "odporność",
+      "niedobory odporności"
+    ],
+    "benefits": [
+      "PORADNIA IMMUNOLOGICZNA"
+    ],
+    "kidsBenefits": [
+      "PORADNIA IMMUNOLOGICZNA DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "shield-checkmark-outline"
+  },
+  {
+    "label": "Choroby zakaźne",
+    "phrases": [
+      "choroby zakaźne",
+      "zakaźnik",
+      "infekcjonista",
+      "borelioza",
+      "kleszcz",
+      "wzw",
+      "żółtaczka",
+      "poradnia chorób zakaźnych"
+    ],
+    "benefits": [
+      "PORADNIA CHORÓB ZAKAŹNYCH"
+    ],
+    "kidsBenefits": [
+      "PORADNIA CHORÓB ZAKAŹNYCH DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "bug-outline"
+  },
+  {
+    "label": "Medycyna podróży",
+    "phrases": [
+      "choroby tropikalne",
+      "medycyna podróży",
+      "szczepienia przed podróżą",
+      "tropiki",
+      "malaria"
+    ],
+    "benefits": [
+      "PORADNIA CHORÓB TROPIKALNYCH"
+    ],
+    "kidsBenefits": [
+      "PORADNIA CHORÓB TROPIKALNYCH DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "airplane-outline"
+  },
+  {
+    "label": "HIV/AIDS",
+    "phrases": [
+      "hiv",
+      "aids",
+      "poradnia hiv",
+      "test hiv"
+    ],
+    "benefits": [
+      "PORADNIA PROFILAKTYCZNO-LECZNICZA (HIV/AIDS)"
+    ],
+    "kidsBenefits": [
+      "PORADNIA PROFILAKTYCZNO-LECZNICZA (HIV/AIDS) DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "medkit-outline"
+  },
+  {
+    "label": "Wenerolog",
+    "phrases": [
+      "wenerolog",
+      "wenerologia",
+      "choroby weneryczne",
+      "choroby przenoszone drogą płciową"
+    ],
+    "benefits": [
+      "PORADNIA WENEROLOGICZNA"
+    ],
+    "category": "specjalista",
+    "icon": "medkit-outline"
+  },
+  {
+    "label": "Proktolog",
+    "phrases": [
+      "proktolog",
+      "proktologia",
+      "hemoroidy",
+      "żylaki odbytu",
+      "odbyt"
+    ],
+    "benefits": [
+      "PORADNIA PROKTOLOGICZNA"
+    ],
+    "category": "specjalista",
+    "icon": "medkit-outline"
+  },
+  {
+    "label": "Angiolog (choroby naczyń)",
+    "phrases": [
+      "angiolog",
+      "angiologia",
+      "choroby naczyń",
+      "zakrzepica",
+      "krążenie"
+    ],
+    "benefits": [
+      "PORADNIA CHORÓB NACZYŃ"
+    ],
+    "kidsBenefits": [
+      "PORADNIA CHORÓB NACZYŃ DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "git-branch-outline"
+  },
+  {
+    "label": "Choroby metaboliczne",
+    "phrases": [
+      "choroby metaboliczne",
+      "metabolizm",
+      "cholesterol",
+      "lipidy"
+    ],
+    "benefits": [
+      "PORADNIA CHORÓB METABOLICZNYCH"
+    ],
+    "kidsBenefits": [
+      "PORADNIA CHORÓB METABOLICZNYCH DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "nutrition-outline"
+  },
+  {
+    "label": "Poradnia żywieniowa",
+    "phrases": [
+      "dietetyk",
+      "dieta",
+      "żywienie",
+      "poradnia żywieniowa",
+      "niedożywienie",
+      "żywienie dojelitowe"
+    ],
+    "benefits": [
+      "PORADNIA ŻYWIENIOWA"
+    ],
+    "kidsBenefits": [
+      "PORADNIA ŻYWIENIOWA DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "nutrition-outline"
+  },
+  {
+    "label": "Osteoporoza",
+    "phrases": [
+      "osteoporoza",
+      "kości łamliwe",
+      "gęstość kości",
+      "densytometria",
+      "poradnia osteoporozy"
+    ],
+    "benefits": [
+      "PORADNIA OSTEOPOROZY",
+      "PORADNIA ENDOKRYNOLOGICZNA OSTEOPOROZY"
+    ],
+    "kidsBenefits": [
+      "PORADNIA OSTEOPOROZY DLA DZIECI",
+      "PORADNIA ENDOKRYNOLOGICZNA OSTEOPOROZY DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "body-outline"
+  },
+  {
+    "label": "Genetyk",
+    "phrases": [
+      "genetyk",
+      "genetyka",
+      "poradnia genetyczna",
+      "choroby genetyczne"
+    ],
+    "benefits": [
+      "PORADNIA GENETYCZNA"
+    ],
+    "kidsBenefits": [
+      "PORADNIA GENETYCZNA DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "git-network-outline"
+  },
+  {
+    "label": "Badania genetyczne",
+    "phrases": [
+      "badania genetyczne",
+      "test genetyczny",
+      "badanie dna",
+      "dna"
+    ],
+    "benefits": [
+      "BADANIA GENETYCZNE"
+    ],
+    "category": "badanie",
+    "icon": "git-network-outline"
+  },
+  {
+    "label": "Audiolog (słuch)",
+    "phrases": [
+      "audiolog",
+      "audiologia",
+      "słuch",
+      "sluch",
+      "niedosłuch",
+      "badanie słuchu",
+      "aparat słuchowy",
+      "szumy uszne"
+    ],
+    "benefits": [
+      "PORADNIA AUDIOLOGICZNA"
+    ],
+    "kidsBenefits": [
+      "PORADNIA AUDIOLOGICZNA DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "ear-outline"
+  },
+  {
+    "label": "Foniatra (głos)",
+    "phrases": [
+      "foniatra",
+      "foniatria",
+      "głos",
+      "chrypka",
+      "struny głosowe",
+      "zaburzenia głosu"
+    ],
+    "benefits": [
+      "PORADNIA FONIATRYCZNA"
+    ],
+    "kidsBenefits": [
+      "PORADNIA FONIATRYCZNA DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "mic-outline"
+  },
+  {
+    "label": "Logopeda",
+    "phrases": [
+      "logopeda",
+      "logopedia",
+      "mowa",
+      "wada wymowy",
+      "seplenienie",
+      "jąkanie"
+    ],
+    "benefits": [
+      "PORADNIA LOGOPEDYCZNA"
+    ],
+    "kidsBenefits": [
+      "PORADNIA LOGOPEDYCZNA DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "chatbubble-ellipses-outline"
+  },
+  {
+    "label": "Leczenie zeza",
+    "phrases": [
+      "zez",
+      "leczenie zeza",
+      "ortoptysta",
+      "zezowanie",
+      "niedowidzenie"
+    ],
+    "benefits": [
+      "PORADNIA LECZENIA ZEZA"
+    ],
+    "kidsBenefits": [
+      "PORADNIA LECZENIA ZEZA DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "eye-outline"
+  },
+  {
+    "label": "Leczenie bólu",
+    "phrases": [
+      "leczenie bólu",
+      "ból przewlekły",
+      "poradnia bólu",
+      "algolog",
+      "ból"
+    ],
+    "benefits": [
+      "PORADNIA LECZENIA BÓLU"
+    ],
+    "kidsBenefits": [
+      "PORADNIA LECZENIA BÓLU DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "bandage-outline"
+  },
+  {
+    "label": "Leczenie ran przewlekłych",
+    "phrases": [
+      "rany przewlekłe",
+      "owrzodzenie",
+      "odleżyny",
+      "trudno gojące się rany"
+    ],
+    "benefits": [
+      "PORADNIA LECZENIA RAN PRZEWLEKŁYCH"
+    ],
+    "kidsBenefits": [
+      "PORADNIA LECZENIA RAN PRZEWLEKŁYCH DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "bandage-outline"
+  },
+  {
+    "label": "Leczenie oparzeń",
+    "phrases": [
+      "oparzenia",
+      "oparzenie",
+      "leczenie oparzeń"
+    ],
+    "benefits": [
+      "PORADNIA LECZENIA OPARZEŃ"
+    ],
+    "kidsBenefits": [
+      "PORADNIA LECZENIA OPARZEŃ DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "flame-outline"
+  },
+  {
+    "label": "Obrzęk limfatyczny",
+    "phrases": [
+      "obrzęk limfatyczny",
+      "limfa",
+      "limfologia",
+      "drenaż limfatyczny"
+    ],
+    "benefits": [
+      "PORADNIA LECZENIA OBRZĘKU LIMFATYCZNEGO"
+    ],
+    "kidsBenefits": [
+      "PORADNIA LECZENIA OBRZĘKU LIMFATYCZNEGO DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "water-outline"
+  },
+  {
+    "label": "Medycyna sportowa",
+    "phrases": [
+      "medycyna sportowa",
+      "lekarz sportowy",
+      "kontuzja sportowa",
+      "badania sportowe"
+    ],
+    "benefits": [
+      "PORADNIA MEDYCYNY SPORTOWEJ"
+    ],
+    "kidsBenefits": [
+      "PORADNIA MEDYCYNY SPORTOWEJ DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "bicycle-outline"
+  },
+  {
+    "label": "Wady postawy",
+    "phrases": [
+      "wady postawy",
+      "skolioza",
+      "płaskostopie",
+      "postawa"
+    ],
+    "benefits": [
+      "PORADNIA WAD POSTAWY"
+    ],
+    "category": "specjalista",
+    "icon": "walk-outline"
+  },
+  {
+    "label": "Anestezjolog (konsultacja)",
+    "phrases": [
+      "anestezjolog",
+      "anestezjologia",
+      "konsultacja przed zabiegiem",
+      "narkoza",
+      "znieczulenie"
+    ],
+    "benefits": [
+      "PORADNIA ANESTEZJOLOGICZNA"
+    ],
+    "kidsBenefits": [
+      "PORADNIA ANESTEZJOLOGICZNA DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "bed-outline"
+  },
+  {
+    "label": "Medycyna nuklearna",
+    "phrases": [
+      "medycyna nuklearna",
+      "scyntygrafia",
+      "izotopy",
+      "jod radioaktywny"
+    ],
+    "benefits": [
+      "PORADNIA MEDYCYNY NUKLEARNEJ",
+      "BADANIA MEDYCYNY NUKLEARNEJ"
+    ],
+    "kidsBenefits": [
+      "PORADNIA MEDYCYNY NUKLEARNEJ DLA DZIECI"
+    ],
+    "category": "badanie",
+    "icon": "nuclear-outline"
+  },
+  {
+    "label": "PET (tomografia pozytonowa)",
+    "phrases": [
+      "pet",
+      "pet ct",
+      "pet-ct",
+      "pozytonowa tomografia"
+    ],
+    "benefits": [
+      "POZYTONOWA TOMOGRAFIA EMISYJNA"
+    ],
+    "category": "badanie",
+    "icon": "aperture-outline"
+  },
+  {
+    "label": "Koronarografia",
+    "phrases": [
+      "koronarografia",
+      "cewnikowanie serca",
+      "badanie tętnic wieńcowych",
+      "angiografia serca"
+    ],
+    "benefits": [
+      "KORONAROGRAFIA"
+    ],
+    "category": "badanie",
+    "icon": "heart-outline"
+  },
+  {
+    "label": "Kontrola rozrusznika",
+    "phrases": [
+      "kontrola rozrusznika",
+      "kardiowerter",
+      "icd",
+      "stymulator serca"
+    ],
+    "benefits": [
+      "PORADNIA KONTROLI ROZRUSZNIKÓW I KARDIOWERTERÓW"
+    ],
+    "kidsBenefits": [
+      "PORADNIA KONTROLI ROZRUSZNIKÓW I KARDIOWERTERÓW DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "heart-outline"
+  },
+  {
+    "label": "Wszczepienie rozrusznika",
+    "phrases": [
+      "wszczepienie rozrusznika",
+      "wymiana rozrusznika",
+      "rozrusznik serca",
+      "rozrusznik"
+    ],
+    "benefits": [
+      "WSZCZEPIENIE ALBO WYMIANA ROZRUSZNIKA JEDNOJAMOWEGO",
+      "WSZCZEPIENIE ALBO WYMIANA ROZRUSZNIKA DWUJAMOWEGO"
+    ],
+    "category": "zabieg",
+    "icon": "heart-outline"
+  },
+  {
+    "label": "Angioplastyka wieńcowa",
+    "phrases": [
+      "angioplastyka",
+      "stent",
+      "stentowanie",
+      "udrażnianie tętnicy",
+      "balonikowanie"
+    ],
+    "benefits": [
+      "USUNIĘCIE ZWĘŻENIA TĘTNICY WIEŃCOWEJ (ANGIOPLASTYKA)"
+    ],
+    "category": "zabieg",
+    "icon": "heart-outline"
+  },
+  {
+    "label": "Pomostowanie (bypassy)",
+    "phrases": [
+      "bypass",
+      "bajpasy",
+      "pomostowanie",
+      "by-pass"
+    ],
+    "benefits": [
+      "POMOSTY DLA REWASKULARYZACJI SERCA"
+    ],
+    "category": "zabieg",
+    "icon": "heart-outline"
+  },
+  {
+    "label": "Rehabilitacja kardiologiczna",
+    "phrases": [
+      "rehabilitacja kardiologiczna",
+      "rehabilitacja po zawale",
+      "rehabilitacja serca"
+    ],
+    "benefits": [
+      "PORADNIA REHABILITACJI KARDIOLOGICZNEJ",
+      "ZAKŁAD/OŚRODEK REHABILITACJI KARDIOLOGICZNEJ DZIENNEJ",
+      "REHABILITACJA KARDIOLOGICZNA W WARUNKACH STACJONARNYCH"
+    ],
+    "kidsBenefits": [
+      "PORADNIA REHABILITACJI KARDIOLOGICZNEJ DLA DZIECI",
+      "ZAKŁAD/OŚRODEK REHABILITACJI KARDIOLOGICZNEJ DZIENNEJ DLA DZIECI"
+    ],
+    "category": "rehabilitacja",
+    "icon": "heart-outline"
+  },
+  {
+    "label": "Endoproteza biodra",
+    "phrases": [
+      "endoproteza biodra",
+      "wymiana stawu biodrowego",
+      "sztuczne biodro",
+      "proteza biodra",
+      "biodro",
+      "endoprotezoplastyka biodra"
+    ],
+    "benefits": [
+      "ENDOPROTEZOPLASTYKA STAWU BIODROWEGO"
+    ],
+    "category": "zabieg",
+    "icon": "body-outline"
+  },
+  {
+    "label": "Endoproteza kolana",
+    "phrases": [
+      "endoproteza kolana",
+      "wymiana stawu kolanowego",
+      "sztuczne kolano",
+      "proteza kolana",
+      "endoprotezoplastyka kolana"
+    ],
+    "benefits": [
+      "ENDOPROTEZOPLASTYKA STAWU KOLANOWEGO"
+    ],
+    "category": "zabieg",
+    "icon": "body-outline"
+  },
+  {
+    "label": "Rewizja endoprotezy",
+    "phrases": [
+      "rewizja endoprotezy",
+      "wymiana endoprotezy",
+      "reendoprotezoplastyka"
+    ],
+    "benefits": [
+      "REWIZJA PO ENDOPROTEZOPLASTYCE STAWU BIODROWEGO",
+      "REWIZJA PO ENDOPROTEZOPLASTYCE STAWU KOLANOWEGO"
+    ],
+    "category": "zabieg",
+    "icon": "body-outline"
+  },
+  {
+    "label": "Artroskopia kolana",
+    "phrases": [
+      "artroskopia",
+      "artroskopia kolana",
+      "łąkotka",
+      "zabieg kolana"
+    ],
+    "benefits": [
+      "ARTROSKOPIA LECZNICZA STAWU KOLANOWEGO"
+    ],
+    "category": "zabieg",
+    "icon": "body-outline"
+  },
+  {
+    "label": "Więzadła kolana",
+    "phrases": [
+      "więzadła krzyżowe",
+      "acl",
+      "rekonstrukcja więzadła",
+      "zerwane więzadło",
+      "więzadła kolana"
+    ],
+    "benefits": [
+      "ARTROSKOPOWA REKONSTRUKCJA WIĘZADEŁ KRZYŻOWYCH",
+      "PLASTYKA WIĘZADEŁ POBOCZNYCH KOLANA"
+    ],
+    "category": "zabieg",
+    "icon": "body-outline"
+  },
+  {
+    "label": "Operacja żylaków",
+    "phrases": [
+      "żylaki",
+      "zylaki",
+      "operacja żylaków",
+      "usunięcie żylaków",
+      "żylaki nóg"
+    ],
+    "benefits": [
+      "OPERACJE USUNIĘCIA ŻYLAKÓW KOŃCZYNY DOLNEJ"
+    ],
+    "category": "zabieg",
+    "icon": "git-branch-outline"
+  },
+  {
+    "label": "Operacja przepukliny",
+    "phrases": [
+      "przepuklina",
+      "przepuklina pachwinowa",
+      "operacja przepukliny"
+    ],
+    "benefits": [
+      "OPERACJE PRZEPUKLINY PACHWINOWEJ"
+    ],
+    "category": "zabieg",
+    "icon": "cut-outline"
+  },
+  {
+    "label": "Operacja haluksów",
+    "phrases": [
+      "haluksy",
+      "halluksy",
+      "paluch koślawy",
+      "operacja haluksów",
+      "kostki u stóp"
+    ],
+    "benefits": [
+      "OPERACJE PALUCHA KOŚLAWEGO"
+    ],
+    "category": "zabieg",
+    "icon": "footsteps-outline"
+  },
+  {
+    "label": "Cieśń nadgarstka",
+    "phrases": [
+      "cieśń nadgarstka",
+      "zespół cieśni nadgarstka",
+      "nadgarstek",
+      "drętwienie dłoni"
+    ],
+    "benefits": [
+      "LECZENIE OPERACYJNE ZESPOŁU CIEŚNI NADGARSTKA"
+    ],
+    "category": "zabieg",
+    "icon": "hand-left-outline"
+  },
+  {
+    "label": "Operacja jaskry",
+    "phrases": [
+      "jaskra",
+      "operacja jaskry",
+      "ciśnienie w oku"
+    ],
+    "benefits": [
+      "OPERACJE JASKRY",
+      "OPERACJE JASKRY Z ZAĆMĄ"
+    ],
+    "category": "zabieg",
+    "icon": "eye-outline"
+  },
+  {
+    "label": "Witrektomia",
+    "phrases": [
+      "witrektomia",
+      "ciało szkliste",
+      "odwarstwienie siatkówki"
+    ],
+    "benefits": [
+      "ZABIEGI W ZAKRESIE CIAŁA SZKLISTEGO (WITREKTOMIA)"
+    ],
+    "category": "zabieg",
+    "icon": "eye-outline"
+  },
+  {
+    "label": "AMD i choroby siatkówki",
+    "phrases": [
+      "amd",
+      "zwyrodnienie plamki",
+      "plamka żółta",
+      "siatkówka",
+      "zastrzyki do oka",
+      "dme"
+    ],
+    "benefits": [
+      "LECZENIE PACJENTÓW Z CHOROBAMI SIATKÓWKI (AMD, DME)"
+    ],
+    "category": "zabieg",
+    "icon": "eye-outline"
+  },
+  {
+    "label": "Operacje plastyczne oka",
+    "phrases": [
+      "powieki",
+      "opadająca powieka",
+      "plastyka powiek",
+      "operacja powiek"
+    ],
+    "benefits": [
+      "OPERACJE PLASTYCZNE OKA"
+    ],
+    "category": "zabieg",
+    "icon": "eye-outline"
+  },
+  {
+    "label": "Przegroda nosowa",
+    "phrases": [
+      "przegroda nosowa",
+      "krzywa przegroda",
+      "septoplastyka",
+      "operacja nosa"
+    ],
+    "benefits": [
+      "ZABIEGI NA PRZEGRODZIE NOSOWEJ"
+    ],
+    "category": "zabieg",
+    "icon": "ear-outline"
+  },
+  {
+    "label": "Operacja prostaty",
+    "phrases": [
+      "operacja prostaty",
+      "prostatektomia",
+      "przerost prostaty",
+      "zabieg prostaty"
+    ],
+    "benefits": [
+      "ZABIEGI W ZAKRESIE GRUCZOŁU KROKOWEGO (PROSTATEKTOMIA)"
+    ],
+    "category": "zabieg",
+    "icon": "male-outline"
+  },
+  {
+    "label": "Histerektomia",
+    "phrases": [
+      "histerektomia",
+      "usunięcie macicy",
+      "wycięcie macicy",
+      "mięśniaki"
+    ],
+    "benefits": [
+      "WYCIĘCIE MACICY (HISTEREKTOMIA)"
+    ],
+    "category": "zabieg",
+    "icon": "female-outline"
+  },
+  {
+    "label": "Implant ślimakowy",
+    "phrases": [
+      "implant ślimakowy",
+      "proteza ślimaka",
+      "implant słuchowy"
+    ],
+    "benefits": [
+      "WSZCZEPIENIE PROTEZY ŚLIMAKA LUB WSZCZEPIENIE WIELOKANAŁOWEJ PROTEZY  ŚLIMAKA"
+    ],
+    "category": "zabieg",
+    "icon": "ear-outline"
+  },
+  {
+    "label": "Terapia hiperbaryczna",
+    "phrases": [
+      "komora hiperbaryczna",
+      "tlenoterapia hiperbaryczna",
+      "hiperbaria",
+      "terapia hiperbaryczna"
+    ],
+    "benefits": [
+      "TERAPIA HIPERBARYCZNA"
+    ],
+    "category": "zabieg",
+    "icon": "water-outline"
+  },
+  {
+    "label": "Radioterapia",
+    "phrases": [
+      "radioterapia",
+      "naświetlania",
+      "teleradioterapia",
+      "brachyterapia",
+      "napromienianie"
+    ],
+    "benefits": [
+      "PRACOWNIA LUB ZAKŁAD TELERADIOTERAPII",
+      "PRACOWNIA LUB ZAKŁAD BRACHYTERAPII"
+    ],
+    "kidsBenefits": [
+      "PRACOWNIA LUB ZAKŁAD TELERADIOTERAPII DLA DZIECI",
+      "PRACOWNIA LUB ZAKŁAD BRACHYTERAPII DLA DZIECI"
+    ],
+    "category": "zabieg",
+    "icon": "radio-outline"
+  },
+  {
+    "label": "Dializy",
+    "phrases": [
+      "dializa",
+      "dializy",
+      "stacja dializ",
+      "hemodializa"
+    ],
+    "benefits": [
+      "STACJA DIALIZ",
+      "AMBULATORYJNA STACJA DIALIZ"
+    ],
+    "kidsBenefits": [
+      "STACJA DIALIZ DLA DZIECI",
+      "AMBULATORYJNA STACJA DIALIZ DLA DZIECI"
+    ],
+    "category": "zabieg",
+    "icon": "water-outline"
+  },
+  {
+    "label": "Poradnia rehabilitacyjna",
+    "phrases": [
+      "poradnia rehabilitacyjna",
+      "lekarz rehabilitacji",
+      "rehabilitacja narządu ruchu",
+      "skierowanie na rehabilitację"
+    ],
+    "benefits": [
+      "PORADNIA REHABILITACYJNA",
+      "PORADNIA REHABILITACJI NARZĄDU RUCHU"
+    ],
+    "kidsBenefits": [
+      "PORADNIA REHABILITACYJNA DLA DZIECI",
+      "PORADNIA REHABILITACJI NARZĄDU RUCHU DLA DZIECI"
+    ],
+    "category": "rehabilitacja",
+    "icon": "walk-outline"
+  },
+  {
+    "label": "Rehabilitacja neurologiczna",
+    "phrases": [
+      "rehabilitacja neurologiczna",
+      "rehabilitacja po udarze",
+      "rehabilitacja po wylewie",
+      "rehabilitacja ms"
+    ],
+    "benefits": [
+      "PORADNIA REHABILITACJI NEUROLOGICZNEJ",
+      "ZAKŁAD/OŚRODEK REHABILITACJI NEUROLOGICZNEJ DZIENNEJ",
+      "REHABILITACJA NEUROLOGICZNA W WARUNKACH STACJONARNYCH"
+    ],
+    "kidsBenefits": [
+      "PORADNIA REHABILITACJI NEUROLOGICZNEJ DLA DZIECI",
+      "ZAKŁAD/OŚRODEK REHABILITACJI NEUROLOGICZNEJ DZIENNEJ DLA DZIECI"
+    ],
+    "category": "rehabilitacja",
+    "icon": "pulse-outline"
+  },
+  {
+    "label": "Rehabilitacja pulmonologiczna",
+    "phrases": [
+      "rehabilitacja oddechowa",
+      "rehabilitacja płuc",
+      "rehabilitacja pulmonologiczna",
+      "rehabilitacja po covid"
+    ],
+    "benefits": [
+      "ZAKŁAD/OŚRODEK REHABILITACJI PULMONOLOGICZNEJ DZIENNEJ",
+      "REHABILITACJA PULMONOLOGICZNA W WARUNKACH STACJONARNYCH"
+    ],
+    "kidsBenefits": [
+      "ZAKŁAD/OŚRODEK REHABILITACJI PULMONOLOGICZNEJ DZIENNEJ DLA DZIECI"
+    ],
+    "category": "rehabilitacja",
+    "icon": "cloud-outline"
+  },
+  {
+    "label": "Rehabilitacja stacjonarna",
+    "phrases": [
+      "rehabilitacja stacjonarna",
+      "turnus rehabilitacyjny",
+      "rehabilitacja w szpitalu",
+      "rehabilitacja ogólnoustrojowa",
+      "rehabilitacja po operacji"
+    ],
+    "benefits": [
+      "REHABILITACJA OGÓLNOUSTROJOWA W WARUNKACH STACJONARNYCH"
+    ],
+    "category": "rehabilitacja",
+    "icon": "bed-outline"
+  },
+  {
+    "label": "Rehabilitacja dzienna",
+    "phrases": [
+      "rehabilitacja dzienna",
+      "ośrodek rehabilitacji dziennej",
+      "oddział dzienny rehabilitacji"
+    ],
+    "benefits": [
+      "ZAKŁAD/OŚRODEK REHABILITACJI LECZNICZEJ DZIENNEJ"
+    ],
+    "kidsBenefits": [
+      "ZAKŁAD/OŚRODEK REHABILITACJI LECZNICZEJ DZIENNEJ DLA DZIECI"
+    ],
+    "category": "rehabilitacja",
+    "icon": "sunny-outline"
+  },
+  {
+    "label": "Kinezyterapia",
+    "phrases": [
+      "kinezyterapia",
+      "gimnastyka lecznicza",
+      "ćwiczenia lecznicze"
+    ],
+    "benefits": [
+      "DZIAŁ (PRACOWNIA) KINEZYTERAPII"
+    ],
+    "kidsBenefits": [
+      "DZIAŁ (PRACOWNIA) KINEZYTERAPII DLA DZIECI"
+    ],
+    "category": "rehabilitacja",
+    "icon": "barbell-outline"
+  },
+  {
+    "label": "Hydroterapia",
+    "phrases": [
+      "hydroterapia",
+      "kąpiele lecznicze",
+      "wodolecznictwo"
+    ],
+    "benefits": [
+      "DZIAŁ (PRACOWNIA) HYDROTERAPII"
+    ],
+    "kidsBenefits": [
+      "DZIAŁ (PRACOWNIA) HYDROTERAPII DLA DZIECI"
+    ],
+    "category": "rehabilitacja",
+    "icon": "water-outline"
+  },
+  {
+    "label": "Krioterapia",
+    "phrases": [
+      "krioterapia",
+      "kriokomora"
+    ],
+    "benefits": [
+      "DZIAŁ (PRACOWNIA) KRIOTERAPII"
+    ],
+    "kidsBenefits": [
+      "DZIAŁ (PRACOWNIA) KRIOTERAPII DLA DZIECI"
+    ],
+    "category": "rehabilitacja",
+    "icon": "snow-outline"
+  },
+  {
+    "label": "Masaż leczniczy",
+    "phrases": [
+      "masaż leczniczy",
+      "masaż",
+      "masażysta"
+    ],
+    "benefits": [
+      "DZIAŁ (PRACOWNIA) MASAŻU LECZNICZEGO"
+    ],
+    "kidsBenefits": [
+      "DZIAŁ (PRACOWNIA) MASAŻU LECZNICZEGO DLA DZIECI"
+    ],
+    "category": "rehabilitacja",
+    "icon": "hand-right-outline"
+  },
+  {
+    "label": "Balneoterapia",
+    "phrases": [
+      "balneoterapia",
+      "borowina",
+      "kąpiele mineralne",
+      "uzdrowisko",
+      "sanatorium"
+    ],
+    "benefits": [
+      "DZIAŁ (PRACOWNIA) BALNEOTERAPII"
+    ],
+    "kidsBenefits": [
+      "DZIAŁ (PRACOWNIA) BALNEOTERAPII DLA DZIECI"
+    ],
+    "category": "rehabilitacja",
+    "icon": "water-outline"
+  },
+  {
+    "label": "Rehabilitacja domowa dla dzieci",
+    "phrases": [
+      "rehabilitacja domowa",
+      "rehabilitacja dziecka w domu"
+    ],
+    "benefits": [
+      "ZESPÓŁ REHABILITACJI DOMOWEJ DLA DZIECI"
+    ],
+    "category": "rehabilitacja",
+    "icon": "home-outline"
+  },
+  {
+    "label": "Dentysta",
+    "phrases": [
+      "dentysta",
+      "stomatolog",
+      "stomatologia",
+      "zęby",
+      "zeby",
+      "ząb",
+      "plomba",
+      "leczenie zębów",
+      "borowanie",
+      "poradnia stomatologiczna"
+    ],
+    "benefits": [
+      "PORADNIA STOMATOLOGICZNA"
+    ],
+    "kidsBenefits": [
+      "PORADNIA STOMATOLOGICZNA DLA DZIECI"
+    ],
+    "category": "stomatologia",
+    "icon": "happy-outline"
+  },
+  {
+    "label": "Ortodonta",
+    "phrases": [
+      "ortodonta",
+      "ortodoncja",
+      "aparat na zęby",
+      "krzywe zęby",
+      "aparat ortodontyczny",
+      "poradnia ortodontyczna"
+    ],
+    "benefits": [
+      "PORADNIA ORTODONTYCZNA (UDZIELA ŚWIADCZEŃ DLA DZIECI I MŁODZIEŻY W RAMACH UMOWY Z NFZ DO 18 R.Ż).",
+      "LECZENIE APARATEM ORTODONTYCZNYM"
+    ],
+    "category": "stomatologia",
+    "icon": "happy-outline"
+  },
+  {
+    "label": "Protetyk stomatologiczny",
+    "phrases": [
+      "protetyk",
+      "proteza zębowa",
+      "protezy",
+      "sztuczna szczęka",
+      "protetyka"
+    ],
+    "benefits": [
+      "PORADNIA PROTETYKI STOMATOLOGICZNEJ",
+      "LECZENIE PROTETYCZNE"
+    ],
+    "category": "stomatologia",
+    "icon": "happy-outline"
+  },
+  {
+    "label": "Periodontolog",
+    "phrases": [
+      "periodontolog",
+      "paradontoza",
+      "parodontoza",
+      "dziąsła",
+      "krwawiące dziąsła",
+      "przyzębie"
+    ],
+    "benefits": [
+      "PORADNIA PERIODONTOLOGICZNA ORAZ CHORÓB BŁON ŚLUZOWYCH PRZYZĘBIA"
+    ],
+    "kidsBenefits": [
+      "PORADNIA PERIODONTOLOGICZNA ORAZ CHORÓB BŁON ŚLUZOWYCH PRZYZĘBIA DLA DZIECI"
+    ],
+    "category": "stomatologia",
+    "icon": "happy-outline"
+  },
+  {
+    "label": "Chirurgia stomatologiczna",
+    "phrases": [
+      "chirurg stomatolog",
+      "chirurgia stomatologiczna",
+      "usunięcie zęba",
+      "ekstrakcja",
+      "wyrwanie zęba",
+      "ósemka",
+      "ósemki"
+    ],
+    "benefits": [
+      "PORADNIA CHIRURGII STOMATOLOGICZNEJ"
+    ],
+    "kidsBenefits": [
+      "PORADNIA CHIRURGII STOMATOLOGICZNEJ DLA DZIECI"
+    ],
+    "category": "stomatologia",
+    "icon": "happy-outline"
+  },
+  {
+    "label": "Leczenie uzależnień",
+    "phrases": [
+      "uzależnienie",
+      "uzależnienia",
+      "alkoholizm",
+      "terapia uzależnień",
+      "narkotyki",
+      "poradnia uzależnień",
+      "odwyk"
+    ],
+    "benefits": [
+      "PORADNIA LECZENIA UZALEŻNIEŃ",
+      "PORADNIA TERAPII UZALEŻNIENIA OD ALKOHOLU I WSPÓŁUZALEŻNIENIA",
+      "PORADNIA TERAPII UZALEŻNIENIA OD SUBSTANCJI PSYCHOAKTYWNYCH"
+    ],
+    "kidsBenefits": [
+      "PORADNIA LECZENIA UZALEŻNIEŃ DLA DZIECI",
+      "PORADNIA TERAPII UZALEŻNIENIA OD ALKOHOLU I WSPÓŁUZALEŻNIENIA DLA DZIECI",
+      "PORADNIA TERAPII UZALEŻNIENIA OD SUBSTANCJI PSYCHOAKTYWNYCH DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "help-buoy-outline"
+  },
+  {
+    "label": "Rzucanie palenia",
+    "phrases": [
+      "rzucanie palenia",
+      "palenie",
+      "nikotyna",
+      "poradnia antynikotynowa",
+      "papierosy"
+    ],
+    "benefits": [
+      "PORADNIA ANTYNIKOTYNOWA"
+    ],
+    "category": "specjalista",
+    "icon": "close-circle-outline"
+  },
+  {
+    "label": "Autyzm",
+    "phrases": [
+      "autyzm",
+      "spektrum autyzmu",
+      "asd",
+      "poradnia autyzmu"
+    ],
+    "benefits": [
+      "PORADNIA DLA OSÓB Z AUTYZMEM  DZIECIĘCYM"
+    ],
+    "category": "specjalista",
+    "icon": "extension-puzzle-outline"
+  },
+  {
+    "label": "Rozwój dziecka",
+    "phrases": [
+      "rozwój dziecka",
+      "wady rozwojowe",
+      "opóźniony rozwój",
+      "poradnia rozwojowa"
+    ],
+    "benefits": [
+      "PORADNIA ZABURZEŃ I WAD ROZWOJOWYCH DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "balloon-outline"
+  },
+  {
+    "label": "Neonatolog",
+    "phrases": [
+      "neonatolog",
+      "neonatologia",
+      "noworodek",
+      "wcześniak"
+    ],
+    "benefits": [
+      "PORADNIA NEONATOLOGICZNA"
+    ],
+    "category": "specjalista",
+    "icon": "balloon-outline"
+  },
+  {
+    "label": "Bioderka niemowląt",
+    "phrases": [
+      "bioderka",
+      "usg bioderek",
+      "preluksacja",
+      "dysplazja bioder",
+      "poradnia preluksacyjna"
+    ],
+    "benefits": [
+      "PORADNIA PRELUKSACYJNA"
+    ],
+    "category": "badanie",
+    "icon": "balloon-outline"
+  },
+  {
+    "label": "Szczepienia dzieci z grup ryzyka",
+    "phrases": [
+      "szczepienia",
+      "szczepienie dziecka",
+      "szczepienia grupy ryzyka"
+    ],
+    "benefits": [
+      "PORADNIA PEDIATRYCZNA SZCZEPIEŃ DLA DZIECI Z GRUP WYSOKIEGO RYZYKA"
+    ],
+    "category": "specjalista",
+    "icon": "shield-outline"
+  },
+  {
+    "label": "Profilaktyka chorób piersi",
+    "phrases": [
+      "piersi",
+      "pierś",
+      "guzek w piersi",
+      "profilaktyka piersi",
+      "mammografia",
+      "usg piersi",
+      "badanie piersi",
+      "poradnia chorób piersi"
+    ],
+    "benefits": [
+      "PORADNIA PROFILAKTYKI CHORÓB PIERSI"
+    ],
+    "category": "badanie",
+    "icon": "ribbon-outline"
+  },
+  {
+    "label": "Domowe leczenie tlenem",
+    "phrases": [
+      "tlen",
+      "tlenoterapia",
+      "koncentrator tlenu",
+      "domowe leczenie tlenem"
+    ],
+    "benefits": [
+      "PORADNIA DOMOWEGO LECZENIA TLENEM"
+    ],
+    "kidsBenefits": [
+      "PORADNIA DOMOWEGO LECZENIA TLENEM DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "cloud-outline"
+  },
+  {
+    "label": "Mukowiscydoza",
+    "phrases": [
+      "mukowiscydoza",
+      "poradnia mukowiscydozy"
+    ],
+    "benefits": [
+      "PORADNIA LECZENIA MUKOWISCYDOZY"
+    ],
+    "kidsBenefits": [
+      "PORADNIA LECZENIA MUKOWISCYDOZY DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "cloud-outline"
+  },
+  {
+    "label": "Transplantologia",
+    "phrases": [
+      "transplantolog",
+      "przeszczep",
+      "transplantacja",
+      "transplantologia"
+    ],
+    "benefits": [
+      "PORADNIA TRANSPLANTOLOGICZNA"
+    ],
+    "kidsBenefits": [
+      "PORADNIA TRANSPLANTOLOGICZNA DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "swap-horizontal-outline"
+  },
+  {
+    "label": "Toksykolog",
+    "phrases": [
+      "toksykolog",
+      "toksykologia",
+      "zatrucie",
+      "zatrucia"
+    ],
+    "benefits": [
+      "PORADNIA TOKSYKOLOGICZNA"
+    ],
+    "kidsBenefits": [
+      "PORADNIA TOKSYKOLOGICZNA DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "skull-outline"
+  },
+  {
+    "label": "Medycyna paliatywna",
+    "phrases": [
+      "medycyna paliatywna",
+      "opieka paliatywna",
+      "poradnia paliatywna"
+    ],
+    "benefits": [
+      "PORADNIA MEDYCYNY PALIATYWNEJ"
+    ],
+    "kidsBenefits": [
+      "PORADNIA MEDYCYNY PALIATYWNEJ DLA DZIECI"
+    ],
+    "category": "specjalista",
+    "icon": "flower-outline"
+  },
+  {
+    "label": "Hospicjum domowe",
+    "phrases": [
+      "hospicjum domowe",
+      "opieka paliatywna w domu",
+      "hospicjum"
+    ],
+    "benefits": [
+      "HOSPICJUM DOMOWE/ZESPÓŁ DOMOWEJ OPIEKI PALIATYWNEJ"
+    ],
+    "category": "inne",
+    "icon": "home-outline"
+  },
+  {
+    "label": "Hospicjum stacjonarne",
+    "phrases": [
+      "hospicjum stacjonarne",
+      "ośrodek opieki paliatywnej"
+    ],
+    "benefits": [
+      "HOSPICJUM STACJONARNE/ STACJONARNY OŚRODEK OPIEKI PALIATYWNEJ"
+    ],
+    "category": "inne",
+    "icon": "bed-outline"
+  },
+  {
+    "label": "Opieka długoterminowa w domu",
+    "phrases": [
+      "pielęgniarka środowiskowa",
+      "opieka długoterminowa",
+      "pielęgniarka domowa",
+      "opieka domowa"
+    ],
+    "benefits": [
+      "PIELĘGNIARSKA OPIEKA DŁUGOTERMINOWA DOMOWA",
+      "ZESPÓŁ DŁUGOTERMINOWEJ OPIEKI DOMOWEJ"
+    ],
+    "kidsBenefits": [
+      "PIELĘGNIARSKA OPIEKA DŁUGOTERMINOWA DOMOWA DLA DZIECI",
+      "ZESPÓŁ DŁUGOTERMINOWEJ OPIEKI DOMOWEJ DLA DZIECI"
+    ],
+    "category": "inne",
+    "icon": "home-outline"
+  },
+  {
+    "label": "Zakład opiekuńczo-leczniczy (ZOL)",
+    "phrases": [
+      "zol",
+      "zakład opiekuńczo leczniczy",
+      "opieka całodobowa",
+      "zakład opiekuńczy"
+    ],
+    "benefits": [
+      "ZAKŁAD/ODDZIAŁ OPIEKUŃCZO-LECZNICZY"
+    ],
+    "kidsBenefits": [
+      "ZAKŁAD/ODDZIAŁ OPIEKUŃCZO-LECZNICZY DLA DZIECI"
+    ],
+    "category": "inne",
+    "icon": "bed-outline"
+  },
+  {
+    "label": "Zakład pielęgnacyjno-opiekuńczy (ZPO)",
+    "phrases": [
+      "zpo",
+      "zakład pielęgnacyjno opiekuńczy",
+      "dom opieki"
+    ],
+    "benefits": [
+      "ZAKŁAD/ODDZIAŁ PIELĘGNACYJNO-OPIEKUŃCZY"
+    ],
+    "kidsBenefits": [
+      "ZAKŁAD/ODDZIAŁ PIELĘGNACYJNO-OPIEKUŃCZY DLA DZIECI"
+    ],
+    "category": "inne",
+    "icon": "bed-outline"
+  },
+  {
+    "label": "Psychiatria – oddział dzienny",
+    "phrases": [
+      "oddział dzienny psychiatryczny",
+      "psychiatria dzienna",
+      "szpital dzienny psychiatryczny"
+    ],
+    "benefits": [
+      "ODDZIAŁ DZIENNY PSYCHIATRYCZNY (OGÓLNY)"
+    ],
+    "category": "inne",
+    "icon": "sunny-outline"
+  },
+  {
+    "label": "Nerwice – oddział dzienny",
+    "phrases": [
+      "oddział dzienny nerwic",
+      "dzienny oddział nerwic",
+      "terapia dzienna nerwic"
+    ],
+    "benefits": [
+      "ODDZIAŁ DZIENNY ZABURZEŃ NERWICOWYCH"
+    ],
+    "kidsBenefits": [
+      "ODDZIAŁ DZIENNY ZABURZEŃ NERWICOWYCH DLA DZIECI"
+    ],
+    "category": "inne",
+    "icon": "sunny-outline"
+  },
+  {
+    "label": "Neurologia (oddział)",
+    "phrases": [
+      "oddział neurologiczny",
+      "neurologia szpital"
+    ],
+    "benefits": [
+      "ODDZIAŁ NEUROLOGICZNY"
+    ],
+    "kidsBenefits": [
+      "ODDZIAŁ NEUROLOGICZNY DLA DZIECI"
+    ],
+    "category": "inne",
+    "icon": "pulse-outline"
+  },
+  {
+    "label": "Ortopedia (oddział)",
+    "phrases": [
+      "oddział ortopedyczny",
+      "ortopedia szpital",
+      "chirurgia urazowo-ortopedyczna"
+    ],
+    "benefits": [
+      "ODDZIAŁ CHIRURGII URAZOWO-ORTOPEDYCZNEJ"
+    ],
+    "kidsBenefits": [
+      "ODDZIAŁ CHIRURGII URAZOWO-ORTOPEDYCZNEJ DLA DZIECI"
+    ],
+    "category": "inne",
+    "icon": "body-outline"
+  },
+  {
+    "label": "Okulistyka (oddział)",
+    "phrases": [
+      "oddział okulistyczny",
+      "okulistyka szpital"
+    ],
+    "benefits": [
+      "ODDZIAŁ OKULISTYCZNY"
+    ],
+    "kidsBenefits": [
+      "ODDZIAŁ OKULISTYCZNY DLA DZIECI"
+    ],
+    "category": "inne",
+    "icon": "eye-outline"
+  },
+  {
+    "label": "Laryngologia (oddział)",
+    "phrases": [
+      "oddział laryngologiczny",
+      "laryngologia szpital",
+      "usunięcie migdałków",
+      "migdałki"
+    ],
+    "benefits": [
+      "ODDZIAŁ OTORYNOLARYNGOLOGICZNY"
+    ],
+    "kidsBenefits": [
+      "ODDZIAŁ OTORYNOLARYNGOLOGICZNY DLA DZIECI"
+    ],
+    "category": "inne",
+    "icon": "ear-outline"
+  },
+  {
+    "label": "Urologia (oddział)",
+    "phrases": [
+      "oddział urologiczny",
+      "urologia szpital"
+    ],
+    "benefits": [
+      "ODDZIAŁ UROLOGICZNY"
+    ],
+    "kidsBenefits": [
+      "ODDZIAŁ UROLOGICZNY DLA DZIECI"
+    ],
+    "category": "inne",
+    "icon": "male-outline"
+  },
+  {
+    "label": "Ginekologia (oddział)",
+    "phrases": [
+      "oddział ginekologiczny",
+      "ginekologia szpital"
+    ],
+    "benefits": [
+      "ODDZIAŁ GINEKOLOGICZNY"
+    ],
+    "category": "inne",
+    "icon": "female-outline"
+  },
+  {
+    "label": "Chirurgia ogólna (oddział)",
+    "phrases": [
+      "oddział chirurgiczny",
+      "chirurgia szpital",
+      "operacja woreczka",
+      "pęcherzyk żółciowy",
+      "kamica żółciowa"
+    ],
+    "benefits": [
+      "ODDZIAŁ CHIRURGICZNY OGÓLNY"
+    ],
+    "category": "inne",
+    "icon": "cut-outline"
+  },
+  {
+    "label": "Choroby wewnętrzne (oddział)",
+    "phrases": [
+      "interna",
+      "internista szpital",
+      "oddział wewnętrzny",
+      "choroby wewnętrzne"
+    ],
+    "benefits": [
+      "ODDZIAŁ CHORÓB WEWNĘTRZNYCH"
+    ],
+    "kidsBenefits": [
+      "ODDZIAŁ CHORÓB WEWNĘTRZNYCH DLA DZIECI"
+    ],
+    "category": "inne",
+    "icon": "medkit-outline"
+  },
+  {
+    "label": "Endokrynologia (oddział)",
+    "phrases": [
+      "oddział endokrynologiczny",
+      "endokrynologia szpital"
+    ],
+    "benefits": [
+      "ODDZIAŁ ENDOKRYNOLOGICZNY"
+    ],
+    "kidsBenefits": [
+      "ODDZIAŁ ENDOKRYNOLOGICZNY DLA DZIECI"
+    ],
+    "category": "inne",
+    "icon": "flask-outline"
+  },
+  {
+    "label": "Gastroenterologia (oddział)",
+    "phrases": [
+      "oddział gastroenterologiczny",
+      "gastroenterologia szpital"
+    ],
+    "benefits": [
+      "ODDZIAŁ GASTROENTEROLOGICZNY"
+    ],
+    "kidsBenefits": [
+      "ODDZIAŁ GASTROENTEROLOGICZNY DLA DZIECI"
+    ],
+    "category": "inne",
+    "icon": "nutrition-outline"
+  },
+  {
+    "label": "Geriatria (oddział)",
+    "phrases": [
+      "oddział geriatryczny",
+      "geriatria szpital"
+    ],
+    "benefits": [
+      "ODDZIAŁ GERIATRYCZNY"
+    ],
+    "category": "inne",
+    "icon": "people-outline"
+  },
+  {
+    "label": "Reumatologia (oddział)",
+    "phrases": [
+      "oddział reumatologiczny",
+      "reumatologia szpital"
+    ],
+    "benefits": [
+      "ODDZIAŁ REUMATOLOGICZNY"
+    ],
+    "kidsBenefits": [
+      "ODDZIAŁ REUMATOLOGICZNY DLA DZIECI"
+    ],
+    "category": "inne",
+    "icon": "hand-right-outline"
+  },
+  {
+    "label": "Psychiatria (oddział)",
+    "phrases": [
+      "oddział psychiatryczny",
+      "szpital psychiatryczny",
+      "psychiatria szpital"
+    ],
+    "benefits": [
+      "ODDZIAŁ PSYCHIATRYCZNY (OGÓLNY)"
+    ],
+    "kidsBenefits": [
+      "ODDZIAŁ PSYCHIATRYCZNY (OGÓLNY) DLA DZIECI"
+    ],
+    "category": "inne",
+    "icon": "happy-outline"
+  },
+  {
+    "label": "Leczenie jednego dnia",
+    "phrases": [
+      "chirurgia jednego dnia",
+      "oddział jednego dnia",
+      "zabieg jednodniowy"
+    ],
+    "benefits": [
+      "ODDZIAŁ LECZENIA JEDNEGO DNIA"
+    ],
+    "kidsBenefits": [
+      "ODDZIAŁ LECZENIA JEDNEGO DNIA DLA DZIECI"
+    ],
+    "category": "inne",
+    "icon": "time-outline"
+  },
+  {
+    "label": "Alzheimer (oddział)",
+    "phrases": [
+      "alzheimer",
+      "oddział alzheimerowski",
+      "ośrodek alzheimerowski"
+    ],
+    "benefits": [
+      "ODDZIAŁ/OŚRODEK ALZHEIMEROWSKI"
+    ],
+    "category": "inne",
+    "icon": "people-outline"
+  }
+]
