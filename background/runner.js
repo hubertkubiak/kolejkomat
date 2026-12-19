@@ -1,1 +1,221 @@
-// placeholder
+/* global addEventListener, CapacitorKV, CapacitorNotifications, fetch */
+/**
+ * Kolejkomat — Capacitor Background Runner task.
+ *
+ * Runs in a headless JS context (no DOM, no IndexedDB). The app pushes a compact
+ * copy of watched searches/places here with the `syncConfig` event (see
+ * src/app/core/notifications/background-sync.service.ts). Once a day the OS fires
+ * `checkWatches`: we fetch the NFZ API, compare with the previous snapshot using
+ * the same rules as src/app/core/notifications/compare.ts and notify on drops.
+ *
+ * Copied to the web bundle as runners/runner.js (angular.json assets).
+ */
+
+var BASE = 'https://apinfz.nfz.gov.pl/app-itl-api-pcus';
+var UA = 'Kolejkomat/1.0 (Android; background check; unofficial NFZ waiting times app)';
+var CONFIG_KEY = 'config';
+var STATE_KEY = 'state';
+
+function readJson(key, fallback) {
+  try {
+    var v = CapacitorKV.get(key);
+    return v && v.value ? JSON.parse(v.value) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function writeJson(key, value) {
+  CapacitorKV.set(key, JSON.stringify(value));
+}
+
+/** Same as parsePcus() for the common "N dni / tygodni / miesięcy" texts. */
+function parseDays(pcus, applicable) {
+  if (applicable === false || !pcus) return null;
+  var t = String(pcus).toLowerCase().replace(',', '.');
+  var m = t.match(/(\d+(?:\.\d+)?)(?:\s*(?:-|do)\s*(\d+(?:\.\d+)?))?\s*([a-ząćęłńóśźż]+)?/);
+  if (!m) return null;
+  var v = Math.max(parseFloat(m[1]), m[2] ? parseFloat(m[2]) : 0);
+  var u = m[3] || 'dni';
+  var mult = /^(dz|dni|dnia|dzień|d)/.test(u) ? 1 : /^ty/.test(u) ? 7 : /^(m|mies)/.test(u) ? 30 : /^(rok|lat|roku)/.test(u) ? 365 : null;
+  return mult === null ? null : Math.round(v * mult);
+}
+
+/** Same rule as significantDrop() in compare.ts. */
+function significantDrop(prev, curr, t) {
+  if (prev === null || prev === undefined || curr === null || curr === undefined) return false;
+  if (curr >= prev) return false;
+  var diff = prev - curr;
+  var pct = prev === 0 ? 0 : (diff / prev) * 100;
+  return diff >= t.days && pct >= t.percent;
+}
+
+function haversineKm(a, b) {
+  var toRad = function (d) {
+    return (d * Math.PI) / 180;
+  };
+  var dLat = toRad(b[0] - a[0]);
+  var dLng = toRad(b[1] - a[1]);
+  var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(toRad(a[0])) * Math.cos(toRad(b[0])) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+function hashId(s) {
+  var h = 2166136261;
+  for (var i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 1) % 2147483000 || 1;
+}
+
+function getJson(path) {
+  return fetch(BASE + path, { method: 'GET', headers: { Accept: 'application/json', 'User-Agent': UA } }).then(function (r) {
+    if (r.status >= 400) throw new Error('HTTP ' + r.status);
+    return r.json();
+  });
+}
+
+function sleep(ms) {
+  return new Promise(function (r) {
+    setTimeout(r, ms);
+  });
+}
+
+function prettify(s) {
+  return String(s || '')
+    .toLowerCase()
+    .replace(/(^|\s)(\S)/g, function (_, sp, ch) {
+      return sp + ch.toUpperCase();
+    });
+}
+
+async function checkSearch(w, cfg, state, notifications) {
+  var items = [];
+  for (var i = 0; i < w.paths.length; i++) {
+    try {
+      var res = await getJson(w.paths[i]);
+      (res.data || []).forEach(function (d) {
+        if (w.benefits.indexOf(d.attributes.benefit) === -1) return;
+        items.push(d);
+      });
+    } catch (e) {
+      /* skip page */
+    }
+    await sleep(400); // polite to the API
+  }
+  if (!items.length) return;
+
+  var inRadius = items.filter(function (d) {
+    if (!w.center || w.radiusKm === null) return true;
+    var a = d.attributes;
+    var c = typeof a.latitude === 'number' && typeof a.longitude === 'number' ? [a.latitude, a.longitude] : w.coords[d.id];
+    return c ? haversineKm(w.center, c) <= w.radiusKm : false;
+  });
+
+  var best = null;
+  inRadius.forEach(function (d) {
+    var days = parseDays(d.attributes.dates && d.attributes.dates.pcus, d.attributes.dates && d.attributes.dates.applicable);
+    if (days !== null && (best === null || days < best.days)) best = { days: days, id: d.id, name: d.attributes.provider };
+  });
+  if (!best) return;
+
+  var prev = state.searches[w.id] || w.last;
+  var isNewPlace = prev && prev.queueIds && prev.queueIds.indexOf(best.id) === -1 && (prev.days === null || best.days < prev.days);
+  if (prev && (significantDrop(prev.days, best.days, cfg.thresholds) || isNewPlace)) {
+    notifications.push({
+      id: hashId('watch:' + w.id),
+      title: w.label + ': krótszy termin',
+      body: w.label + ' ' + w.where + ': teraz ok. ' + best.days + ' dni' + (prev.days !== null ? ' (było ' + prev.days + ')' : '') + ' · ' + prettify(best.name),
+      channelId: 'waits',
+      extra: { route: '/place/' + best.id },
+    });
+  }
+  state.searches[w.id] = {
+    at: Date.now(),
+    days: best.days,
+    queueId: best.id,
+    placeName: prettify(best.name),
+    queueIds: inRadius.map(function (d) {
+      return d.id;
+    }),
+    count: inRadius.length,
+  };
+}
+
+async function checkPlace(p, cfg, state, notifications) {
+  try {
+    var res = await getJson('/queues/' + encodeURIComponent(p.id) + '?format=json&api-version=1.4');
+    var a = res.data && res.data.attributes;
+    if (!a) return;
+    var days = parseDays(a.dates && a.dates.pcus, a.dates && a.dates.applicable);
+    var prevDays = state.places[p.id] !== undefined ? state.places[p.id].days : p.lastDays;
+    if (significantDrop(prevDays, days, cfg.thresholds)) {
+      notifications.push({
+        id: hashId('place:' + p.id),
+        title: 'Krótszy termin w obserwowanej placówce',
+        body: p.label + ', ' + p.benefit.toLowerCase() + ': teraz ok. ' + days + ' dni (było ' + prevDays + ')',
+        channelId: 'waits',
+        extra: { route: '/place/' + p.id },
+      });
+    }
+    state.places[p.id] = { at: Date.now(), days: days };
+  } catch (e) {
+    /* offline or API error — try next time */
+  }
+  await sleep(400);
+}
+
+/** App → runner: store the latest watches. Replaces runner state for removed watches. */
+addEventListener('syncConfig', function (resolve, reject, args) {
+  try {
+    var cfg = (args && args.config) || null;
+    if (cfg) {
+      writeJson(CONFIG_KEY, cfg);
+      var state = readJson(STATE_KEY, { searches: {}, places: {} });
+      var keepS = {};
+      cfg.searches.forEach(function (w) {
+        // the app just checked: its snapshot is the freshest baseline
+        if (w.last) keepS[w.id] = { at: Date.now(), days: w.last.days, queueId: w.last.queueId, queueIds: w.last.queueIds };
+        else if (state.searches[w.id]) keepS[w.id] = state.searches[w.id];
+      });
+      var keepP = {};
+      cfg.places.forEach(function (p) {
+        keepP[p.id] = { at: Date.now(), days: p.lastDays };
+      });
+      writeJson(STATE_KEY, { searches: keepS, places: keepP });
+    }
+    resolve();
+  } catch (e) {
+    reject(e);
+  }
+});
+
+/** App → runner: read snapshots made in the background (to avoid double notifications). */
+addEventListener('getState', function (resolve, reject) {
+  try {
+    resolve(readJson(STATE_KEY, { searches: {}, places: {} }));
+  } catch (e) {
+    reject(e);
+  }
+});
+
+/** OS → runner: the periodic task (configured in capacitor.config.ts, once a day). */
+addEventListener('checkWatches', async function (resolve, reject) {
+  try {
+    var cfg = readJson(CONFIG_KEY, null);
+    if (!cfg || !cfg.enabled || (!cfg.searches.length && !cfg.places.length)) {
+      resolve();
+      return;
+    }
+    var state = readJson(STATE_KEY, { searches: {}, places: {} });
+    var notifications = [];
+    for (var i = 0; i < cfg.searches.length; i++) await checkSearch(cfg.searches[i], cfg, state, notifications);
+    for (var j = 0; j < cfg.places.length; j++) await checkPlace(cfg.places[j], cfg, state, notifications);
+    writeJson(STATE_KEY, state);
+    if (notifications.length) CapacitorNotifications.schedule(notifications);
+    resolve();
+  } catch (e) {
+    reject(e);
+  }
+});

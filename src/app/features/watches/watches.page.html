@@ -1,0 +1,104 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Obserwowane</ion-title>
+    <ion-buttons slot="end">
+      @if (!empty()) {
+        <ion-button (click)="refresh()" [disabled]="checker.checking()" aria-label="Sprawdź teraz">
+          <ion-icon slot="icon-only" name="refresh-outline" />
+        </ion-button>
+      }
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($any($event))">
+    <ion-refresher-content pullingText="Pociągnij, aby sprawdzić teraz" refreshingText="Sprawdzam…" />
+  </ion-refresher>
+
+  <div class="page-narrow">
+    @if (empty()) {
+      <k-empty-state
+        illustration="bell"
+        title="Nic jeszcze nie obserwujesz"
+        text="Na dole wyników wyszukiwania dotknij „Obserwuj to wyszukiwanie”, a w szczegółach placówki dzwonka. Raz dziennie sprawdzimy prognozy i damy znać, gdy termin wyraźnie się skróci."
+      >
+        <ion-button (click)="goSearch()">Wyszukaj świadczenie</ion-button>
+      </k-empty-state>
+    } @else {
+      <p class="status muted" role="status">
+        @if (checker.checking()) {
+          Sprawdzam prognozy…
+        } @else if (lastCheck()) {
+          Ostatnie sprawdzenie: {{ lastCheck() }}. Kolejne automatycznie raz dziennie.
+        }
+        @if (!settings.settings().notificationsEnabled) {
+          <br /><strong>Powiadomienia są wyłączone w ustawieniach.</strong>
+        }
+      </p>
+
+      @if (places().length) {
+        <h2 class="section-title">Placówki ({{ places().length }}/{{ maxPlaces }})</h2>
+        @for (p of places(); track p.id) {
+          <article class="watch k-card" (click)="openPlace(p)" (keydown.enter)="openPlace(p)" tabindex="0" role="button" [attr.aria-label]="placeName(p) + ', ' + p.item.benefitLabel">
+            <k-wait-badge [wait]="waitOf(p.lastDays)" />
+            <div class="body">
+              <h3>{{ placeName(p) }}</h3>
+              <p class="muted">{{ p.item.benefitLabel }} · {{ p.item.addressLabel }}</p>
+              <p class="change">
+                @if (delta(p.previousDays, p.lastDays); as d) {
+                  <span [class]="d < 0 ? 'down' : 'up'">
+                    <ion-icon [name]="d < 0 ? 'arrow-down-outline' : 'arrow-up-outline'" aria-hidden="true" />
+                    {{ d < 0 ? 'krócej o ' + -d : 'dłużej o ' + d }} dni
+                  </span>
+                } @else {
+                  <span class="same"><ion-icon name="remove-outline" aria-hidden="true" /> bez zmian</span>
+                }
+                <span class="muted"> · sprawdzono {{ checkedAt(p.checkedAt) }}</span>
+              </p>
+              @if (debug()) {
+                <ion-button size="small" fill="outline" color="medium" (click)="simulatePlace(p, $event)">Debug: symuluj spadek</ion-button>
+              }
+            </div>
+            <ion-button fill="clear" color="medium" class="remove" (click)="removePlace(p, $event)" [attr.aria-label]="'Przestań obserwować ' + placeName(p)">
+              <ion-icon slot="icon-only" name="trash-outline" />
+            </ion-button>
+          </article>
+        }
+      }
+
+      @if (searches().length) {
+        <h2 class="section-title">Wyszukiwania ({{ searches().length }}/{{ maxWatches }})</h2>
+        @for (w of searches(); track w.id) {
+          <article class="watch k-card" (click)="openSearch(w)" (keydown.enter)="openSearch(w)" tabindex="0" role="button" [attr.aria-label]="w.query.target.label + ', ' + searchMeta(w)" data-cy="watch-item">
+            <k-wait-badge [wait]="waitOf(w.last?.days)" />
+            <div class="body">
+              <h3>{{ w.query.target.label }}</h3>
+              <p class="muted">{{ searchMeta(w) }}</p>
+              <p class="change">
+                @if (delta(w.previous?.days, w.last?.days); as d) {
+                  <span [class]="d < 0 ? 'down' : 'up'">
+                    <ion-icon [name]="d < 0 ? 'arrow-down-outline' : 'arrow-up-outline'" aria-hidden="true" />
+                    {{ d < 0 ? 'krócej o ' + -d : 'dłużej o ' + d }} dni
+                  </span>
+                } @else {
+                  <span class="same"><ion-icon name="remove-outline" aria-hidden="true" /> bez zmian</span>
+                }
+                <span class="muted"> · sprawdzono {{ checkedAt(w.last?.at) }}</span>
+              </p>
+              @if (w.last?.placeName) {
+                <button type="button" class="best" (click)="openBest(w, $event)">Najszybciej: {{ w.last!.placeName }}</button>
+              }
+              @if (debug()) {
+                <ion-button size="small" fill="outline" color="medium" (click)="simulate(w, $event)" data-cy="simulate-drop">Debug: symuluj spadek</ion-button>
+              }
+            </div>
+            <ion-button fill="clear" color="medium" class="remove" (click)="removeSearch(w, $event)" [attr.aria-label]="'Przestań obserwować ' + w.query.target.label">
+              <ion-icon slot="icon-only" name="trash-outline" />
+            </ion-button>
+          </article>
+        }
+      }
+    }
+  </div>
+</ion-content>
