@@ -23,13 +23,11 @@
   gap: 8px;
   padding: 4px 12px 8px;
   ion-segment {
-    flex: 0 0 auto;
-    width: auto;
-    min-width: 180px;
+    flex: 1 1 100%;
+    max-width: 420px;
   }
   .sort {
     flex: 1 1 150px;
-    max-width: 240px;
   }
   .filters {
     flex: 0 0 auto;

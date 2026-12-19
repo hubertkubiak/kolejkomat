@@ -45,6 +45,16 @@ const ACRONYMS = new Set([
   'AL',
   'LUX',
   'MED',
+  'PZU',
+  'SPSK',
+  'USK',
+  'CSK',
+  'WIM',
+  'CZD',
+  'IMID',
+  'SPZZOZ',
+  'ZZOZ',
+  'NZOZ',
 ]);
 
 /** Short words written in lower case (unless first). */

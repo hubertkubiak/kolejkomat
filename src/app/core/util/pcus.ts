@@ -62,6 +62,13 @@ export function parsePcus(pcus: string | null | undefined, applicable = true): W
   return { days, label: daysLabel(days), raw, applicable };
 }
 
+/** "ok. 11 dni" / "bez czekania (0 dni)" / raw text — for sentences. */
+export function waitPhrase(w: WaitEstimate): string {
+  if (w.days === null) return w.label;
+  if (w.days === 0) return 'bez czekania (0 dni)';
+  return `ok. ${w.label}`;
+}
+
 /** Comparator: ascending by days, unknown values last. */
 export function compareWait(a: WaitEstimate, b: WaitEstimate): number {
   if (a.days === null && b.days === null) return 0;

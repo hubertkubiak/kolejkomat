@@ -63,3 +63,12 @@ describe('waitLevel', () => {
     expect(waitLevel(null)).toBe('unknown');
   });
 });
+
+describe('waitPhrase', () => {
+  it('reads naturally', async () => {
+    const { waitPhrase } = await import('./pcus');
+    expect(waitPhrase(parsePcus('11 dni'))).toBe('ok. 11 dni');
+    expect(waitPhrase(parsePcus('0 dni'))).toBe('bez czekania (0 dni)');
+    expect(waitPhrase(parsePcus('xyz'))).toBe('xyz');
+  });
+});

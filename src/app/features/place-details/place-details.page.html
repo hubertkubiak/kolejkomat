@@ -48,7 +48,7 @@
       <section class="forecast k-card" aria-labelledby="forecast-h">
         <k-wait-badge [wait]="i.wait" size="large" />
         <div>
-          <h2 id="forecast-h">Prognoza NFZ: {{ i.wait.days !== null ? 'ok. ' + i.wait.label : i.wait.label }}</h2>
+          <h2 id="forecast-h">Prognoza NFZ: {{ waitPhrase(i.wait) }}</h2>
           @if (asOf()) {
             <p class="muted">stan na {{ asOf() }}</p>
           }

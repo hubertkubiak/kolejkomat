@@ -31,6 +31,7 @@ import { BackgroundSyncService } from '../../core/notifications/background-sync.
 import { hashId, NotificationsService } from '../../core/notifications/notifications.service';
 import { ActionsService } from '../../core/platform/actions.service';
 import { formatDate, formatDistance, monthLocative, plural, websiteHref } from '../../core/util/format';
+import { waitPhrase } from '../../core/util/pcus';
 import { EmptyStateComponent } from '../../shared/empty-state.component';
 import { WaitBadgeComponent } from '../../shared/wait-badge.component';
 import { ResultsMapComponent } from '../map/results-map.component';
@@ -294,6 +295,7 @@ export class PlaceDetailsPage implements OnInit {
   }
 
   formatDay = (iso: string) => formatDate(iso);
+  waitPhrase = waitPhrase;
   amenityText = (v: boolean | null) => (v === true ? 'Tak' : v === false ? 'Nie' : 'Brak informacji');
 
   private async showToast(message: string): Promise<void> {

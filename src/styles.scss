@@ -54,6 +54,19 @@ ion-content {
   --padding-bottom: 24px;
 }
 
+// Calm sentence-case buttons instead of Material's upper case
+ion-button,
+ion-segment-button,
+ion-back-button,
+ion-tab-button {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+ion-button {
+  font-weight: 600;
+}
+
 // Minimum 48dp touch targets
 ion-button,
 ion-chip,
