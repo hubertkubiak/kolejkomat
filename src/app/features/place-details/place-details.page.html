@@ -1,0 +1,245 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/search" />
+    </ion-buttons>
+    <ion-title>Szczegóły</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleWatch()" [attr.aria-label]="isWatched() ? 'Wyłącz powiadomienia o krótszym terminie' : 'Powiadom o krótszym terminie'" [attr.aria-pressed]="isWatched()" data-cy="watch-place">
+        <ion-icon slot="icon-only" [name]="isWatched() ? 'notifications' : 'notifications-outline'" />
+      </ion-button>
+      <ion-button (click)="toggleFavorite()" [attr.aria-label]="isFavorite() ? 'Usuń z ulubionych' : 'Dodaj do ulubionych'" [attr.aria-pressed]="isFavorite()" data-cy="favorite">
+        <ion-icon slot="icon-only" [name]="isFavorite() ? 'star' : 'star-outline'" [color]="isFavorite() ? 'warning' : undefined" />
+      </ion-button>
+      <ion-button (click)="share()" aria-label="Udostępnij">
+        <ion-icon slot="icon-only" name="share-social-outline" />
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page-narrow wrap">
+    @if (item(); as i) {
+      @if (offline()) {
+        <div class="notice warning" role="status">
+          <ion-icon name="cloud-offline-outline" aria-hidden="true" />
+          <span><strong>Dane z pamięci.</strong> Nie udało się pobrać aktualnych danych.</span>
+        </div>
+      }
+
+      <header class="head">
+        <p class="benefit">{{ i.benefitLabel }}</p>
+        <h1>{{ name() }}</h1>
+        @if (i.placeLabel && i.placeLabel !== name()) {
+          <p class="place">{{ i.placeLabel }}</p>
+        }
+        <div class="tags">
+          @if (noReferral()) {
+            <span class="tag ok">bez skierowania</span>
+          }
+          @if (i.case === 2) {
+            <span class="tag urgent">przypadek pilny</span>
+          }
+        </div>
+      </header>
+
+      <!-- Forecast -->
+      <section class="forecast k-card" aria-labelledby="forecast-h">
+        <k-wait-badge [wait]="i.wait" size="large" />
+        <div>
+          <h2 id="forecast-h">Prognoza NFZ: {{ i.wait.days !== null ? 'ok. ' + i.wait.label : i.wait.label }}</h2>
+          @if (asOf()) {
+            <p class="muted">stan na {{ asOf() }}</p>
+          }
+          <p class="small">To prognoza czasu oczekiwania, a nie zarezerwowany termin. Termin ustalisz, dzwoniąc do rejestracji.</p>
+        </div>
+      </section>
+
+      <!-- Appointment -->
+      @if (appointment(); as a) {
+        <section class="appt k-card" aria-labelledby="appt-h">
+          <ion-icon name="calendar-outline" aria-hidden="true" color="primary" />
+          <div class="appt-body">
+            <h2 id="appt-h">Twoja wizyta: {{ formatDay(a.date) }}{{ a.time ? ', godz. ' + a.time : '' }}</h2>
+            <p class="muted">
+              @if (appointmentInDays()! > 0) {
+                za {{ appointmentInDays() }} {{ appointmentInDays() === 1 ? 'dzień' : 'dni' }}
+              } @else if (appointmentInDays() === 0) {
+                dzisiaj
+              } @else {
+                wizyta już minęła
+              }
+              {{ a.note ? '· ' + a.note : '' }}
+            </p>
+            @if (fasterElsewhere(); as w) {
+              <div class="notice" role="note">
+                <ion-icon name="sparkles-outline" aria-hidden="true" color="primary" />
+                <span>
+                  Obserwowane wyszukiwanie „{{ w.query.target.label }}” znalazło termin ok. {{ w.last!.days }} dni ({{ w.last!.placeName }}).
+                  Możesz zapisać się tam i wypisać z obecnej kolejki.
+                  <ion-button size="small" fill="clear" (click)="openWatch()">Zobacz</ion-button>
+                </span>
+              </div>
+            }
+            <div class="row-buttons">
+              <ion-button size="small" fill="outline" (click)="addToCalendar()">Dodaj do kalendarza</ion-button>
+              <ion-button size="small" fill="clear" (click)="editAppointment()">Zmień</ion-button>
+              <ion-button size="small" fill="clear" color="medium" (click)="removeAppointment()">Usuń</ion-button>
+            </div>
+          </div>
+        </section>
+      }
+
+      <!-- Contact -->
+      <section aria-labelledby="contact-h">
+        <h2 class="section-title" id="contact-h">Kontakt</h2>
+        @if (i.phones.length) {
+          <div class="phones">
+            @for (p of i.phones; track p.href; let first = $first) {
+              <ion-button [color]="first ? 'tertiary' : 'primary'" [fill]="first ? 'solid' : 'outline'" expand="block" (click)="actions.call(p.href)" [attr.aria-label]="p.label + ': zadzwoń ' + p.display">
+                <ion-icon slot="start" name="call-outline" aria-hidden="true" />
+                <span class="phone-label">{{ p.label }}</span>
+                <span class="phone-num tabular">{{ p.display }}</span>
+              </ion-button>
+            }
+          </div>
+        } @else {
+          <p class="muted">Brak numeru telefonu w danych NFZ.</p>
+        }
+        @if (website()) {
+          <ion-button fill="clear" (click)="actions.open(website())">
+            <ion-icon slot="start" name="globe-outline" aria-hidden="true" />
+            {{ i.website!.toLowerCase() }}
+          </ion-button>
+        }
+        @if (!appointment()) {
+          <ion-button fill="outline" expand="block" (click)="editAppointment()" class="have-appt" data-cy="have-appointment">
+            <ion-icon slot="start" name="calendar-outline" aria-hidden="true" />
+            Mam termin – zapisz i przypomnij
+          </ion-button>
+        }
+      </section>
+
+      <!-- Statistics -->
+      @if (statsSentences().length) {
+        <section aria-labelledby="stats-h">
+          <h2 class="section-title" id="stats-h">Kolejka w liczbach</h2>
+          <div class="k-card stats">
+            @for (s of statsSentences(); track s) {
+              <p>{{ s }}</p>
+            }
+            @if (estimate(); as e) {
+              <div class="estimate" aria-label="Szacunek orientacyjny">
+                <p class="est-title">Ile to może potrwać? <span class="badge-approx">orientacyjnie</span></p>
+                <div class="queue-bar" aria-hidden="true">
+                  @for (s of e.segments; track s) {
+                    <span class="seg"></span>
+                  }
+                </div>
+                <p class="small">
+                  Przyjmują ok. {{ e.perMonth }} {{ e.perMonth === 1 ? 'osobę' : 'osób' }} miesięcznie, a czeka {{ e.awaiting }}.
+                  Przy takim tempie kolejka przesuwa się w {{ e.label }}. Każdy kafelek to miesiąc przyjęć.
+                </p>
+              </div>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- Address -->
+      <section aria-labelledby="addr-h">
+        <h2 class="section-title" id="addr-h">Adres i dojazd</h2>
+        <div class="k-card addr">
+          <p class="addr-line">
+            <ion-icon name="location-outline" aria-hidden="true" />
+            <span>{{ i.addressLabel }}{{ distance() ? ' · ' + distance() : '' }}</span>
+          </p>
+          @if (i.coords) {
+            <div class="mini-map">
+              <k-results-map [results]="[i]" [center]="i.coords" [interactive]="false" [zoom]="15" [showMe]="false" />
+            </div>
+          }
+          @if (i.transport) {
+            <p class="addr-line">
+              <ion-icon name="bus-outline" aria-hidden="true" />
+              <span>Komunikacja miejska: linie {{ i.transport }}</span>
+            </p>
+          }
+          @if (i.buildingType) {
+            <p class="addr-line">
+              <ion-icon name="business-outline" aria-hidden="true" />
+              <span>Budynek {{ i.buildingType === 1 ? 'parterowy' : 'wielokondygnacyjny' }}</span>
+            </p>
+          }
+          <ion-button expand="block" (click)="actions.navigate(i)">
+            <ion-icon slot="start" name="navigate-outline" aria-hidden="true" />
+            Prowadź
+          </ion-button>
+        </div>
+      </section>
+
+      <!-- Amenities -->
+      <section aria-labelledby="amen-h">
+        <h2 class="section-title" id="amen-h">Udogodnienia</h2>
+        <ion-list class="k-card amen" lines="full">
+          @for (a of amenities(); track a.key) {
+            <ion-item>
+              <ion-icon slot="start" [name]="a.icon" aria-hidden="true" color="primary" />
+              <ion-label class="ion-text-wrap">{{ a.label }}</ion-label>
+              <ion-note slot="end" [class]="'v-' + (a.value === true ? 'yes' : a.value === false ? 'no' : 'na')">
+                <ion-icon [name]="a.value === true ? 'checkmark-circle-outline' : a.value === false ? 'close-circle-outline' : 'help-circle-outline'" aria-hidden="true" />
+                {{ amenityText(a.value) }}
+              </ion-note>
+            </ion-item>
+          }
+        </ion-list>
+      </section>
+
+      <!-- Children -->
+      <section aria-labelledby="kids-h">
+        <h2 class="section-title" id="kids-h">Dzieci</h2>
+        <div class="k-card pad">
+          @if (i.children.accepts === true) {
+            <p>Przyjmuje dzieci{{ i.children.ageRanges.length ? ': ' + i.children.ageRanges.join(', ') + ' lat' : '' }}.</p>
+          } @else if (i.children.accepts === false) {
+            <p>Nie przyjmuje dzieci.</p>
+          } @else {
+            <p class="muted">Brak informacji.</p>
+          }
+        </div>
+      </section>
+
+      <!-- Other places -->
+      @if (otherPlaces().length) {
+        <section aria-labelledby="other-h">
+          <h2 class="section-title" id="other-h">Ten świadczeniodawca ma też inne miejsca</h2>
+          <ion-list class="k-card" lines="full">
+            @for (o of otherPlaces(); track o.id) {
+              <ion-item button (click)="openOther(o)">
+                <ion-label class="ion-text-wrap">
+                  <h3>{{ o.placeLabel || o.providerLabel }}</h3>
+                  <p>{{ o.addressLabel }}</p>
+                </ion-label>
+                <ion-note slot="end" class="tabular other-days">{{ o.wait.days !== null ? o.wait.label : o.wait.label }}</ion-note>
+              </ion-item>
+            }
+          </ion-list>
+        </section>
+      }
+
+      <p class="disclaimer">Źródło: NFZ, „Terminy leczenia”. Aplikacja nieoficjalna, nie jest poradą medyczną ani systemem rejestracji.</p>
+    } @else if (loading()) {
+      <div class="k-card pad" aria-hidden="true">
+        <ion-skeleton-text animated style="width: 40%" />
+        <ion-skeleton-text animated style="width: 90%; height: 24px" />
+        <ion-skeleton-text animated style="width: 70%" />
+        <ion-skeleton-text animated style="width: 100%; height: 120px; margin-top: 16px" />
+      </div>
+    } @else {
+      <k-empty-state illustration="error" title="Nie udało się wczytać placówki" [text]="error() ?? ''">
+        <ion-button (click)="load(true)">Spróbuj ponownie</ion-button>
+      </k-empty-state>
+    }
+  </div>
+</ion-content>
