@@ -18,12 +18,20 @@ jobs:
     name: Lint & unit tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - name: npm ci
+        shell: bash
+        run: |
+          node -v && npm -v
+          set -o pipefail
+          npm ci --no-audit --no-fund 2>&1 | tee "$RUNNER_TEMP/npm-ci.log" || {
+            echo "::error title=npm ci failed::$(tail -c 900 "$RUNNER_TEMP/npm-ci.log" | tr '\n' ' ')"
+            exit 1
+          }
       - run: npm run lint
       - run: npm run test:ci
       - run: npm run build
@@ -32,8 +40,8 @@ jobs:
     name: Validate synonyms against NFZ API
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
       - name: Validate (live API v1.4)
@@ -43,19 +51,27 @@ jobs:
     name: Cypress (browser)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - name: npm ci
+        shell: bash
+        run: |
+          node -v && npm -v
+          set -o pipefail
+          npm ci --no-audit --no-fund 2>&1 | tee "$RUNNER_TEMP/npm-ci.log" || {
+            echo "::error title=npm ci failed::$(tail -c 900 "$RUNNER_TEMP/npm-ci.log" | tr '\n' ' ')"
+            exit 1
+          }
       - uses: cypress-io/github-action@v6
         with:
           install: false
           start: npx ng serve --port 4200
           wait-on: 'http://localhost:4200'
           wait-on-timeout: 180
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: failure()
         with:
           name: cypress-screenshots
@@ -68,8 +84,8 @@ jobs:
     env:
       HAS_SIGNING_KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
@@ -79,7 +95,15 @@ jobs:
           java-version: 21
           cache: gradle
       - uses: android-actions/setup-android@v3
-      - run: npm ci
+      - name: npm ci
+        shell: bash
+        run: |
+          node -v && npm -v
+          set -o pipefail
+          npm ci --no-audit --no-fund 2>&1 | tee "$RUNNER_TEMP/npm-ci.log" || {
+            echo "::error title=npm ci failed::$(tail -c 900 "$RUNNER_TEMP/npm-ci.log" | tr '\n' ' ')"
+            exit 1
+          }
       - run: npm run android:sync
       - name: Debug APK
         working-directory: android
@@ -96,7 +120,7 @@ jobs:
           KOLEJKOMAT_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KOLEJKOMAT_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: ./gradlew :app:bundleRelease --no-daemon
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: kolejkomat-android
           path: |
