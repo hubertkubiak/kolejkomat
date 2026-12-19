@@ -1,0 +1,116 @@
+.title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  white-space: normal;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--k-muted);
+  white-space: normal;
+}
+
+.controls {
+  --min-height: 56px;
+}
+
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 8px;
+  ion-segment {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 180px;
+  }
+  .sort {
+    flex: 1 1 150px;
+    max-width: 240px;
+  }
+  .filters {
+    flex: 0 0 auto;
+    margin: 0;
+    ion-badge {
+      margin-left: 6px;
+    }
+  }
+}
+
+.wrap {
+  padding: 12px;
+}
+
+.official {
+  font-size: 0.78rem;
+  color: var(--k-muted);
+  margin: 0 4px 10px;
+}
+
+.notice {
+  margin-bottom: 12px;
+}
+
+.geo-note {
+  font-size: 0.85rem;
+  color: var(--k-muted);
+  text-align: center;
+  margin: 8px 0 16px;
+}
+
+.watch-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 16px;
+  margin: 20px 0 8px;
+  > ion-icon {
+    font-size: 28px;
+  }
+  > div {
+    flex: 1 1 220px;
+  }
+  p {
+    margin: 4px 0 0;
+    color: var(--k-muted);
+    font-size: 0.9rem;
+  }
+  ion-button {
+    flex: 1 1 100%;
+    margin: 0;
+  }
+}
+
+.map-mode .wrap {
+  padding-bottom: 0;
+}
+
+.map-wrap {
+  position: absolute;
+  inset: 0;
+  top: auto;
+  height: 100%;
+}
+
+.map-wrap k-results-map {
+  height: 100%;
+}
+
+.map-note {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 500;
+  background: var(--k-surface);
+  border: 1px solid var(--k-border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  box-shadow: var(--k-shadow);
+  white-space: nowrap;
+}

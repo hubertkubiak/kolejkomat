@@ -1,0 +1,205 @@
+import { Component, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import {
+  IonBackButton,
+  IonBadge,
+  IonButton,
+  IonButtons,
+  IonContent,
+  IonHeader,
+  IonIcon,
+  IonLabel,
+  IonModal,
+  IonProgressBar,
+  IonRefresher,
+  IonRefresherContent,
+  IonSegment,
+  IonSegmentButton,
+  IonSelect,
+  IonSelectOption,
+  IonTitle,
+  IonToolbar,
+  ModalController,
+  ToastController,
+} from '@ionic/angular';
+import { BenefitsRepository } from '../../core/data/benefits.repository';
+import { radiusLabel } from '../../core/data/results';
+import { SearchStore } from '../../core/data/search.store';
+import { WatchesRepository, WatchLimitError } from '../../core/data/watches.repository';
+import { QueueResult, ResultFilters, SortMode, CHILD_AGE_LABELS } from '../../core/domain/models';
+import { snapshotFrom, coordsMap } from '../../core/notifications/watch-checker.service';
+import { BackgroundSyncService } from '../../core/notifications/background-sync.service';
+import { NotificationsService } from '../../core/notifications/notifications.service';
+import { ActionsService } from '../../core/platform/actions.service';
+import { formatDate, plural } from '../../core/util/format';
+import { EmptyStateComponent } from '../../shared/empty-state.component';
+import { PlaceCardComponent } from '../../shared/place-card.component';
+import { SkeletonCardComponent } from '../../shared/skeleton-card.component';
+import { ResultsMapComponent } from '../map/results-map.component';
+import { FiltersSheetComponent } from './filters-sheet.component';
+
+@Component({
+  selector: 'k-results',
+  imports: [
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonButtons,
+    IonBackButton,
+    IonButton,
+    IonIcon,
+    IonContent,
+    IonSegment,
+    IonSegmentButton,
+    IonLabel,
+    IonSelect,
+    IonSelectOption,
+    IonProgressBar,
+    IonBadge,
+    IonRefresher,
+    IonRefresherContent,
+    IonModal,
+    PlaceCardComponent,
+    SkeletonCardComponent,
+    EmptyStateComponent,
+    ResultsMapComponent,
+  ],
+  templateUrl: './results.page.html',
+  styleUrl: './results.page.scss',
+})
+export class ResultsPage {
+  private readonly router = inject(Router);
+  private readonly modal = inject(ModalController);
+  private readonly toast = inject(ToastController);
+  private readonly watches = inject(WatchesRepository);
+  private readonly bg = inject(BackgroundSyncService);
+  private readonly notifications = inject(NotificationsService);
+  private readonly actions = inject(ActionsService);
+  private readonly benefits = inject(BenefitsRepository);
+  readonly store = inject(SearchStore);
+
+  readonly view = signal<'list' | 'map'>('list');
+  readonly selected = signal<QueueResult | null>(null);
+  readonly skeletons = [1, 2, 3, 4];
+
+  readonly query = this.store.query;
+  readonly hasCenter = computed(() => !!this.query()?.location?.coords);
+  readonly results = this.store.results;
+  readonly mapResults = computed(() => this.results().filter((r) => r.coords));
+  readonly withoutCoords = computed(() => this.results().length - this.mapResults().length);
+
+  readonly title = computed(() => this.query()?.target.label ?? 'Wyniki');
+  readonly subtitle = computed(() => {
+    const q = this.query();
+    if (!q) return '';
+    const n = this.results().length;
+    const where = !q.location || q.radius === 'country' ? 'cała Polska' : `${q.location.name} · ${radiusLabel(q.radius)}`;
+    const extras = [q.urgent ? 'pilne' : null, q.child ? `dziecko ${CHILD_AGE_LABELS[q.child]}` : null].filter(Boolean);
+    return [`${n} ${plural(n, 'miejsce', 'miejsca', 'miejsc')}`, where, ...extras].join(' · ');
+  });
+  readonly officialNames = computed(() => {
+    const q = this.query();
+    if (!q) return '';
+    const names = q.child && q.target.kidsBenefits?.length ? q.target.kidsBenefits : q.target.benefits;
+    return names.join(' · ');
+  });
+  readonly loading = computed(() => this.store.status() === 'loading');
+  readonly showSkeleton = computed(() => this.loading() && !this.store.raw().length);
+  readonly progressValue = computed(() => {
+    const p = this.store.progress();
+    return p.pagesPlanned ? Math.min(1, p.pagesDone / p.pagesPlanned) : 0;
+  });
+  readonly fetchedLabel = computed(() => {
+    const t = this.store.fetchedAt();
+    if (!t) return '';
+    const d = new Date(t);
+    return `${formatDate(d.toISOString().slice(0, 10))}, ${d.toTimeString().slice(0, 5)}`;
+  });
+  readonly isWatched = computed(() => {
+    const q = this.query();
+    this.watches.searches();
+    return q ? this.watches.isWatched(q) : false;
+  });
+  readonly emptyHint = computed(() => {
+    const q = this.query();
+    if (this.store.activeFilterCount()) return 'Żadne miejsce nie spełnia wybranych filtrów. Spróbuj je poluzować.';
+    if (q && typeof q.radius === 'number') return 'Zwiększ promień wyszukiwania albo sprawdź podobne świadczenia.';
+    return 'Spróbuj podobnego świadczenia albo wyszukaj bez opcji „pilne” / „dla dziecka”.';
+  });
+
+  constructor() {
+    if (!this.store.query()) void this.router.navigate(['/tabs/search'], { replaceUrl: true });
+  }
+
+  noReferral(r: QueueResult): boolean {
+    return this.benefits.isNoReferral(r.benefit);
+  }
+
+  showBenefit(): boolean {
+    const q = this.query();
+    return !!q && (q.target.benefits.length > 1 || (q.target.kidsBenefits?.length ?? 0) > 1);
+  }
+
+  setSort(mode: SortMode): void {
+    this.store.sort.set(mode);
+  }
+
+  async openFilters(): Promise<void> {
+    const m = await this.modal.create({
+      component: FiltersSheetComponent,
+      componentProps: { filters: this.store.filters() },
+      breakpoints: [0, 0.75, 1],
+      initialBreakpoint: 0.75,
+      cssClass: 'sheet-modal',
+    });
+    await m.present();
+    const { data, role } = await m.onWillDismiss<ResultFilters>();
+    if (role === 'apply' && data) this.store.filters.set(data);
+  }
+
+  open(r: QueueResult): void {
+    this.selected.set(null);
+    void this.router.navigate(['/place', r.id], { state: { item: r } });
+  }
+
+  retry(): void {
+    const q = this.query();
+    if (q) void this.store.run(q, { force: true });
+  }
+
+  async refresh(ev: CustomEvent): Promise<void> {
+    const q = this.query();
+    if (q) await this.store.run(q, { force: true });
+    (ev.target as HTMLIonRefresherElement).complete();
+  }
+
+  async watch(): Promise<void> {
+    const q = this.query();
+    if (!q) return;
+    if (this.isWatched()) {
+      await this.watches.removeSearch(WatchesRepository.watchId(q));
+      await this.bg.sync();
+      await this.showToast('Przestano obserwować to wyszukiwanie.');
+      return;
+    }
+    try {
+      const w = await this.watches.addSearch(q, snapshotFrom(this.store.raw()));
+      await this.watches.updateSearch(w.id, { coords: coordsMap(this.store.raw()) });
+      await this.actions.tap('medium');
+      await this.notifications.ensurePermission();
+      await this.bg.sync();
+      await this.showToast('Obserwujesz to wyszukiwanie. Damy znać, gdy w okolicy pojawi się wyraźnie krótszy termin.');
+    } catch (e) {
+      await this.showToast(e instanceof WatchLimitError ? e.message : 'Nie udało się zapisać obserwowania.');
+    }
+  }
+
+  howItWorks(): void {
+    void this.router.navigate(['/how-it-works']);
+  }
+
+  private async showToast(message: string): Promise<void> {
+    const t = await this.toast.create({ message, duration: 3000, position: 'bottom' });
+    await t.present();
+  }
+}

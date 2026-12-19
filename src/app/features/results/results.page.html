@@ -1,0 +1,147 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/search" />
+    </ion-buttons>
+    <ion-title>
+      <div class="title">{{ title() }}</div>
+      <div class="subtitle" data-cy="results-subtitle">{{ subtitle() }}</div>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="howItWorks()" aria-label="Jak to działa">
+        <ion-icon slot="icon-only" name="help-circle-outline" />
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  @if (loading()) {
+    <ion-progress-bar [value]="progressValue()" [type]="progressValue() ? 'determinate' : 'indeterminate'" aria-label="Pobieranie wyników" />
+  }
+  <ion-toolbar class="controls">
+    <div class="controls-row">
+      <ion-segment [value]="view()" (ionChange)="view.set($any($event.detail.value))" aria-label="Widok">
+        <ion-segment-button value="list" data-cy="view-list">
+          <ion-icon name="list-outline" aria-hidden="true" />
+          <ion-label>Lista</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="map" data-cy="view-map">
+          <ion-icon name="map-outline" aria-hidden="true" />
+          <ion-label>Mapa</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+      <ion-select
+        class="sort"
+        interface="popover"
+        label="Sortuj"
+        labelPlacement="stacked"
+        [value]="store.sort()"
+        (ionChange)="setSort($any($event).detail.value)"
+      >
+        <ion-select-option value="fastest">Najszybciej</ion-select-option>
+        <ion-select-option value="nearest" [disabled]="!hasCenter()">Najbliżej</ion-select-option>
+        <ion-select-option value="fewest">Najmniej oczekujących</ion-select-option>
+      </ion-select>
+      <ion-button fill="outline" class="filters" (click)="openFilters()" data-cy="filters">
+        <ion-icon slot="start" name="options-outline" aria-hidden="true" />
+        Filtry
+        @if (store.activeFilterCount()) {
+          <ion-badge color="primary">{{ store.activeFilterCount() }}</ion-badge>
+        }
+      </ion-button>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [scrollY]="view() === 'list'" [class.map-mode]="view() === 'map'">
+  @if (view() === 'list') {
+    <ion-refresher slot="fixed" (ionRefresh)="refresh($any($event))">
+      <ion-refresher-content pullingText="Pociągnij, aby odświeżyć" refreshingText="Odświeżam…" />
+    </ion-refresher>
+  }
+
+  <div class="page-narrow wrap">
+    @if (store.offline()) {
+      <div class="notice warning" role="status" data-cy="offline-notice">
+        <ion-icon name="cloud-offline-outline" aria-hidden="true" />
+        <span><strong>Dane z pamięci</strong> (pobrane {{ fetchedLabel() }}). Brak połączenia z internetem.</span>
+      </div>
+    }
+
+    @if (view() === 'list') {
+      @if (officialNames()) {
+        <p class="official">Nazwa w NFZ: {{ officialNames() }}</p>
+      }
+
+      @if (showSkeleton()) {
+        <p class="visually-hidden" role="status">Ładowanie wyników…</p>
+        @for (s of skeletons; track s) {
+          <k-skeleton-card />
+        }
+      } @else if (store.status() === 'error') {
+        <k-empty-state illustration="error" title="Nie udało się pobrać danych" [text]="store.error() ?? ''">
+          <ion-button (click)="retry()">
+            <ion-icon slot="start" name="refresh-outline" aria-hidden="true" />
+            Spróbuj ponownie
+          </ion-button>
+        </k-empty-state>
+      } @else {
+        @for (r of results(); track r.id) {
+          <k-place-card [item]="r" [hasCenter]="hasCenter()" [showBenefit]="showBenefit()" [noReferral]="noReferral(r)" (open)="open($event)" />
+        } @empty {
+          @if (!loading()) {
+            <k-empty-state illustration="search" title="Brak wyników" [text]="emptyHint()">
+              <ion-button fill="outline" routerDirection="back" (click)="howItWorks()">Jak działają kolejki NFZ?</ion-button>
+            </k-empty-state>
+          }
+        }
+
+        @if (loading() && store.raw().length) {
+          <k-skeleton-card />
+        }
+        @if (store.progress().geocodePending > 0) {
+          <p class="geo-note" role="status">Ustalam odległości ({{ store.progress().geocodePending }})…</p>
+        }
+        @if (store.truncated() && !loading()) {
+          <p class="geo-note">Pokazujemy najszybsze terminy (pierwsze strony wyników NFZ). Zawęź promień, aby zobaczyć wszystkie.</p>
+        }
+
+        @if (store.status() === 'done' && query()) {
+          <div class="watch-box k-card">
+            <ion-icon [name]="isWatched() ? 'notifications' : 'notifications-outline'" aria-hidden="true" color="primary" />
+            <div>
+              <strong>{{ isWatched() ? 'Obserwujesz to wyszukiwanie' : 'Chcesz wiedzieć, gdy termin się skróci?' }}</strong>
+              <p>Sprawdzamy raz dziennie i powiadomimy, gdy najkrótszy czas w okolicy wyraźnie spadnie.</p>
+            </div>
+            <ion-button [fill]="isWatched() ? 'outline' : 'solid'" (click)="watch()" data-cy="watch-search">
+              {{ isWatched() ? 'Przestań obserwować' : 'Obserwuj to wyszukiwanie' }}
+            </ion-button>
+          </div>
+        }
+      }
+    }
+  </div>
+
+  @if (view() === 'map') {
+    <div class="map-wrap">
+      <k-results-map [results]="mapResults()" [center]="query()?.location?.coords ?? null" (select)="selected.set($event)" />
+      @if (withoutCoords() > 0) {
+        <div class="map-note" role="status">{{ withoutCoords() }} {{ withoutCoords() === 1 ? 'miejsce bez' : 'miejsc bez' }} współrzędnych – są na liście.</div>
+      }
+    </div>
+  }
+
+  <ion-modal
+    [isOpen]="!!selected()"
+    [breakpoints]="[0, 0.5, 0.85]"
+    [initialBreakpoint]="0.5"
+    (didDismiss)="selected.set(null)"
+    class="sheet-modal"
+  >
+    <ng-template>
+      <ion-content class="ion-padding">
+        @if (selected(); as s) {
+          <k-place-card [item]="s" [hasCenter]="hasCenter()" [showBenefit]="showBenefit()" [noReferral]="noReferral(s)" (open)="open($event)" />
+        }
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>
