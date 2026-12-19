@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kolejkomat</string>
+    <string name="title_activity_main">Kolejkomat</string>
+    <string name="package_name">pl.kolejkomat.app</string>
+    <string name="custom_url_scheme">pl.kolejkomat.app</string>
+    <string name="widget_description">Najkrótszy termin w obserwowanym wyszukiwaniu</string>
+</resources>
