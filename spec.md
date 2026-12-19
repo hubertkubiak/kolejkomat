@@ -341,3 +341,29 @@ background/
 - Publiczne repo na GitHubie z README po angielsku: zrzuty ekranu (jasny i ciemny), GIF z wyszukiwaniem, lista funkcji, architektura (krótki diagram), link do Google Play, informacja o źródle danych.
 - GitHub Actions: lint, unit testy, Cypress (przeglądarka), build podpisanego AAB jako artefakt (klucz w sekretach).
 - Konwencja commitów (Conventional Commits) i CHANGELOG.
+
+---
+
+## 12. Uwagi z weryfikacji API (2026-12-19)
+
+Spec zweryfikowano z produkcyjnym API v1.4.3 (`/version`: `1.4.3`, `deprecated: false`). Rozbieżności i decyzje:
+
+- **Słownik świadczeń wymaga `name` (min. 3 znaki).** Nie da się pobrać „pełnego słownika” jednym stronicowanym zapytaniem. Aplikacja pobiera go po zestawie fragmentów (`DICTIONARY_SEEDS` w `benefits.repository.ts`, ok. 600 nazw) co 7 dni, a do paczki dołączona jest migawka `assets/benefits-snapshot.json`, więc wyszukiwanie rozmyte działa od pierwszego uruchomienia, także offline.
+- **Nazwy świadczeń różnią się od przykładów w sekcji 4.1.** W v1.4 **nie ma** `PORADNIA KARDIOLOGICZNA` (ani wersji dla dzieci). Wiele poradni AOS występuje jako `ŚWIADCZENIA Z ZAKRESU …` (okulistyki, neurologii, endokrynologii, ortopedii i traumatologii narządu ruchu, otolaryngologii, urologii, gastroenterologii, nefrologii, diabetologii, onkologii, gruźlicy i chorób płuc). „Kardiolog” prowadzi więc do `ODDZIAŁ KARDIOLOGICZNY` (pozycja nazwana „Kardiologia (oddział)”), a rehabilitacja kardiologiczna ma osobną pozycję.
+- **Brak badań USG, RTG, EKG, mammografii, densytometrii i sanatoriów** w słowniku v1.4. Nie dodano ich do `synonyms.json` (walidacja w CI by nie przeszła). Gdy użytkownik wpisze takie słowo, aplikacja wyjaśnia, że NFZ tych kolejek nie publikuje, i podpowiada poradnie (np. „Profilaktyka chorób piersi”, „Bioderka niemowląt”, „Osteoporoza”, „Balneoterapia”). Placeholder pola wyszukiwania zmieniono na „np. okulista, rezonans, ortopeda”.
+- **Synonimy:** 144 pozycje, 249 różnych nazw NFZ, `scripts/validate-synonyms.mjs` sprawdza każdą nazwę dokładnym zapytaniem do API (także co tydzień w CI). Warianty `kidsBenefits` są uzupełniane automatycznie tylko wtedy, gdy w słowniku istnieje nazwa `… DLA DZIECI`.
+- **`/queues` dopasowuje `benefit` częściowo** (np. „OKULISTYKI” zwraca też inne świadczenia) — wyniki są filtrowane do dokładnych nazw.
+- **Współrzędne:** w próbce dla Warszawy ok. 90% kolejek miało `latitude/longitude = null`, więc geokodowanie jest kluczowe. Na Androidzie działa natywny `android.location.Geocoder` (lokalny plugin `NativeGeocoderPlugin`), w przeglądarce OpenStreetMap Nominatim (1 zapytanie/s). Geokodowanie idzie dwufazowo: najpierw miejscowości (szybko, przybliżenie oznaczone „(ok.)”), potem dokładne adresy placówek mogących leżeć w promieniu. Wynik zapisywany jest na stałe.
+- **Brak nagłówków CORS** (oraz Incapsula) — w `ng serve` działa proxy `/nfz-api`, na Androidzie `CapacitorHttp`. Wersja PWA (etap 3) będzie potrzebowała własnego proxy.
+- **Zapytanie bez `province`** działa i zwraca kolejki z całej Polski (opcja „cała Polska”).
+- **Parametr `benefitForChildren_*`** przyjmuje `true`.
+- **Pole `age-range`** ma format `"---,---,---,16-18"` (cztery przedziały, `---` = nie przyjmuje).
+- **`/queues/{id}`** zwraca `data` jako obiekt (nie tablicę); `/many-places/{id}` zwraca listę w `data.attributes.places`.
+
+Decyzje implementacyjne:
+
+- **Prywatność lokalizacji:** pozycja GPS nie jest geokodowana wstecz (to wysłałoby ją na zewnątrz). Pokazujemy „Moja lokalizacja”, a województwo ustalamy lokalnie z `assets/provinces.json`.
+- **Pamięć lokalna:** wybrano IndexedDB (`idb-keyval`) dla większych danych, `@capacitor/preferences` dla ustawień.
+- **Background Runner** działa w osobnym kontekście JS bez IndexedDB: aplikacja przekazuje mu kompaktową kopię obserwowanych (`CapacitorKV`), a po starcie odczytuje jego migawki, żeby nie dublować powiadomień.
+- **Widżet** (Kotlin + Jetpack Glance) korzysta z wbudowanej obsługi Kotlina w AGP 9; dane zapisuje `WidgetBridgePlugin` we wspólnych SharedPreferences.
+- **Do zrobienia przed publikacją:** weryfikacja `assets/no-referral.json` z nfz.gov.pl, test czcionki 200% i Accessibility Scanner na urządzeniu, zamknięty test w Play Console (12 testerów × 14 dni).

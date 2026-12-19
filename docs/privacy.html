@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kolejkomat – polityka prywatności</title>
+    <style>
+      body { font: 17px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; max-width: 720px; margin: 0 auto; padding: 32px 20px; color: #1b2629; background: #fbf8f4; }
+      h1 { color: #0f4c5c; line-height: 1.2; }
+      h2 { color: #0f4c5c; margin-top: 2em; font-size: 1.2em; }
+      .muted { color: #5f6b70; font-size: 0.9em; }
+      @media (prefers-color-scheme: dark) { body { background: #0d171a; color: #e8eef0; } h1, h2 { color: #7cc4d3; } .muted { color: #a3b0b4; } }
+    </style>
+  </head>
+  <body>
+    <h1>Kolejkomat – polityka prywatności</h1>
+    <p class="muted">Obowiązuje od: 19.12.2026</p>
+
+    <p>
+      Kolejkomat to <strong>nieoficjalna</strong>, darmowa aplikacja pokazująca prognozowane czasy oczekiwania na świadczenia
+      finansowane przez NFZ, na podstawie publicznego API „Terminy leczenia” Narodowego Funduszu Zdrowia. Aplikacja nie jest
+      powiązana z NFZ.
+    </p>
+
+    <h2>Jakie dane zbieramy</h2>
+    <p><strong>Żadnych.</strong> Aplikacja nie ma kont, reklam, analityki ani zewnętrznego raportowania błędów. Nie wysyłamy nikomu informacji o Tobie.</p>
+
+    <h2>Co zostaje na Twoim telefonie</h2>
+    <p>
+      Ulubione placówki, obserwowane wyszukiwania, zapisane terminy wizyt, historia ostatnich wyszukiwań, ustawienia oraz
+      podręczna kopia odpowiedzi z API NFZ są zapisane wyłącznie lokalnie na urządzeniu. Możesz je usunąć w Ustawieniach
+      („Usuń wszystkie moje dane”) albo odinstalowując aplikację.
+    </p>
+
+    <h2>Lokalizacja</h2>
+    <p>
+      Lokalizacja (przybliżona) jest opcjonalna i służy wyłącznie do liczenia odległości do placówek – na telefonie.
+      Twoje położenie <strong>nigdy nie opuszcza urządzenia</strong>. Do API NFZ wysyłamy tylko nazwę świadczenia i kod województwa.
+    </p>
+
+    <h2>Połączenia z usługami zewnętrznymi</h2>
+    <ul>
+      <li><strong>API NFZ</strong> (apinfz.nfz.gov.pl) – pobieranie publicznych danych o kolejkach.</li>
+      <li><strong>Geokodowanie adresów placówek</strong> – systemowy Geocoder Androida (a w wersji przeglądarkowej OpenStreetMap Nominatim) otrzymuje adres placówki medycznej lub nazwę wybranej miejscowości, aby ustalić współrzędne. Nie jest wysyłane Twoje położenie.</li>
+      <li><strong>Kafelki mapy OpenStreetMap</strong> – pobierane przy wyświetlaniu mapy; serwer kafelków widzi standardowe dane żądania (np. adres IP).</li>
+    </ul>
+
+    <h2>Powiadomienia</h2>
+    <p>Powiadomienia są lokalne – aplikacja sama, raz dziennie, sprawdza prognozy obserwowanych wyszukiwań. Nie używamy serwerów push.</p>
+
+    <h2>To nie jest porada medyczna</h2>
+    <p>Aplikacja pokazuje prognozy NFZ i ułatwia telefon do rejestracji. Nie umawia wizyt i nie zastępuje porady lekarza.</p>
+
+    <h2>Kontakt</h2>
+    <p>Pytania i zgłoszenia: <a href="https://github.com/hubertkubiak/kolejkomat/issues">github.com/hubertkubiak/kolejkomat/issues</a></p>
+  </body>
+</html>
