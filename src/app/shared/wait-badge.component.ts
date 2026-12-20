@@ -39,7 +39,7 @@ import { WAIT_LEVEL_TEXT, WaitEstimate, waitLevel } from '../core/util/pcus';
     .num { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; }
     .unit { font-size: 0.85rem; font-weight: 600; margin-top: 2px; }
     .raw { font-size: 0.85rem; font-weight: 600; max-width: 90px; word-break: break-word; }
-    .level { font-size: 0.7rem; margin-top: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.85; }
+    .level { font-size: 0.7rem; margin-top: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
     .large { min-width: 120px; padding: 16px 12px 14px 18px; }
     .large .num { font-size: 3.2rem; }
     .large .unit { font-size: 1rem; }
