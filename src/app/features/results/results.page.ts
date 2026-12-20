@@ -150,6 +150,8 @@ export class ResultsPage {
       componentProps: { filters: this.store.filters() },
       breakpoints: [0, 0.75, 1],
       initialBreakpoint: 0.75,
+      // let the content scroll at 75 % too: on desktop the sheet cannot be dragged up easily
+      expandToScroll: false,
       cssClass: 'sheet-modal',
     });
     await m.present();
