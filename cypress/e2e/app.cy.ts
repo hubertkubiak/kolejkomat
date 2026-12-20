@@ -35,7 +35,8 @@ describe('Kolejkomat', () => {
     cy.get('k-place-card').should('have.length', 3); // Kraków is outside 25 km
     cy.get('k-place-card').eq(0).should('contain', 'Centrum Medyczne Zdrowie').and('contain', '11');
     cy.get('k-place-card').eq(1).should('contain', 'sp. z o.o.');
-    cy.get('k-place-card').eq(2).should('contain', 'brak danych');
+    cy.get('k-place-card').eq(2).should('contain', 'brak danych').and('contain', 'dane sprzed 2 miesięcy');
+    cy.get('k-place-card').eq(0).should('not.contain', 'dane sprzed');
     cy.get('[data-cy=results-subtitle]').should('contain', '3 miejsca').and('contain', 'Warszawa · 25 km');
   });
 
@@ -49,6 +50,11 @@ describe('Kolejkomat', () => {
     cy.contains('W listopadzie przyjęto 85 osób.');
     cy.contains('orientacyjnie');
     cy.contains('+48 22 880 90 80');
+    cy.get('[data-cy=stale-notice]').should('not.exist');
+    cy.get('[data-cy=call-checklist]').should('not.have.attr', 'open');
+    cy.contains('Zanim zadzwonisz').click();
+    cy.get('[data-cy=call-checklist]').should('have.attr', 'open');
+    cy.contains('4-cyfrowy kod i PESEL').should('be.visible');
   });
 
   it('adds a favourite and lists it in Ulubione', () => {

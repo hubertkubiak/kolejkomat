@@ -30,12 +30,15 @@ import { AMENITY_ICONS, AMENITY_LABELS, AmenityKey, QueueItem, QueueResult } fro
 import { BackgroundSyncService } from '../../core/notifications/background-sync.service';
 import { hashId, NotificationsService } from '../../core/notifications/notifications.service';
 import { ActionsService } from '../../core/platform/actions.service';
+import { ReviewService } from '../../core/platform/review.service';
 import { formatDate, formatDistance, monthLocative, plural, websiteHref } from '../../core/util/format';
+import { ageLabel, dataAgeDays, STALE_AFTER_DAYS } from '../../core/util/freshness';
 import { waitPhrase } from '../../core/util/pcus';
 import { EmptyStateComponent } from '../../shared/empty-state.component';
 import { WaitBadgeComponent } from '../../shared/wait-badge.component';
 import { ResultsMapComponent } from '../map/results-map.component';
 import { AppointmentFormComponent, AppointmentFormResult } from './appointment-form.component';
+import { CallChecklistComponent } from './call-checklist.component';
 
 const AMENITY_ORDER: AmenityKey[] = ['elevator', 'ramp', 'toilet', 'carPark', 'wheelchairs', 'automaticDoor', 'corridors', 'ac'];
 
@@ -58,6 +61,7 @@ const AMENITY_ORDER: AmenityKey[] = ['elevator', 'ramp', 'toilet', 'carPark', 'w
     WaitBadgeComponent,
     EmptyStateComponent,
     ResultsMapComponent,
+    CallChecklistComponent,
   ],
   templateUrl: './place-details.page.html',
   styleUrl: './place-details.page.scss',
@@ -77,6 +81,7 @@ export class PlaceDetailsPage implements OnInit {
   private readonly settings = inject(SettingsService);
   private readonly modal = inject(ModalController);
   private readonly toast = inject(ToastController);
+  private readonly review = inject(ReviewService);
   readonly actions = inject(ActionsService);
 
   readonly item = signal<QueueResult | null>(null);
@@ -145,6 +150,11 @@ export class PlaceDetailsPage implements OnInit {
   readonly noReferral = computed(() => !!this.item() && this.benefits.isNoReferral(this.item()!.benefit));
   readonly website = computed(() => websiteHref(this.item()?.website));
   readonly asOf = computed(() => formatDate(this.item()?.situationDate));
+  /** "47 dni" when the forecast is outdated, otherwise null. */
+  readonly staleAge = computed(() => {
+    const age = dataAgeDays(this.item()?.situationDate);
+    return age !== null && age > STALE_AFTER_DAYS ? ageLabel(age) : null;
+  });
   readonly distance = computed(() => {
     const d = this.item()?.distanceKm;
     return d !== null && d !== undefined ? formatDistance(d) : '';
@@ -265,6 +275,8 @@ export class PlaceDetailsPage implements OnInit {
       buttons: [{ text: 'Dodaj do kalendarza', handler: () => this.addToCalendar() }],
     });
     await t.present();
+    // a good moment for a review: the app just helped to book a visit
+    void t.onDidDismiss().then(() => this.review.maybeAsk());
   }
 
   addToCalendar(): void {

@@ -55,6 +55,15 @@
           <p class="small">To prognoza czasu oczekiwania, a nie zarezerwowany termin. Termin ustalisz, dzwoniąc do rejestracji.</p>
         </div>
       </section>
+      @if (staleAge(); as age) {
+        <div class="notice warning stale" role="note" data-cy="stale-notice">
+          <ion-icon name="warning-outline" aria-hidden="true" />
+          <span>
+            <strong>Dane sprzed {{ age }}.</strong> Placówka dawno nie aktualizowała prognozy w NFZ, więc termin może być
+            zupełnie inny. Potwierdź go telefonicznie.
+          </span>
+        </div>
+      }
 
       <!-- Appointment -->
       @if (appointment(); as a) {
@@ -112,6 +121,9 @@
             <ion-icon slot="start" name="globe-outline" aria-hidden="true" />
             {{ i.website!.toLowerCase() }}
           </ion-button>
+        }
+        @if (i.phones.length) {
+          <k-call-checklist [noReferral]="noReferral()" [urgent]="i.case === 2" />
         }
         @if (!appointment()) {
           <ion-button fill="outline" expand="block" (click)="editAppointment()" class="have-appt" data-cy="have-appointment">
