@@ -11,9 +11,11 @@ import { WatchesRepository } from './core/data/watches.repository';
 import { NotificationsService } from './core/notifications/notifications.service';
 import { WatchCheckerService } from './core/notifications/watch-checker.service';
 import { WidgetService } from './core/platform/widget.service';
+import { installIonicA11yPl } from './core/platform/ionic-a11y-pl';
 import { registerIcons } from './icons';
 
 registerIcons();
+installIonicA11yPl();
 
 @Component({
   selector: 'app-root',

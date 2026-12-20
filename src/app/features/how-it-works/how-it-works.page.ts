@@ -9,7 +9,7 @@ import { sentenceCase } from '../../core/util/format';
   template: `
     <ion-header>
       <ion-toolbar>
-        <ion-buttons slot="start"><ion-back-button defaultHref="/tabs/search" /></ion-buttons>
+        <ion-buttons slot="start"><ion-back-button defaultHref="/tabs/search" aria-label="Wstecz" /></ion-buttons>
         <ion-title>Jak to działa</ion-title>
       </ion-toolbar>
     </ion-header>
