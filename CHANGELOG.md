@@ -6,6 +6,8 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ## [Nieopublikowane]
 
+## [1.1.0] – 2026-12-20
+
 ### Zmienione
 
 - README i historia zmian po polsku. Konwencja: interfejs i dokumentacja po polsku, kod i komentarze po angielsku.
@@ -19,6 +21,13 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 - Obsługa systemowego „Usuń animacje” (`prefers-reduced-motion`): bez przejść Ionic, animacji mapy i migotania szkieletów.
 - Pytanie o wiek dziecka, gdy zapytanie zawiera „dla dziecka”, a opcja „Dla dziecka” jest wyłączona.
+- Wydania na GitHubie: po wypchnięciu tagu `v*` CI buduje podpisany APK (i AAB do Google Play) i publikuje go
+  w zakładce Releases.
+
+### Naprawione
+
+- Panel filtrów i karta placówki na mapie dają się przewijać na każdej wysokości – wcześniej na niskim ekranie
+  (np. w przeglądarce na komputerze) przyciski „Wyczyść” i „Pokaż wyniki” były poza zasięgiem.
 
 ## [1.0.0] – 2026-12-19
 

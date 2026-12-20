@@ -33,9 +33,10 @@ import { BackgroundSyncService } from '../../core/notifications/background-sync.
 import { NotificationsService } from '../../core/notifications/notifications.service';
 import { ActionsService, REPO_URL } from '../../core/platform/actions.service';
 import { LocationPickerComponent, LocationPickerResult } from '../../shared/location-picker.component';
+import { version } from '../../../../package.json';
 
 export const PRIVACY_URL = 'https://hubertkubiak.github.io/kolejkomat/privacy.html';
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION: string = version;
 
 @Component({
   selector: 'k-settings',
