@@ -3,6 +3,7 @@ import { IonFab, IonFabButton, IonIcon } from '@ionic/angular';
 import type * as Leaflet from 'leaflet';
 import { QueueResult } from '../../core/domain/models';
 import { LatLng } from '../../core/geo/geo';
+import { prefersReducedMotion } from '../../core/platform/motion';
 import { waitLevel } from '../../core/util/pcus';
 
 type L = typeof Leaflet;
@@ -42,6 +43,7 @@ export class ResultsMapComponent implements AfterViewInit, OnDestroy {
 
   private readonly el = viewChild.required<ElementRef<HTMLDivElement>>('map');
   private L: L | null = null;
+  private readonly reducedMotion = prefersReducedMotion();
   private map: Leaflet.Map | null = null;
   private layer: Leaflet.LayerGroup | null = null;
   private meMarker: Leaflet.Marker | null = null;
@@ -68,6 +70,9 @@ export class ResultsMapComponent implements AfterViewInit, OnDestroy {
       dragging: true,
       scrollWheelZoom: this.interactive(),
       attributionControl: true,
+      zoomAnimation: !this.reducedMotion,
+      fadeAnimation: !this.reducedMotion,
+      markerZoomAnimation: !this.reducedMotion,
     }).setView([c.lat, c.lng], this.center() ? this.zoom() : 6);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
@@ -88,6 +93,7 @@ export class ResultsMapComponent implements AfterViewInit, OnDestroy {
     const group: Leaflet.LayerGroup = MC
       ? MC({
           showCoverageOnHover: false,
+          animate: !this.reducedMotion,
           maxClusterRadius: 48,
           iconCreateFunction: (cluster: { getChildCount(): number }) => {
             const n = cluster.getChildCount();
@@ -140,7 +146,7 @@ export class ResultsMapComponent implements AfterViewInit, OnDestroy {
 
   locate(): void {
     const c = this.center();
-    if (c) this.map?.setView([c.lat, c.lng], 12, { animate: true });
+    if (c) this.map?.setView([c.lat, c.lng], 12, { animate: !this.reducedMotion });
   }
 
   ngOnDestroy(): void {

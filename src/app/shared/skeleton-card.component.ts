@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { IonSkeletonText } from '@ionic/angular';
+import { prefersReducedMotion } from '../core/platform/motion';
 
 /** Loading placeholder shaped like a result card (no spinners). */
 @Component({
@@ -9,16 +10,16 @@ import { IonSkeletonText } from '@ionic/angular';
   template: `
     <div class="card k-card" aria-hidden="true">
       <div class="row">
-        <ion-skeleton-text animated class="badge" />
+        <ion-skeleton-text [animated]="animated" class="badge" />
         <div class="lines">
-          <ion-skeleton-text animated style="width: 85%; height: 18px" />
-          <ion-skeleton-text animated style="width: 60%" />
-          <ion-skeleton-text animated style="width: 40%" />
+          <ion-skeleton-text [animated]="animated" style="width: 85%; height: 18px" />
+          <ion-skeleton-text [animated]="animated" style="width: 60%" />
+          <ion-skeleton-text [animated]="animated" style="width: 40%" />
         </div>
       </div>
       <div class="row actions">
-        <ion-skeleton-text animated class="btn" />
-        <ion-skeleton-text animated class="btn" />
+        <ion-skeleton-text [animated]="animated" class="btn" />
+        <ion-skeleton-text [animated]="animated" class="btn" />
       </div>
     </div>
   `,
@@ -31,4 +32,6 @@ import { IonSkeletonText } from '@ionic/angular';
     .btn { flex: 1; height: 44px; border-radius: 12px; margin: 0; }
   `,
 })
-export class SkeletonCardComponent {}
+export class SkeletonCardComponent {
+  protected readonly animated = !prefersReducedMotion();
+}
