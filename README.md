@@ -187,7 +187,7 @@ background/         runner.js – zadanie Background Runnera (codzienne sprawdza
 scripts/            validate-synonyms.mjs
 android/            projekt Androida (Capacitor) + NativeGeocoder, WidgetBridge, widżet Glance
 cypress/            testy E2E (zaślepione API) i generator zrzutów ekranu (prawdziwe API)
-docs/               privacy.html (GitHub Pages), zrzuty ekranu
+docs/               privacy.html (GitHub Pages), zrzuty ekranu, ikona do sklepu (store/)
 ```
 
 ## Uruchomienie
@@ -242,6 +242,14 @@ dla tej wersji i publikuje GitHub Release. Tag z myślnikiem (np. `v1.1.0-beta.1
   Kolejne wersje instalują się jako aktualizacja.
 - **Bez klucza:** APK w wersji debug. Każde wydanie jest podpisane innym kluczem tymczasowym, więc przed
   instalacją nowszej wersji trzeba odinstalować poprzednią.
+
+**Ikona do Google Play:** [`docs/store/play-icon-512.png`](docs/store/play-icon-512.png) (512×512 PNG, 32-bit).
+Źródło to [`docs/store/play-icon.svg`](docs/store/play-icon.svg): ten sam rysunek co `public/favicon.svg`, ale na pełnym
+kwadracie, bo zaokrąglenie i cień nakłada sam Google Play. Wygenerowanie od nowa (ImageMagick z librsvg):
+
+```bash
+magick -background none RSVG:docs/store/play-icon.svg -resize 512x512 -strip PNG32:docs/store/play-icon-512.png
+```
 
 ### Skrypty
 
