@@ -6,6 +6,15 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ## [Nieopublikowane]
 
+## [1.1.1] – 2026-12-20
+
+### Naprawione
+
+- Właściwa ikona aplikacji zamiast zastępczej ikony z szablonu Capacitora: ikona adaptacyjna (wektorowa, ostra
+  w każdym rozmiarze i kształcie maski) na podstawie logo Kolejkomatu, z wersją jednokolorową dla ikon
+  tematycznych w Androidzie 13+.
+- Ekran startowy w kolorach aplikacji (morskie tło z logo) zamiast domyślnego obrazka z szablonu.
+
 ## [1.1.0] – 2026-12-20
 
 ### Zmienione
