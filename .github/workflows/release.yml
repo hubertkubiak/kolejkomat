@@ -1,0 +1,90 @@
+name: Release
+
+# Push a tag like v1.1.0 → build the Android app and publish a GitHub Release with the APK.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish
+    runs-on: ubuntu-latest
+    env:
+      HAS_SIGNING_KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run test:ci
+      - run: npm run android:sync
+
+      - name: Version
+        run: |
+          echo "VERSION_NAME=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+          # versionCode must grow with every release
+          echo "VERSION_CODE=$((100 + ${{ github.run_number }}))" >> "$GITHUB_ENV"
+
+      - name: Decode signing key
+        if: env.HAS_SIGNING_KEY == 'true'
+        run: echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/release.jks"
+
+      - name: Signed release APK + AAB
+        if: env.HAS_SIGNING_KEY == 'true'
+        working-directory: android
+        env:
+          KOLEJKOMAT_KEYSTORE_PATH: ${{ runner.temp }}/release.jks
+          KOLEJKOMAT_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KOLEJKOMAT_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KOLEJKOMAT_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          ./gradlew :app:assembleRelease :app:bundleRelease --no-daemon
+          mkdir -p ../dist-release
+          cp app/build/outputs/apk/release/*.apk "../dist-release/kolejkomat-${VERSION_NAME}.apk"
+          cp app/build/outputs/bundle/release/*.aab "../dist-release/kolejkomat-${VERSION_NAME}.aab"
+
+      - name: Debug APK (no signing key configured)
+        if: env.HAS_SIGNING_KEY != 'true'
+        working-directory: android
+        run: |
+          ./gradlew :app:assembleDebug --no-daemon
+          mkdir -p ../dist-release
+          cp app/build/outputs/apk/debug/*.apk "../dist-release/kolejkomat-${VERSION_NAME}-debug.apk"
+
+      - name: Release notes from CHANGELOG
+        run: |
+          awk -v v="$VERSION_NAME" '
+            $0 ~ "^## \\[" v "\\]" { on = 1; next }
+            on && /^## \[/ { exit }
+            on { print }
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          {
+            echo
+            echo "---"
+            echo "**Instalacja:** pobierz plik \`.apk\` na telefonie z Androidem 8+ i otwórz go."
+            echo "Android zapyta o zgodę na instalację z tego źródła."
+            if [ "$HAS_SIGNING_KEY" != "true" ]; then
+              echo
+              echo "To wersja testowa (debug). Przed instalacją nowszej wersji odinstaluj poprzednią."
+            fi
+          } >> "$RUNNER_TEMP/notes.md"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist-release/* \
+            --title "Kolejkomat $VERSION_NAME" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            $([[ "$VERSION_NAME" == *-* ]] && echo --prerelease)

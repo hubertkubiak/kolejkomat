@@ -223,6 +223,26 @@ Podpis wersji release jest czytany ze zmiennych środowiskowych (`KOLEJKOMAT_KEY
 > Lockfile generuj na Linuksie (np. w WSL). npm na Windowsie pomija w `package-lock.json` część zależności
 > potrzebnych tylko na Linuksie (`@emnapi/*`), przez co `npm ci` w CI się wywraca.
 
+### Wydania (APK do pobrania)
+
+Gotowe pliki APK są w zakładce [Releases](https://github.com/hubertkubiak/kolejkomat/releases).
+Nowe wydanie powstaje automatycznie po wypchnięciu tagu `v*`
+([`.github/workflows/release.yml`](.github/workflows/release.yml)):
+
+```bash
+# 1. w CHANGELOG.md zmień „[Nieopublikowane]” na „[1.1.0] – RRRR-MM-DD”, zacommituj
+git tag v1.1.0
+git push origin v1.1.0
+```
+
+Workflow uruchamia lint i testy, buduje aplikację z `versionName` z tagu, bierze opis z sekcji CHANGELOG
+dla tej wersji i publikuje GitHub Release. Tag z myślnikiem (np. `v1.1.0-beta.1`) oznacza wydanie testowe.
+
+- **Z kluczem podpisu** (sekrety `ANDROID_KEYSTORE_*` ustawione): podpisany APK do instalacji i AAB do Google Play.
+  Kolejne wersje instalują się jako aktualizacja.
+- **Bez klucza:** APK w wersji debug. Każde wydanie jest podpisane innym kluczem tymczasowym, więc przed
+  instalacją nowszej wersji trzeba odinstalować poprzednią.
+
 ### Skrypty
 
 | Skrypt | Co robi |
