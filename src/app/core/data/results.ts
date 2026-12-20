@@ -1,5 +1,6 @@
 import { AmenityKey, QueueItem, QueueResult, RadiusOption, ResultFilters, SearchQuery, SortMode } from '../domain/models';
 import { haversineKm, LatLng, Province, provincesInRadius } from '../geo/geo';
+import { isStale } from '../util/freshness';
 import { compareWait } from '../util/pcus';
 
 /** Max pages fetched for one search (spec 3.5: "np. max 8 stron na wyszukiwanie"). */
@@ -90,17 +91,20 @@ const byAwaiting = (a: QueueResult, b: QueueResult) => {
 
 /**
  * Sorts results. With a centre, results of unknown distance always go last
- * (spec 5.3), then the chosen order.
+ * (spec 5.3), then the chosen order. In "fastest" order outdated forecasts go
+ * after fresh ones: an old short forecast is the most misleading result.
  */
-export function sortResults(items: QueueResult[], mode: SortMode, hasCenter: boolean): QueueResult[] {
+export function sortResults(items: QueueResult[], mode: SortMode, hasCenter: boolean, now: number = Date.now()): QueueResult[] {
   const unknownLast = (a: QueueResult, b: QueueResult) =>
     hasCenter && mode !== 'nearest' ? Number(a.distanceKm === null) - Number(b.distanceKm === null) : 0;
+  const stale = new Map(items.map((i) => [i, isStale(i.situationDate, now)]));
+  const staleLast = (a: QueueResult, b: QueueResult) => (mode === 'fastest' ? Number(stale.get(a)) - Number(stale.get(b)) : 0);
   const primary = mode === 'nearest' ? byDistance : mode === 'fewest' ? byAwaiting : (a: QueueResult, b: QueueResult) => compareWait(a.wait, b.wait);
-  return [...items].sort((a, b) => unknownLast(a, b) || primary(a, b) || compareWait(a.wait, b.wait) || byDistance(a, b));
+  return [...items].sort((a, b) => unknownLast(a, b) || staleLast(a, b) || primary(a, b) || compareWait(a.wait, b.wait) || byDistance(a, b));
 }
 
-export function bestResult(items: QueueResult[]): QueueResult | null {
-  return sortResults(items, 'fastest', false).find((i) => i.wait.days !== null) ?? null;
+export function bestResult(items: QueueResult[], now: number = Date.now()): QueueResult | null {
+  return sortResults(items, 'fastest', false, now).find((i) => i.wait.days !== null) ?? null;
 }
 
 export function radiusLabel(r: RadiusOption): string {

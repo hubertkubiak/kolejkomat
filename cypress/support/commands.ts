@@ -2,8 +2,15 @@
 
 const WARSAW = { lat: 52.2297, lng: 21.0122 };
 
+/** "YYYY-MM-DD" of `days` days ago, so fixture forecasts keep their age. */
+function daysAgo(days: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() - days);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
 /** Builds an NFZ v1.4 queue DTO for the requested benefit. */
-function queue(id: string, benefit: string, pcus: string, lat: number | null, lng: number | null, provider: string) {
+function queue(id: string, benefit: string, pcus: string, lat: number | null, lng: number | null, provider: string, ageDays = 10) {
   return {
     type: 'queue',
     id,
@@ -32,7 +39,7 @@ function queue(id: string, benefit: string, pcus: string, lat: number | null, ln
       latitude: lat,
       longitude: lng,
       statistics: { 'provider-data': { awaiting: 230, removed: 85, 'average-period': 34, update: '2026-11' }, 'computed-data': null },
-      dates: { applicable: true, pcus, 'date-situation-as-at': '2026-12-10' },
+      dates: { applicable: true, pcus, 'date-situation-as-at': daysAgo(ageDays) },
     },
   };
 }
@@ -56,7 +63,7 @@ Cypress.Commands.add('stubNfz', () => {
       data: [
         queue('q-slow', benefit, '3 miesiące', 52.25, 21.03, 'SZPITAL BRÓDNOWSKI SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ'),
         queue('q-fast', benefit, '11 dni', 52.2, 21.0, 'CENTRUM MEDYCZNE ZDROWIE'),
-        queue('q-unknown', benefit, 'brak danych', 52.21, 21.02, 'PRZYCHODNIA NIEZNANA'),
+        queue('q-unknown', benefit, 'brak danych', 52.21, 21.02, 'PRZYCHODNIA NIEZNANA', 75),
         queue('q-far', benefit, '2 dni', 50.06, 19.94, 'KLINIKA W KRAKOWIE'),
       ],
     });

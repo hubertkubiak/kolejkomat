@@ -10,6 +10,7 @@ import {
   arrowDownOutline,
   arrowUpOutline,
   balloonOutline,
+  batteryHalfOutline,
   bandageOutline,
   barbellOutline,
   bedOutline,
@@ -28,6 +29,7 @@ import {
   checkmarkOutline,
   chevronBackOutline,
   chevronForwardOutline,
+  clipboardOutline,
   closeCircle,
   closeCircleOutline,
   closeOutline,
@@ -111,6 +113,7 @@ import {
   trashOutline,
   trendingUpOutline,
   walkOutline,
+  warningOutline,
   waterOutline,
 } from 'ionicons/icons';
 
@@ -226,5 +229,8 @@ export function registerIcons(): void {
     'trending-up-outline': trendingUpOutline,
     'walk-outline': walkOutline,
     'water-outline': waterOutline,
+    'battery-half-outline': batteryHalfOutline,
+    'clipboard-outline': clipboardOutline,
+    'warning-outline': warningOutline,
   });
 }

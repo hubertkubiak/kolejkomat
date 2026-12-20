@@ -67,6 +67,16 @@ describe('results processing', () => {
     expect(sortResults(list, 'fastest', false).map((r) => r.id)).toEqual(['c', 'd', 'b', 'a']);
   });
 
+  it('puts outdated forecasts after fresh ones in the fastest order only', () => {
+    const now = new Date(2026, 11, 20).getTime();
+    const dated = (id: string, pcus: string, date: string, km: number) => ({ ...result(id, pcus, km), situationDate: date });
+    const list = [dated('old', '2 dni', '2026-09-01', 1), dated('fresh', '40 dni', '2026-12-10', 5), dated('fresh2', '10 dni', '2026-12-01', 9)];
+    expect(sortResults(list, 'fastest', true, now).map((r) => r.id)).toEqual(['fresh2', 'fresh', 'old']);
+    expect(sortResults(list, 'nearest', true, now).map((r) => r.id)).toEqual(['old', 'fresh', 'fresh2']);
+    expect(bestResult(list, now)?.id).toBe('fresh2');
+    expect(bestResult([list[0]], now)?.id).toBe('old');
+  });
+
   it('sorts by distance and by fewest awaiting', () => {
     const list = [result('a', '5 dni', 9, 300), result('b', '9 dni', 2, null), result('c', '1 dzień', null, 20)];
     expect(sortResults(list, 'nearest', true).map((r) => r.id)).toEqual(['b', 'a', 'c']);

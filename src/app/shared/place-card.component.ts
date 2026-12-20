@@ -4,6 +4,7 @@ import { displayName } from '../core/domain/mappers';
 import { QueueResult } from '../core/domain/models';
 import { ActionsService } from '../core/platform/actions.service';
 import { formatDate, formatDistance } from '../core/util/format';
+import { ageLabel, dataAgeDays, STALE_AFTER_DAYS } from '../core/util/freshness';
 import { AmenityIconsComponent } from './amenity-icons.component';
 import { WaitBadgeComponent } from './wait-badge.component';
 
@@ -41,7 +42,12 @@ import { WaitBadgeComponent } from './wait-badge.component';
             }
             <k-amenity-icons [amenities]="item().amenities" />
           </div>
-          @if (item().situationDate) {
+          @if (staleAge(); as age) {
+            <p class="asof stale">
+              <ion-icon name="warning-outline" aria-hidden="true" />
+              dane sprzed {{ age }} – potwierdź telefonicznie
+            </p>
+          } @else if (item().situationDate) {
             <p class="asof">prognoza NFZ z {{ asOf() }}</p>
           }
         </div>
@@ -82,6 +88,11 @@ import { WaitBadgeComponent } from './wait-badge.component';
     .tag.ok { background: var(--k-wait-short-bg); color: var(--k-wait-short); }
     .tag.urgent { background: var(--k-wait-very-long-bg); color: var(--k-wait-very-long); }
     .asof { margin: 8px 0 0; font-size: 0.75rem; color: var(--k-muted); }
+    .asof.stale {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 8px;
+      background: var(--k-wait-medium-bg); color: var(--ion-text-color); font-weight: 600; font-size: 0.8rem;
+      ion-icon { flex: 0 0 auto; font-size: 1rem; }
+    }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
     .actions ion-button { flex: 1 1 140px; margin: 0; --border-radius: 12px; font-weight: 700; }
     .nophone { flex: 1 1 140px; font-size: 0.85rem; color: var(--k-muted); }
@@ -98,10 +109,16 @@ export class PlaceCardComponent {
   readonly name = computed(() => displayName(this.item()));
   readonly distance = computed(() => formatDistance(this.item().distanceKm) + (this.item().approxLocation ? ' (ok.)' : ''));
   readonly asOf = computed(() => formatDate(this.item().situationDate, true));
+  /** "47 dni" when the forecast is outdated (see freshness.ts), otherwise null. */
+  readonly staleAge = computed(() => {
+    const age = dataAgeDays(this.item().situationDate);
+    return age !== null && age > STALE_AFTER_DAYS ? ageLabel(age) : null;
+  });
   readonly ariaLabel = computed(() => {
     const i = this.item();
     const wait = i.wait.days !== null ? `około ${i.wait.label}` : i.wait.label;
-    return `${this.name()}, ${wait}, ${i.addressLabel}${this.hasCenter() ? ', ' + this.distance() : ''}`;
+    const stale = this.staleAge() ? `, uwaga: dane sprzed ${this.staleAge()}` : '';
+    return `${this.name()}, ${wait}${stale}, ${i.addressLabel}${this.hasCenter() ? ', ' + this.distance() : ''}`;
   });
 
   call(e: Event): void {
