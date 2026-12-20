@@ -1,130 +1,136 @@
 <div align="center">
 
-<img src="public/favicon.svg" width="88" height="88" alt="Kolejkomat logo" />
+<img src="public/favicon.svg" width="88" height="88" alt="Logo Kolejkomatu" />
 
 # Kolejkomat
 
-**Where can I see an NFZ specialist the soonest?**
-A calm, readable Android app for Polish public healthcare (NFZ) waiting times.
-Type what you need in plain words, get one big number and a phone button.
+**Gdzie najszybciej dostanę się do specjalisty na NFZ?**
+Spokojna, czytelna aplikacja na Androida z terminami leczenia NFZ.
+Wpisz zwykłymi słowami, czego potrzebujesz – zobaczysz jedną dużą liczbę i przycisk „Zadzwoń”.
 
 [![CI](https://github.com/hubertkubiak/kolejkomat/actions/workflows/ci.yml/badge.svg)](https://github.com/hubertkubiak/kolejkomat/actions/workflows/ci.yml)
 ![Angular 22](https://img.shields.io/badge/Angular-22-dd0031?logo=angular)
 ![Ionic 9](https://img.shields.io/badge/Ionic-9-3880ff?logo=ionic)
 ![Capacitor 9](https://img.shields.io/badge/Capacitor-9-119eff?logo=capacitor)
 ![Android 8+](https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android)
-![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+![Licencja: MIT](https://img.shields.io/badge/licencja-MIT-blue)
 
-**Free · no ads · no accounts · no analytics** · Google Play: _coming soon (closed testing)_
+**Za darmo · bez reklam · bez kont · bez analityki** · Google Play: _wkrótce (testy zamknięte)_
 
 </div>
 
 > [!NOTE]
-> Kolejkomat is an **unofficial** app built on the public NFZ "Terminy leczenia" API. It shows **forecasts**
-> published by NFZ, it does not book visits and it is not medical advice. The UI is in Polish.
+> Kolejkomat to **nieoficjalna** aplikacja korzystająca z publicznego API NFZ „Terminy leczenia”. Pokazuje
+> **prognozy** publikowane przez NFZ, nie umawia wizyt i nie jest poradą medyczną.
 
 ---
 
-## Screenshots
+## Zrzuty ekranu
 
-| Search | Plain-language suggestions | Results | Map | Place details |
+| Wyszukiwanie | Podpowiedzi | Wyniki | Mapa | Szczegóły placówki |
 |:-:|:-:|:-:|:-:|:-:|
-| <img src="docs/screenshots/light-1-search.png" width="170" alt="Search screen with popular tiles" /> | <img src="docs/screenshots/light-2-suggestions.png" width="170" alt="Suggestions for 'rezonans kol'" /> | <img src="docs/screenshots/light-3-results.png" width="170" alt="Results list with big day numbers" /> | <img src="docs/screenshots/light-4-map.png" width="170" alt="Map with coloured day pins and clusters" /> | <img src="docs/screenshots/light-5-details.png" width="170" alt="Place details with NFZ forecast" /> |
-| <img src="docs/screenshots/dark-1-search.png" width="170" alt="Search screen, dark theme" /> | <img src="docs/screenshots/dark-2-suggestions.png" width="170" alt="Suggestions, dark theme" /> | <img src="docs/screenshots/dark-3-results.png" width="170" alt="Results, dark theme" /> | <img src="docs/screenshots/dark-4-map.png" width="170" alt="Map, dark theme" /> | <img src="docs/screenshots/dark-5-details.png" width="170" alt="Place details, dark theme" /> |
+| <img src="docs/screenshots/light-1-search.png" width="170" alt="Ekran wyszukiwania z popularnymi kafelkami" /> | <img src="docs/screenshots/light-2-suggestions.png" width="170" alt="Podpowiedzi dla „rezonans kol”" /> | <img src="docs/screenshots/light-3-results.png" width="170" alt="Lista wyników z dużą liczbą dni" /> | <img src="docs/screenshots/light-4-map.png" width="170" alt="Mapa z kolorowymi pinezkami i grupowaniem" /> | <img src="docs/screenshots/light-5-details.png" width="170" alt="Szczegóły placówki z prognozą NFZ" /> |
+| <img src="docs/screenshots/dark-1-search.png" width="170" alt="Ekran wyszukiwania, motyw ciemny" /> | <img src="docs/screenshots/dark-2-suggestions.png" width="170" alt="Podpowiedzi, motyw ciemny" /> | <img src="docs/screenshots/dark-3-results.png" width="170" alt="Wyniki, motyw ciemny" /> | <img src="docs/screenshots/dark-4-map.png" width="170" alt="Mapa, motyw ciemny" /> | <img src="docs/screenshots/dark-5-details.png" width="170" alt="Szczegóły placówki, motyw ciemny" /> |
 
-<sub>Screenshots are generated from the live NFZ API by `cypress/screens/screens.cy.ts` (412 × 915, light and dark).</sub>
+<sub>Zrzuty powstają z prawdziwego API NFZ za pomocą `cypress/screens/screens.cy.ts` (412 × 915, motyw jasny i ciemny).</sub>
 
 ---
 
-## Why another NFZ app?
+## Po co kolejna aplikacja z terminami NFZ?
 
-Existing apps make people type official benefit names and read tables. Kolejkomat competes on three things:
+Istniejące aplikacje każą wpisywać urzędowe nazwy świadczeń i czytać tabele. Kolejkomat stawia na trzy rzeczy:
 
-1. **Search in plain words.** "rezonans kolana", "lekarz od oczu", "kardiologa", "okulista dla dziecka" — not
-   "ŚWIADCZENIA Z ZAKRESU OKULISTYKI".
-2. **Readability.** One big number ("11 dni") with a colour band *and* a word ("krótko", "długo"), large touch
-   targets, real dark mode, a "larger text" switch. Designed with older users in mind.
-3. **Watching.** Save a search or a single facility; the app checks once a day and notifies you when the wait in
-   your area drops noticeably.
+1. **Wyszukiwanie zwykłymi słowami.** „rezonans kolana”, „lekarz od oczu”, „kardiologa”, „okulista dla dziecka” –
+   zamiast „ŚWIADCZENIA Z ZAKRESU OKULISTYKI”.
+2. **Czytelność.** Jedna duża liczba („11 dni”) z kolorem *i* słowem („krótko”, „długo”), duże przyciski,
+   prawdziwy tryb ciemny, przełącznik „Większy tekst”. Projektowana z myślą o starszych osobach.
+3. **Obserwowanie.** Zapisz wyszukiwanie albo konkretną placówkę – aplikacja raz dziennie sprawdzi terminy
+   i powiadomi Cię, gdy czas oczekiwania w okolicy wyraźnie się skróci.
 
-## Features
+## Funkcje
 
 | | |
 |---|---|
-| 🔎 **Plain-language search** | 144 hand-made synonym entries + fuzzy search over the full NFZ dictionary; tolerant to Polish inflection, diacritics and typos. Friendly name first, official NFZ name in small print. |
-| 👶 **For a child / urgent** | "Dla dziecka" swaps in paediatric benefits and filters by age (`benefitForChildren_*`); "Pilne" switches to urgent referrals (`case=2`) and explains what that requires. |
-| 📍 **Your area** | GPS or a town from the NFZ localities dictionary; radius 10/25/50/100 km, whole province or all of Poland. |
-| 📋 **Results** | Sort by fastest / nearest / fewest waiting; filters for max wait, lift, ramp, parking, accessible toilet, phone only; "no referral needed" badge. |
-| 🗺️ **Map** | Leaflet + OpenStreetMap, pins coloured by wait with the number of days, clustering, card in a bottom sheet. |
-| 🏥 **Place details** | Forecast with its date, statistics in plain Polish ("W kolejce czeka 230 osób…"), an orientational *how long will it take* bar, every phone number, website, directions, public transport, amenities (Yes / No / No information), other places of the same provider. |
-| 🔔 **Watches & notifications** | Up to 10 searches and 20 facilities; notification when the best wait drops by ≥ 20 % **and** ≥ 7 days (configurable) or a new, shorter place appears. Checked on app start and daily in the background. |
-| 📅 **"Mam termin"** | Save the visit you booked by phone, get a reminder the day before, add it to the calendar, see if a watched search found something sooner. |
-| ⭐ **Favourites** | Last known forecast, pull-to-refresh, one-tap call. |
-| 📱 **Home-screen widget** | Native Kotlin + Jetpack Glance widget with the shortest wait of one watched search. |
-| ✈️ **Offline** | Responses are cached (queues 12 h, dictionaries 7 days); without internet the last results are shown with "dane z pamięci" and their date. |
-| 🔒 **Private by design** | No accounts, ads, analytics or crash reporting. Everything stays on the phone; your position never leaves it. |
+| 🔎 **Wyszukiwanie zwykłymi słowami** | 144 ręcznie przygotowane wpisy synonimów + wyszukiwanie przybliżone w pełnym słowniku NFZ; radzi sobie z odmianą, brakiem polskich znaków i literówkami. Najpierw przyjazna nazwa, urzędowa nazwa NFZ drobnym drukiem. |
+| 👶 **Dla dziecka / pilne** | „Dla dziecka” podmienia świadczenia na dziecięce i filtruje po wieku (`benefitForChildren_*`); „Pilne” przełącza na skierowania pilne (`case=2`) i wyjaśnia, czego to wymaga. |
+| 📍 **Twoja okolica** | GPS albo miejscowość ze słownika NFZ; promień 10/25/50/100 km, całe województwo lub cała Polska. |
+| 📋 **Wyniki** | Sortowanie: najszybciej / najbliżej / najmniej czekających; filtry: maksymalny czas, winda, podjazd, parking, toaleta dla niepełnosprawnych, tylko z telefonem; oznaczenie „bez skierowania”. |
+| 🗺️ **Mapa** | Leaflet + OpenStreetMap, pinezki w kolorze czasu oczekiwania z liczbą dni, grupowanie, karta w wysuwanym panelu. |
+| 🏥 **Szczegóły placówki** | Prognoza z datą, statystyki prostym językiem („W kolejce czeka 230 osób…”), orientacyjny pasek *ile to potrwa*, wszystkie numery telefonów, strona WWW, dojazd, komunikacja miejska, udogodnienia (Tak / Nie / Brak informacji), inne placówki tego samego świadczeniodawcy. |
+| 🔔 **Obserwowane i powiadomienia** | Do 10 wyszukiwań i 20 placówek; powiadomienie, gdy najkrótszy termin spadnie o ≥ 20% **i** ≥ 7 dni (do ustawienia) albo pojawi się nowe, szybsze miejsce. Sprawdzane przy starcie aplikacji i codziennie w tle. |
+| 📅 **„Mam termin”** | Zapisz wizytę umówioną przez telefon, dostań przypomnienie dzień wcześniej, dodaj ją do kalendarza i zobacz, czy obserwowane wyszukiwanie znalazło coś szybciej. |
+| ⭐ **Ulubione** | Ostatnia znana prognoza, odświeżanie przeciągnięciem, dzwonienie jednym dotknięciem. |
+| 📱 **Widżet na ekranie głównym** | Natywny widżet (Kotlin + Jetpack Glance) z najkrótszym terminem jednego obserwowanego wyszukiwania. |
+| ✈️ **Offline** | Odpowiedzi są zapamiętywane (kolejki 12 h, słowniki 7 dni); bez internetu widać ostatnie wyniki z dopiskiem „dane z pamięci” i datą. |
+| 🔒 **Prywatność od podstaw** | Bez kont, reklam, analityki i raportów o błędach. Wszystko zostaje w telefonie, Twoja pozycja nigdy go nie opuszcza. |
 
-## How the search works
+Cały interfejs – teksty, powiadomienia, widżet i etykiety dla czytników ekranu (TalkBack) – jest po polsku.
+Angielskie etykiety wbudowane w komponenty Ionic są tłumaczone w locie
+([`core/platform/ionic-a11y-pl.ts`](src/app/core/platform/ionic-a11y-pl.ts)).
+
+## Jak działa wyszukiwanie
 
 ```mermaid
 flowchart LR
-    Q["User types<br/>'rezonans kolana'"] --> N["normalise<br/>(lower-case, strip ą/ł…,<br/>stem endings)"]
-    N --> S["synonyms.json<br/>144 entries, phrases"]
-    N --> F["Fuse.js over full<br/>NFZ dictionary (~600 names)"]
-    S --> M["merge & rank<br/>synonyms first,<br/>no duplicates"]
+    Q["Użytkownik wpisuje<br/>„rezonans kolana”"] --> N["normalizacja<br/>(małe litery, bez ą/ł…,<br/>obcięcie końcówek)"]
+    N --> S["synonyms.json<br/>144 wpisy, frazy"]
+    N --> F["Fuse.js po pełnym<br/>słowniku NFZ (~600 nazw)"]
+    S --> M["łączenie i ranking<br/>najpierw synonimy,<br/>bez duplikatów"]
     F --> M
-    M --> T["Suggestion:<br/>'Rezonans magnetyczny (MRI)'<br/><sub>REZONANS MAGNETYCZNY</sub>"]
-    T --> P["plan requests<br/>benefits × provinces<br/>in the radius"]
-    P --> A["NFZ API /queues<br/>≤ 2 parallel, retry 429/5xx,<br/>page budget, 12 h cache"]
-    A --> R["map DTO → domain,<br/>geocode missing coords,<br/>drop results outside radius"]
+    M --> T["Podpowiedź:<br/>„Rezonans magnetyczny (MRI)”<br/><sub>REZONANS MAGNETYCZNY</sub>"]
+    T --> P["plan zapytań<br/>świadczenia × województwa<br/>w promieniu"]
+    P --> A["API NFZ /queues<br/>≤ 2 równolegle, ponawianie 429/5xx,<br/>limit stron, cache 12 h"]
+    A --> R["DTO → model domenowy,<br/>geokodowanie brakujących współrzędnych,<br/>odrzucenie wyników spoza promienia"]
 ```
 
-- One friendly entry can map to **several** NFZ benefits (e.g. *Ginekolog* → two clinics); they are queried and merged.
-- The NFZ API matches `benefit` partially, so results are filtered to the exact benefit names.
-- ~90 % of queues have `latitude/longitude = null`. Positions are geocoded in two phases — towns first (fast,
-  approximate), then exact addresses of places that may be inside the radius — and cached permanently. Until then a
-  result is shown at the end of the list with "odległość nieznana".
+- Jedna przyjazna nazwa może odpowiadać **kilku** świadczeniom NFZ (np. *Ginekolog* → dwie poradnie); aplikacja
+  odpytuje wszystkie i łączy wyniki.
+- API NFZ dopasowuje parametr `benefit` częściowo, dlatego wyniki są filtrowane do dokładnych nazw świadczeń.
+- Ok. 90% kolejek ma `latitude/longitude = null`. Pozycje są geokodowane w dwóch etapach – najpierw miejscowości
+  (szybko, w przybliżeniu), potem dokładne adresy placówek, które mogą leżeć w promieniu – i zapamiętywane na stałe.
+  Do tego czasu wynik trafia na koniec listy z dopiskiem „odległość nieznana”.
 
-## Data source: NFZ "Terminy leczenia" API v1.4
+## Źródło danych: API NFZ „Terminy leczenia” v1.4
 
-- Base URL `https://apinfz.nfz.gov.pl/app-itl-api-pcus/` (v1.3 is deprecated and not used), always with
-  `format=json&api-version=1.4`.
-- v1.4 returns **PCUS** — a *forecast* such as `"11 dni"` with `date-situation-as-at` — instead of a first free date.
-  The app shows it honestly as *"ok. 11 dni (prognoza NFZ z 10.12)"*. The PCUS parser understands days, weeks,
-  months, years, ranges and decimals; unknown text is shown raw and sorted last.
-- Endpoints used: `/queues`, `/queues/{id}`, `/many-places/{id}`, `/dictionaries/benefits`,
+- Adres bazowy `https://apinfz.nfz.gov.pl/app-itl-api-pcus/` (wersja 1.3 jest wycofywana i nieużywana), zawsze
+  z `format=json&api-version=1.4`.
+- Wersja 1.4 zwraca **PCUS** – *prognozę* typu `"11 dni"` wraz z `date-situation-as-at` – zamiast pierwszego wolnego
+  terminu. Aplikacja pokazuje to uczciwie: *„ok. 11 dni (prognoza NFZ z 10.12)”*. Parser PCUS rozumie dni, tygodnie,
+  miesiące, lata, przedziały i ułamki; nieznany tekst pokazuje bez zmian i sortuje na końcu.
+- Używane endpointy: `/queues`, `/queues/{id}`, `/many-places/{id}`, `/dictionaries/benefits`,
   `/dictionaries/localities`, `/version`.
-- Politeness: 300 ms debounce, at most 2 parallel requests, exponential back-off on 429/5xx, a descriptive
-  `User-Agent` on Android, at most 8 pages per search (the API returns the soonest first).
+- Kultura korzystania z API: opóźnienie 300 ms przy wpisywaniu, najwyżej 2 równoległe zapytania, wykładnicze
+  ponawianie przy 429/5xx, opisowy `User-Agent` na Androidzie, najwyżej 8 stron na wyszukiwanie (API zwraca
+  najkrótsze terminy jako pierwsze).
 
-Findings from verifying the spec against the live API are recorded in [spec.md § 12](spec.md#12-uwagi-z-weryfikacji-api-2026-12-19).
+Wnioski z weryfikacji specyfikacji z prawdziwym API są w [spec.md § 12](spec.md#12-uwagi-z-weryfikacji-api-2026-12-19).
 
-## Architecture
+## Architektura
 
 ```mermaid
 flowchart TB
-    subgraph UI["features/ (standalone components, Signals, @if/@for)"]
+    subgraph UI["features/ (komponenty standalone, Signals, @if/@for)"]
         search[search] --- results[results] --- map[map] --- details[place-details]
         watches[watches] --- favorites[favorites] --- settings[settings] --- onboarding[onboarding / how-it-works]
     end
     subgraph shared["shared/"]
         badge[WaitBadge] --- card[PlaceCard] --- empty[EmptyState] --- picker[LocationPicker]
     end
-    subgraph core["core/ (no UI)"]
+    subgraph core["core/ (bez UI)"]
         store[SearchStore] --> svc[SearchService]
         svc --> api[NfzApiService<br/>RequestQueue + cache]
         svc --> geo[GeocodingService]
-        engine[SearchEngine<br/>synonyms + Fuse.js]
-        repos[(Favorites · Watches ·<br/>Recent · Appointments)]
+        engine[SearchEngine<br/>synonimy + Fuse.js]
+        repos[(Ulubione · Obserwowane ·<br/>Ostatnie · Wizyty)]
         checker[WatchChecker] --> notif[Notifications]
         checker --> bg[BackgroundSync]
-        util[util: PCUS parser,<br/>PL text & formatting]
+        util[util: parser PCUS,<br/>polski tekst i formatowanie]
     end
     subgraph native["Android (Capacitor)"]
         http[CapacitorHttp]
         runner[Background Runner<br/>background/runner.js]
         geocoder[NativeGeocoderPlugin<br/>android.location.Geocoder]
-        widget[Glance widget<br/>WaitWidget.kt]
+        widget[Widżet Glance<br/>WaitWidget.kt]
     end
     UI --> shared --> core
     api --> http
@@ -135,137 +141,146 @@ flowchart TB
     settingsStore[(Preferences)] --- core
 ```
 
-- **State:** Angular Signals in small services — no NgRx at this scale. Angular 22 runs **zoneless**.
-- **DTO → domain in one place** (`core/domain/mappers.ts`): dashed field names and `Y`/`N`/empty values become a clean
-  `QueueItem`; empty amenities are *no information*, not *no*.
-- **Storage:** `@capacitor/preferences` for settings, IndexedDB (`idb-keyval`) for everything larger.
-- **Background:** the Background Runner runs in a separate JS context without IndexedDB, so the app pushes a compact
-  copy of the watches to it (`CapacitorKV`) and reads the runner's snapshots back on start to avoid double
-  notifications. The comparison rules are the same as in `core/notifications/compare.ts`.
+- **Stan:** Angular Signals w małych serwisach – przy tej skali bez NgRx. Angular 22 działa **bez zone.js**.
+- **DTO → model domenowy w jednym miejscu** (`core/domain/mappers.ts`): nazwy pól z myślnikami i wartości `Y`/`N`/puste
+  zamieniają się w czysty `QueueItem`; puste udogodnienie to *brak informacji*, a nie *nie*.
+- **Przechowywanie:** `@capacitor/preferences` dla ustawień, IndexedDB (`idb-keyval`) dla wszystkiego większego.
+- **Praca w tle:** Background Runner działa w osobnym kontekście JS bez IndexedDB, więc aplikacja przekazuje mu
+  zwięzłą kopię obserwowanych (`CapacitorKV`), a przy starcie odczytuje jego migawki, żeby nie wysłać tego samego
+  powiadomienia dwa razy. Reguły porównania są takie same jak w `core/notifications/compare.ts`.
 
-### Project structure
+### Konwencja językowa
+
+Interfejs, README i CHANGELOG są po polsku. Kod, nazwy funkcji, komentarze i komunikaty commitów – po angielsku.
+
+### Struktura projektu
 
 ```
 src/app/
   core/
-    api/            NfzApiService (typed v1.4 DTOs), RequestQueue (concurrency + retry), cache
-    data/           SearchService, SearchStore, repositories, settings, results helpers
-    domain/         domain models and DTO → domain mappers
-    search/         SearchEngine (synonyms + Fuse.js)
-    geo/            haversine, provinces in radius, geocoding with permanent cache
-    notifications/  drop rules, WatchChecker, local notifications, background sync
-    platform/       KV store (IndexedDB), intents (call/route/share/calendar), widget bridge
-    util/           PCUS parser, Polish text normalisation, name/phone formatting
+    api/            NfzApiService (typowane DTO v1.4), RequestQueue (współbieżność + ponawianie), cache
+    data/           SearchService, SearchStore, repozytoria, ustawienia, pomocnicze funkcje wyników
+    domain/         modele domenowe i mapowanie DTO → model
+    search/         SearchEngine (synonimy + Fuse.js)
+    geo/            haversine, województwa w promieniu, geokodowanie ze stałym cache
+    notifications/  reguły spadku, WatchChecker, powiadomienia lokalne, synchronizacja z pracą w tle
+    platform/       magazyn KV (IndexedDB), intencje (telefon/trasa/udostępnij/kalendarz), widżet, polskie etykiety Ionic
+    util/           parser PCUS, normalizacja polskiego tekstu, formatowanie nazw i telefonów
   features/         onboarding, search, results, map, place-details, watches, favorites, settings, how-it-works
   shared/           WaitBadge, PlaceCard, AmenityIcons, EmptyState, SkeletonCard, LocationPicker
 public/assets/      synonyms.json, provinces.json, no-referral.json, benefits-snapshot.json
-background/         runner.js — Background Runner task (daily check)
+background/         runner.js – zadanie Background Runnera (codzienne sprawdzanie)
 scripts/            validate-synonyms.mjs
-android/            Capacitor Android project (+ NativeGeocoder, WidgetBridge, Glance widget)
-cypress/            E2E tests (stubbed API) and screenshot generator (live API)
-docs/               privacy.html (GitHub Pages), screenshots
+android/            projekt Androida (Capacitor) + NativeGeocoder, WidgetBridge, widżet Glance
+cypress/            testy E2E (zaślepione API) i generator zrzutów ekranu (prawdziwe API)
+docs/               privacy.html (GitHub Pages), zrzuty ekranu
 ```
 
-## Getting started
+## Uruchomienie
 
-**Requirements:** Node.js 24+, npm 11+. For Android: JDK 21 and the Android SDK (platform 37).
+**Wymagania:** Node.js 24+, npm 11+. Dla Androida: JDK 21 i Android SDK (platforma 37).
 
 ```bash
 npm install
-npm start            # http://localhost:4200 — the dev server proxies /nfz-api → NFZ API (no CORS there)
+npm start            # http://localhost:4200 – serwer deweloperski przekierowuje /nfz-api → API NFZ (brak CORS)
 ```
 
-The NFZ API sends no CORS headers, so in the browser all calls go through the dev proxy (`proxy.conf.json`).
-On Android the app uses native HTTP (`CapacitorHttp`) and talks to the API directly.
+API NFZ nie wysyła nagłówków CORS, więc w przeglądarce wszystkie zapytania idą przez proxy serwera deweloperskiego
+(`proxy.conf.json`). Na Androidzie aplikacja używa natywnego HTTP (`CapacitorHttp`) i łączy się z API bezpośrednio.
 
 ### Android
 
 ```bash
-npm run android:sync     # production web build + cap sync
-npm run android:run      # run on a device / emulator
-npm run android:apk      # debug APK → android/app/build/outputs/apk/debug/
-npm run android:aab      # release AAB → android/app/build/outputs/bundle/release/
+npm run android:sync     # produkcyjny build web + cap sync
+npm run android:run      # uruchomienie na urządzeniu / emulatorze
+npm run android:apk      # APK debug → android/app/build/outputs/apk/debug/
+npm run android:aab      # AAB release → android/app/build/outputs/bundle/release/
 ```
 
 > [!TIP]
-> Build the `:app` module (`./gradlew :app:assembleDebug`), not the root `assembleDebug`: the Background Runner
-> library ships a local `.aar`, which AGP 9 refuses to re-bundle as a library AAR.
+> Buduj moduł `:app` (`./gradlew :app:assembleDebug`), a nie główne `assembleDebug`: biblioteka Background Runner
+> zawiera lokalny plik `.aar`, którego AGP 9 nie pozwala ponownie spakować do biblioteki AAR.
 
-Release signing is read from environment variables (`KOLEJKOMAT_KEYSTORE_PATH`, `KOLEJKOMAT_KEYSTORE_PASSWORD`,
-`KOLEJKOMAT_KEY_ALIAS`, `KOLEJKOMAT_KEY_PASSWORD`); in CI they come from repository secrets
+Podpis wersji release jest czytany ze zmiennych środowiskowych (`KOLEJKOMAT_KEYSTORE_PATH`, `KOLEJKOMAT_KEYSTORE_PASSWORD`,
+`KOLEJKOMAT_KEY_ALIAS`, `KOLEJKOMAT_KEY_PASSWORD`); w CI pochodzą z sekretów repozytorium
 (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`).
 
-### Scripts
+> [!WARNING]
+> Lockfile generuj na Linuksie (np. w WSL). npm na Windowsie pomija w `package-lock.json` część zależności
+> potrzebnych tylko na Linuksie (`@emnapi/*`), przez co `npm ci` w CI się wywraca.
 
-| Script | What it does |
+### Skrypty
+
+| Skrypt | Co robi |
 |---|---|
-| `npm start` | dev server with the NFZ proxy |
-| `npm run build` | production web build |
-| `npm test` / `npm run test:ci` | unit tests (Vitest via `@angular/build:unit-test`) |
-| `npm run lint` | ESLint (angular-eslint, incl. template accessibility rules) |
-| `npm run e2e` / `npm run e2e:ci` | Cypress E2E (stubbed API) against a running / auto-started dev server |
-| `npm run validate:synonyms` | checks every NFZ name in `synonyms.json` and `no-referral.json` against the **live** API |
-| `npm run validate:synonyms:offline` | the same against the bundled dictionary snapshot |
+| `npm start` | serwer deweloperski z proxy do NFZ |
+| `npm run build` | produkcyjny build web |
+| `npm test` / `npm run test:ci` | testy jednostkowe (Vitest przez `@angular/build:unit-test`) |
+| `npm run lint` | ESLint (angular-eslint, w tym reguły dostępności szablonów) |
+| `npm run e2e` / `npm run e2e:ci` | Cypress E2E (zaślepione API) na działającym / uruchamianym automatycznie serwerze |
+| `npm run validate:synonyms` | sprawdza każdą nazwę NFZ z `synonyms.json` i `no-referral.json` w **prawdziwym** API |
+| `npm run validate:synonyms:offline` | to samo na dołączonej kopii słownika |
 
-## Testing
+## Testy
 
-- **Unit tests (81)** cover all non-UI logic: PCUS parser, Polish normalisation and stemming, the search engine
-  (acceptance phrases), name/phone formatting, DTO mapping, radius/provinces, sorting and filters, the request
-  queue (concurrency, retry), drop rules and the watch checker (incl. the debug "simulate drop" path).
-- **E2E (Cypress)** runs the real app in a phone-sized viewport with the NFZ API stubbed: onboarding, MRI and
-  inflection suggestions, sorting with unreadable PCUS last, radius filtering, details, favourites, watches and the
-  offline "dane z pamięci" state.
-- **CI (GitHub Actions)**: lint, unit tests and build · live synonyms validation (also weekly, to catch renamed
-  benefits) · Cypress · Android debug APK and release AAB uploaded as artifacts.
+- **Testy jednostkowe (82)** obejmują całą logikę poza UI: parser PCUS, normalizację i obcinanie końcówek, silnik
+  wyszukiwania (frazy z kryteriów akceptacji), formatowanie nazw i telefonów, mapowanie DTO, promień i województwa,
+  sortowanie i filtry, kolejkę zapytań (współbieżność, ponawianie), reguły spadku, sprawdzanie obserwowanych
+  (w tym debugowe „symuluj spadek”) oraz polskie etykiety komponentów Ionic.
+- **E2E (Cypress)** uruchamia prawdziwą aplikację w rozmiarze telefonu z zaślepionym API NFZ: onboarding, podpowiedzi
+  dla MRI i odmiany, sortowanie z nieczytelnym PCUS na końcu, filtrowanie po promieniu, szczegóły, ulubione,
+  obserwowane i stan offline „dane z pamięci”.
+- **CI (GitHub Actions)**: lint, testy i build · walidacja synonimów na prawdziwym API (także co tydzień, by wyłapać
+  zmienione nazwy świadczeń) · Cypress · APK debug i AAB release jako artefakty.
 
-### Acceptance criteria (spec § 10)
+### Kryteria akceptacji (spec § 10)
 
-| Criterion | Status |
+| Kryterium | Status |
 |---|---|
-| "rezonans kolana" / "mri" → *Rezonans magnetyczny* first | ✅ unit + E2E |
-| "kardiologa" finds cardiology | ✅ unit + E2E |
-| Phrase outside synonyms but in the NFZ dictionary is still found | ✅ unit (fuzzy) |
-| Sorted ascending by PCUS days, unreadable PCUS last | ✅ unit + E2E |
-| No coordinates → geocoded or listed with "odległość nieznana", no crash | ✅ |
-| Offline → last results with date and "dane z pamięci" | ✅ E2E |
-| Debug "simulate drop" on a watch triggers a notification | ✅ unit (notification service mocked) |
-| `validate-synonyms.mjs` passes in CI | ✅ (144 entries, 249 names) |
-| No truncated text on the result card at 200 % font size | 🔍 layout wraps by design; verify on a device |
-| Lighthouse / Accessibility Scanner without critical issues | 🔍 to be checked on a device before release |
+| „rezonans kolana” / „mri” → *Rezonans magnetyczny* na pierwszym miejscu | ✅ jednostkowe + E2E |
+| „kardiologa” znajduje kardiologię | ✅ jednostkowe + E2E |
+| Fraza spoza synonimów, ale ze słownika NFZ, też jest znajdowana | ✅ jednostkowe (przybliżone) |
+| Sortowanie rosnąco po dniach PCUS, nieczytelny PCUS na końcu | ✅ jednostkowe + E2E |
+| Brak współrzędnych → geokodowanie albo „odległość nieznana”, bez awarii | ✅ |
+| Offline → ostatnie wyniki z datą i „dane z pamięci” | ✅ E2E |
+| Debugowe „symuluj spadek” na obserwowanym wywołuje powiadomienie | ✅ jednostkowe (zaślepiony serwis powiadomień) |
+| `validate-synonyms.mjs` przechodzi w CI | ✅ (144 wpisy, 249 nazw) |
+| Brak uciętego tekstu na karcie wyniku przy czcionce 200% | 🔍 układ zawija tekst; do sprawdzenia na urządzeniu |
+| Lighthouse / Accessibility Scanner bez krytycznych uwag | 🔍 do sprawdzenia na urządzeniu przed wydaniem |
 
-## Privacy
+## Prywatność
 
-No data is collected or shared. Favourites, watches, appointments, history and settings live only on the device.
-Location is optional, coarse, used on the device to compute distances and **never sent anywhere** (the GPS position
-is not even reverse-geocoded — it is shown as "Moja lokalizacja"). Only facility addresses and the town you pick are
-geocoded. Permissions: internet, approximate location, notifications.
-Full policy: [`docs/privacy.html`](docs/privacy.html).
+Aplikacja nie zbiera ani nie udostępnia żadnych danych. Ulubione, obserwowane, wizyty, historia i ustawienia są
+tylko w telefonie. Lokalizacja jest opcjonalna i przybliżona, służy w telefonie do liczenia odległości i **nigdy nie
+jest nigdzie wysyłana** (pozycja GPS nie jest nawet zamieniana na adres – wyświetla się jako „Moja lokalizacja”).
+Geokodowane są tylko adresy placówek i wybrana przez Ciebie miejscowość. Uprawnienia: internet, przybliżona
+lokalizacja, powiadomienia. Pełna polityka: [`docs/privacy.html`](docs/privacy.html).
 
-## Known limitations
+## Znane ograniczenia
 
-- NFZ v1.4 does not publish ultrasound (USG), X-ray, ECG or mammography queues, nor an outpatient cardiology clinic —
-  the app explains this instead of returning nothing (details in [spec.md § 12](spec.md#12-uwagi-z-weryfikacji-api-2026-12-19)).
-- In the browser, addresses are geocoded with OpenStreetMap Nominatim (1 request/second), so distances settle more
-  slowly than on Android.
-- A hosted web/PWA version would need its own proxy because the API has no CORS headers.
-- `no-referral.json` must be verified against nfz.gov.pl before publishing.
+- API NFZ v1.4 nie publikuje kolejek na USG, RTG, EKG ani mammografię, nie ma też poradni kardiologicznej –
+  aplikacja to wyjaśnia, zamiast pokazywać pustą listę (szczegóły w [spec.md § 12](spec.md#12-uwagi-z-weryfikacji-api-2026-12-19)).
+- W przeglądarce adresy są geokodowane przez OpenStreetMap Nominatim (1 zapytanie na sekundę), więc odległości
+  uzupełniają się wolniej niż na Androidzie.
+- Wersja web/PWA na serwerze wymagałaby własnego proxy, bo API nie ma nagłówków CORS.
+- `no-referral.json` trzeba przed publikacją sprawdzić z nfz.gov.pl.
 
-## Roadmap
+## Plan rozwoju
 
-- [x] Stage 1 (MVP): search, results, details, favourites, recent searches, settings, onboarding, "Jak to działa",
-      themes, accessibility, cache & offline
-- [x] Stage 2: map with clustering, watched searches and places with background notifications, "Mam termin",
-      home-screen widget
-- [ ] Closed testing on Google Play (12 testers × 14 days), then production release
-- [ ] Stage 3: comparison with neighbouring provinces, forecast history and trend chart, PWA
+- [x] Etap 1 (MVP): wyszukiwanie, wyniki, szczegóły, ulubione, ostatnie wyszukiwania, ustawienia, onboarding,
+      „Jak to działa”, motywy, dostępność, cache i offline
+- [x] Etap 2: mapa z grupowaniem, obserwowane wyszukiwania i placówki z powiadomieniami w tle, „Mam termin”,
+      widżet na ekranie głównym
+- [ ] Testy zamknięte w Google Play (12 testerów × 14 dni), potem wydanie produkcyjne
+- [ ] Etap 3: porównanie z sąsiednimi województwami, historia prognoz i wykres trendu, PWA
 
-## Credits
+## Podziękowania
 
-- Data: [Narodowy Fundusz Zdrowia — Terminy leczenia API](https://apinfz.nfz.gov.pl/app-itl-api-pcus/index.html)
-- Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, rendered with [Leaflet](https://leafletjs.com/)
-- Icons: [Ionicons](https://ionic.io/ionicons) · Font: [Inter](https://rsms.me/inter/) (OFL)
-- Illustrations: hand-made SVG
+- Dane: [Narodowy Fundusz Zdrowia – API Terminy leczenia](https://apinfz.nfz.gov.pl/app-itl-api-pcus/index.html)
+- Dane mapy © współtwórcy [OpenStreetMap](https://www.openstreetmap.org/copyright), wyświetlane przez [Leaflet](https://leafletjs.com/)
+- Ikony: [Ionicons](https://ionic.io/ionicons) · Czcionka: [Inter](https://rsms.me/inter/) (OFL)
+- Ilustracje: ręcznie rysowane SVG
 
-## License
+## Licencja
 
-[MIT](LICENSE) © 2026 Hubert Kubiak. Not affiliated with NFZ. Not medical advice.
+[MIT](LICENSE) © 2026 Hubert Kubiak. Aplikacja nie jest powiązana z NFZ. Nie stanowi porady medycznej.

@@ -1,36 +1,43 @@
-# Changelog
+# Historia zmian
 
-All notable changes to this project are documented here.
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
-[Semantic Versioning](https://semver.org/) and [Conventional Commits](https://www.conventionalcommits.org/).
+Wszystkie istotne zmiany w projekcie są opisane w tym pliku.
+Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie według
+[Semantic Versioning](https://semver.org/lang/pl/), commity według [Conventional Commits](https://www.conventionalcommits.org/pl/).
 
-## [Unreleased]
+## [Nieopublikowane]
+
+### Zmienione
+
+- README i historia zmian po polsku. Konwencja: interfejs i dokumentacja po polsku, kod i komentarze po angielsku.
+- Angielskie etykiety dostępności wbudowane w komponenty Ionic (pole wyszukiwania, kalendarz, uchwyt arkusza,
+  przycisk „Wstecz”) są tłumaczone na polski, więc TalkBack czyta je po polsku.
 
 ## [1.0.0] – 2026-12-19
 
-First feature-complete version (stage 1 MVP + stage 2 of the spec).
+Pierwsza kompletna wersja (etap 1 – MVP i etap 2 ze specyfikacji).
 
-### Added
+### Dodane
 
-- **Plain-language search**: 144 hand-made synonym entries (validated against the live NFZ API) plus fuzzy search
-  (Fuse.js) over the full NFZ benefits dictionary; inflection- and diacritics-tolerant matching
-  ("kardiologa" → cardiology, "rezonans kolana" / "mri" → MRI).
-- "Dla dziecka" (kids benefits + `benefitForChildren_*`) and "Pilne" (`case=2`) switches.
-- Radius search 10/25/50/100 km, whole province or whole Poland; provinces intersecting the radius are queried
-  and results outside the circle are dropped.
-- Results list with big-number wait badges, sorting (fastest / nearest / fewest waiting), filters bottom sheet,
-  skeleton loading, empty/error/offline states.
-- Map view (Leaflet + OpenStreetMap) with coloured day pins, clustering and a bottom-sheet card.
-- Place details: NFZ forecast with date, statistics in plain Polish, orientational "how long will it take"
-  visualisation, all phones, website, mini map, directions, public transport, amenities, children, other places.
-- Favourites with pull-to-refresh and quick call.
-- Watched searches (max 10) and watched places (max 20) with local notifications on significant drops
-  (default ≥ 20 % and ≥ 7 days), checked on app start and daily in the background (Capacitor Background Runner).
-- "Mam termin": booked visit date, reminder the day before, calendar intent, hint when a watched search found
-  something sooner.
-- Android home-screen widget (Kotlin + Jetpack Glance) showing one watched search.
-- Native Android geocoder plugin for facilities without coordinates (permanent cache).
-- Onboarding, settings (location, notifications thresholds, theme, larger text, clear data), "Jak to działa".
-- Light and dark theme, accessibility labels, 48 dp touch targets.
-- Unit tests (Vitest), E2E tests (Cypress), GitHub Actions (lint, tests, synonyms validation, APK/AAB).
-- Privacy policy page (`docs/privacy.html`).
+- **Wyszukiwanie zwykłymi słowami**: 144 ręcznie przygotowane wpisy synonimów (sprawdzone w prawdziwym API NFZ) oraz
+  wyszukiwanie przybliżone (Fuse.js) w pełnym słowniku świadczeń NFZ; odporne na odmianę i brak polskich znaków
+  („kardiologa” → kardiologia, „rezonans kolana” / „mri” → rezonans magnetyczny).
+- Przełączniki „Dla dziecka” (świadczenia dziecięce + `benefitForChildren_*`) i „Pilne” (`case=2`).
+- Wyszukiwanie w promieniu 10/25/50/100 km, w całym województwie lub całej Polsce; odpytywane są województwa
+  przecinające promień, a wyniki spoza okręgu są odrzucane.
+- Lista wyników z dużą liczbą dni, sortowanie (najszybciej / najbliżej / najmniej czekających), panel filtrów,
+  szkielety podczas ładowania, stany pusty / błąd / offline.
+- Mapa (Leaflet + OpenStreetMap) z kolorowymi pinezkami, grupowaniem i kartą w wysuwanym panelu.
+- Szczegóły placówki: prognoza NFZ z datą, statystyki prostym językiem, orientacyjny pasek „ile to potrwa”,
+  wszystkie telefony, strona WWW, mini mapa, dojazd, komunikacja miejska, udogodnienia, informacje dla dzieci,
+  inne placówki świadczeniodawcy.
+- Ulubione z odświeżaniem przeciągnięciem i szybkim dzwonieniem.
+- Obserwowane wyszukiwania (do 10) i placówki (do 20) z powiadomieniami lokalnymi o wyraźnym spadku
+  (domyślnie ≥ 20% i ≥ 7 dni), sprawdzane przy starcie aplikacji i codziennie w tle (Capacitor Background Runner).
+- „Mam termin”: data umówionej wizyty, przypomnienie dzień wcześniej, dodanie do kalendarza, podpowiedź, gdy
+  obserwowane wyszukiwanie znalazło coś szybciej.
+- Widżet na ekran główny Androida (Kotlin + Jetpack Glance) z jednym obserwowanym wyszukiwaniem.
+- Natywna wtyczka geokodowania na Androidzie dla placówek bez współrzędnych (stały cache).
+- Onboarding, ustawienia (lokalizacja, progi powiadomień, motyw, większy tekst, usuwanie danych), „Jak to działa”.
+- Motyw jasny i ciemny, etykiety dostępności, pola dotyku 48 dp.
+- Testy jednostkowe (Vitest), testy E2E (Cypress), GitHub Actions (lint, testy, walidacja synonimów, APK/AAB).
+- Strona z polityką prywatności (`docs/privacy.html`).

@@ -338,7 +338,7 @@ background/
 
 ## 11. Repozytorium i portfolio
 
-- Publiczne repo na GitHubie z README po angielsku: zrzuty ekranu (jasny i ciemny), GIF z wyszukiwaniem, lista funkcji, architektura (krótki diagram), link do Google Play, informacja o źródle danych.
+- Publiczne repo na GitHubie z README po polsku: zrzuty ekranu (jasny i ciemny), GIF z wyszukiwaniem, lista funkcji, architektura (krótki diagram), link do Google Play, informacja o źródle danych.
 - GitHub Actions: lint, unit testy, Cypress (przeglądarka), build podpisanego AAB jako artefakt (klucz w sekretach).
 - Konwencja commitów (Conventional Commits) i CHANGELOG.
 
