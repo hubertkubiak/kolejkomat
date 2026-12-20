@@ -6,6 +6,8 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ## [Nieopublikowane]
 
+## [1.2.0] – 2026-12-20
+
 ### Dodane
 
 - Ściąga **„Zanim zadzwonisz”** w szczegółach placówki: co przygotować (kod e-skierowania i PESEL, termin
