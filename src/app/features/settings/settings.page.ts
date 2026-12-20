@@ -31,7 +31,9 @@ import { WatchesRepository } from '../../core/data/watches.repository';
 import { GeocodingService } from '../../core/geo/geocoding.service';
 import { BackgroundSyncService } from '../../core/notifications/background-sync.service';
 import { NotificationsService } from '../../core/notifications/notifications.service';
-import { ActionsService, REPO_URL } from '../../core/platform/actions.service';
+import { BackgroundHealthService } from '../../core/notifications/background-health.service';
+import { ActionsService, REPO_URL, STORE_URL } from '../../core/platform/actions.service';
+import { DeviceSupportService } from '../../core/platform/device-support';
 import { LocationPickerComponent, LocationPickerResult } from '../../shared/location-picker.component';
 import { version } from '../../../../package.json';
 
@@ -81,6 +83,8 @@ export class SettingsPage implements OnInit {
   private readonly notifications = inject(NotificationsService);
   private readonly bg = inject(BackgroundSyncService);
   readonly actions = inject(ActionsService);
+  readonly device = inject(DeviceSupportService);
+  private readonly health = inject(BackgroundHealthService);
   readonly settingsService = inject(SettingsService);
   readonly s = this.settingsService.settings;
 
@@ -90,6 +94,16 @@ export class SettingsPage implements OnInit {
   readonly apiUrl = NFZ_API_BASE;
   readonly repoUrl = REPO_URL;
   readonly privacyUrl = PRIVACY_URL;
+  readonly storeUrl = STORE_URL;
+  readonly feedbackUrl = REPO_URL + '/issues/new';
+
+  readonly backgroundLabel = computed(() => {
+    const last = this.health.lastRunAt();
+    const when = last ? `ostatnio ${new Date(last).toLocaleString('pl-PL', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })}` : 'jeszcze nie uruchomione';
+    const battery = this.health.batteryOptimized();
+    const mode = battery === true ? 'oszczędzanie baterii włączone (może opóźniać)' : battery === false ? 'bateria bez ograniczeń' : '';
+    return [when, mode].filter(Boolean).join(' · ');
+  });
   private versionTaps = 0;
 
   readonly locationLabel = computed(() => {
@@ -101,6 +115,7 @@ export class SettingsPage implements OnInit {
   readonly thresholdDaysOptions = [3, 7, 14, 30];
 
   async ngOnInit(): Promise<void> {
+    void this.health.refresh();
     try {
       const v = await this.api.version();
       const a = v['api-version'];

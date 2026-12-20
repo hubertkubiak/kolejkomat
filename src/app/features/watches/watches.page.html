@@ -35,7 +35,41 @@
         @if (!settings.settings().notificationsEnabled) {
           <br /><strong>Powiadomienia są wyłączone w ustawieniach.</strong>
         }
+        @if (health.health() === 'ok' && bgLastRun()) {
+          <br />Sprawdzanie w tle działa (ostatnio {{ bgLastRun() }}).
+        }
       </p>
+
+      @if (health.health() === 'blocked') {
+        <div class="notice danger bg-health" role="alert" data-cy="bg-blocked">
+          <ion-icon name="notifications-outline" aria-hidden="true" />
+          <div>
+            <strong>Powiadomienia są wyłączone w telefonie.</strong>
+            Nie dowiesz się o krótszym terminie. Zezwól Kolejkomatowi na powiadomienia.
+            <div class="row-buttons">
+              <ion-button size="small" (click)="enableNotifications()">Włącz powiadomienia</ion-button>
+            </div>
+          </div>
+        </div>
+      } @else if (health.health() === 'late') {
+        <div class="notice warning bg-health" role="alert" data-cy="bg-late">
+          <ion-icon name="battery-half-outline" aria-hidden="true" />
+          <div>
+            <strong>Telefon nie uruchamia sprawdzania w tle</strong>
+            {{ bgLastRun() ? '(ostatnio ' + bgLastRun() + ').' : '(jeszcze ani razu).' }}
+            Prawdopodobnie usypia je oszczędzanie baterii. W ustawieniach aplikacji wybierz
+            <em>Bateria → Bez ograniczeń</em>. Do tego czasu sprawdzamy prognozy, gdy otwierasz aplikację.
+            <div class="row-buttons">
+              <ion-button size="small" (click)="openAppSettings()">Ustawienia aplikacji</ion-button>
+              <ion-button size="small" fill="clear" (click)="openDontKill()">Instrukcja dla Twojego telefonu</ion-button>
+            </div>
+          </div>
+        </div>
+      }
+
+      @if (debug() && native) {
+        <ion-button size="small" fill="outline" color="medium" (click)="runBackgroundNow()" data-cy="run-background">Debug: uruchom sprawdzanie w tle teraz</ion-button>
+      }
 
       @if (places().length) {
         <h2 class="section-title">Placówki ({{ places().length }}/{{ maxPlaces }})</h2>

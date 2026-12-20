@@ -3,6 +3,19 @@
   margin: 4px 4px 0;
 }
 
+.bg-health {
+  margin: 12px 0 4px;
+  .row-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+  }
+  ion-button {
+    margin: 0;
+  }
+}
+
 .watch {
   display: flex;
   gap: 12px;

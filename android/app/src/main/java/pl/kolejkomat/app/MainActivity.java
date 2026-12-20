@@ -11,6 +11,7 @@ public class MainActivity extends BridgeActivity {
         // local plugins of this app (must be registered before super.onCreate)
         registerPlugin(NativeGeocoderPlugin.class);
         registerPlugin(WidgetBridgePlugin.class);
+        registerPlugin(DeviceSupportPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
     }

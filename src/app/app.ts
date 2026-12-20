@@ -11,6 +11,8 @@ import { WatchesRepository } from './core/data/watches.repository';
 import { NotificationsService } from './core/notifications/notifications.service';
 import { WatchCheckerService } from './core/notifications/watch-checker.service';
 import { WidgetService } from './core/platform/widget.service';
+import { ReviewService } from './core/platform/review.service';
+import { BackgroundHealthService } from './core/notifications/background-health.service';
 import { installIonicA11yPl } from './core/platform/ionic-a11y-pl';
 import { registerIcons } from './icons';
 
@@ -36,6 +38,8 @@ export class App {
   private readonly notifications = inject(NotificationsService);
   private readonly checker = inject(WatchCheckerService);
   private readonly widget = inject(WidgetService);
+  private readonly review = inject(ReviewService);
+  private readonly health = inject(BackgroundHealthService);
   private readonly router = inject(Router);
   private readonly media = window.matchMedia?.('(prefers-color-scheme: dark)');
 
@@ -65,6 +69,7 @@ export class App {
     await Promise.all([this.favorites.load(), this.recent.load(), this.watches.load(), this.appointments.load()]);
     void this.benefits.init();
     void this.notifications.init();
+    void this.review.init();
     // Check watched searches/places on every start and when returning to the app.
     void this.checker.checkIfDue();
     // Deep links from the widget: kolejkomat://open/<route>
@@ -73,7 +78,10 @@ export class App {
       if (m) void this.router.navigateByUrl(m[1] || '/tabs/watches');
     }).catch(() => undefined);
     void CapApp.addListener('appStateChange', ({ isActive }) => {
-      if (isActive) void this.checker.checkIfDue();
+      if (!isActive) return;
+      void this.checker.checkIfDue();
+      // back from system settings (battery, notifications): show the new state
+      void this.health.refresh();
     }).catch(() => undefined);
   }
 }

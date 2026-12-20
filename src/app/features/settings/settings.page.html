@@ -42,9 +42,22 @@
           }
         </ion-select>
       </ion-item>
+      @if (device.native) {
+        <ion-item button (click)="device.openAppSettings()" data-cy="battery-item">
+          <ion-icon slot="start" name="battery-half-outline" aria-hidden="true" />
+          <ion-label class="ion-text-wrap">
+            <h3>Sprawdzanie w tle</h3>
+            <p>{{ backgroundLabel() }}</p>
+          </ion-label>
+          <ion-icon slot="end" name="open-outline" aria-hidden="true" />
+        </ion-item>
+      }
       <ion-item lines="none">
         <ion-note class="ion-text-wrap">
           Obserwowane wyszukiwania i placówki sprawdzamy raz dziennie w tle oraz przy otwarciu aplikacji.
+          @if (device.native) {
+            Jeśli powiadomienia nie przychodzą, w ustawieniach aplikacji wybierz <em>Bateria → Bez ograniczeń</em>.
+          }
         </ion-note>
       </ion-item>
     </ion-list>
@@ -114,6 +127,22 @@
       <ion-item button (click)="actions.open(privacyUrl)">
         <ion-icon slot="start" name="shield-checkmark-outline" aria-hidden="true" />
         <ion-label>Polityka prywatności</ion-label>
+        <ion-icon slot="end" name="open-outline" aria-hidden="true" />
+      </ion-item>
+      <ion-item button (click)="actions.open(storeUrl)" data-cy="rate-app">
+        <ion-icon slot="start" name="star-outline" aria-hidden="true" />
+        <ion-label class="ion-text-wrap">
+          <h3>Oceń w Google Play</h3>
+          <p>Ocena pomaga innym znaleźć aplikację</p>
+        </ion-label>
+        <ion-icon slot="end" name="open-outline" aria-hidden="true" />
+      </ion-item>
+      <ion-item button (click)="actions.open(feedbackUrl)">
+        <ion-icon slot="start" name="chatbubble-ellipses-outline" aria-hidden="true" />
+        <ion-label class="ion-text-wrap">
+          <h3>Zgłoś problem lub pomysł</h3>
+          <p>Zgłoszenia na GitHubie (wymaga konta)</p>
+        </ion-label>
         <ion-icon slot="end" name="open-outline" aria-hidden="true" />
       </ion-item>
       <ion-item button (click)="actions.open(repoUrl)">

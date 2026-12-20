@@ -29,6 +29,8 @@ export interface RunnerConfig {
 export interface RunnerState {
   searches: Record<string, { at: number; days: number | null; queueId: string | null; placeName?: string; queueIds: string[]; count?: number }>;
   places: Record<string, { at: number; days: number | null }>;
+  /** Last time the OS ran the daily task (set by runner.js). */
+  lastRunAt?: number | null;
 }
 
 export const RUNNER_LABEL = 'pl.kolejkomat.app.watches';
@@ -82,6 +84,17 @@ export class BackgroundSyncService {
       return (await BackgroundRunner.dispatchEvent<RunnerState>({ label: RUNNER_LABEL, event: 'getState', details: {} })) ?? null;
     } catch {
       return null;
+    }
+  }
+
+  /** Debug: runs the daily task now (WorkManager refuses to run a periodic job early). */
+  async runNow(): Promise<boolean> {
+    if (!Capacitor.isNativePlatform()) return false;
+    try {
+      await BackgroundRunner.dispatchEvent({ label: RUNNER_LABEL, event: 'checkWatches', details: {} });
+      return true;
+    } catch {
+      return false;
     }
   }
 

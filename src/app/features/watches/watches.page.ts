@@ -24,6 +24,11 @@ import { deltaDays } from '../../core/notifications/compare';
 import { WatchCheckerService } from '../../core/notifications/watch-checker.service';
 import { parsePcus } from '../../core/util/pcus';
 import { WidgetService } from '../../core/platform/widget.service';
+import { BackgroundHealthService } from '../../core/notifications/background-health.service';
+import { DeviceSupportService, DONT_KILL_MY_APP_URL } from '../../core/platform/device-support';
+import { ReviewService } from '../../core/platform/review.service';
+import { ActionsService } from '../../core/platform/actions.service';
+import { NotificationsService } from '../../core/notifications/notifications.service';
 import { Capacitor } from '@capacitor/core';
 import { EmptyStateComponent } from '../../shared/empty-state.component';
 import { WaitBadgeComponent } from '../../shared/wait-badge.component';
@@ -44,6 +49,11 @@ export class WatchesPage {
   readonly checker = inject(WatchCheckerService);
   readonly settings = inject(SettingsService);
   readonly widget = inject(WidgetService);
+  readonly health = inject(BackgroundHealthService);
+  private readonly device = inject(DeviceSupportService);
+  private readonly review = inject(ReviewService);
+  private readonly actions = inject(ActionsService);
+  private readonly notifications = inject(NotificationsService);
   readonly native = Capacitor.isNativePlatform();
 
   readonly searches = this.repo.searches;
@@ -56,6 +66,41 @@ export class WatchesPage {
     const t = this.checker.lastCheckAt();
     return t ? new Date(t).toLocaleString('pl-PL', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : null;
   });
+
+  readonly bgLastRun = computed(() => {
+    const t = this.health.lastRunAt();
+    return t ? new Date(t).toLocaleString('pl-PL', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : null;
+  });
+
+  ionViewDidEnter(): void {
+    void this.health.refresh();
+    // a good moment for a review: a watched wait got shorter
+    const drop = [...this.searches().map((w) => this.delta(w.previous?.days, w.last?.days)), ...this.places().map((p) => this.delta(p.previousDays, p.lastDays))].some(
+      (d) => d !== null && d < 0,
+    );
+    if (drop) setTimeout(() => void this.review.maybeAsk(), 1500);
+  }
+
+  async runBackgroundNow(): Promise<void> {
+    const ok = await this.bg.runNow();
+    await this.health.refresh();
+    const t = await this.toast.create({ message: ok ? 'Zadanie w tle wykonane.' : 'Nie udało się uruchomić zadania w tle.', duration: 2500 });
+    await t.present();
+  }
+
+  /** Asks again while Android allows it, otherwise opens the app's system settings. */
+  async enableNotifications(): Promise<void> {
+    if (!(await this.notifications.ensurePermission())) await this.openAppSettings();
+    await this.health.refresh();
+  }
+
+  async openAppSettings(): Promise<void> {
+    if (!(await this.device.openAppSettings())) this.openDontKill();
+  }
+
+  openDontKill(): void {
+    this.actions.open(DONT_KILL_MY_APP_URL);
+  }
 
   waitOf(days: number | null | undefined) {
     return parsePcus(days === null || days === undefined ? '' : `${days} dni`);

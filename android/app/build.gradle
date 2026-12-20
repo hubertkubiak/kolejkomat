@@ -60,6 +60,8 @@ dependencies {
     // Home-screen widget (stage 2)
     implementation "androidx.glance:glance-appwidget:1.2.0"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2"
+    // Google Play in-app review (DeviceSupportPlugin)
+    implementation "com.google.android.play:review:2.0.2"
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"

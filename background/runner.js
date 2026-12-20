@@ -15,6 +15,8 @@ var BASE = 'https://apinfz.nfz.gov.pl/app-itl-api-pcus';
 var UA = 'Kolejkomat/1.0 (Android; background check; unofficial NFZ waiting times app)';
 var CONFIG_KEY = 'config';
 var STATE_KEY = 'state';
+/** Same as STALE_AFTER_DAYS in src/app/core/util/freshness.ts. */
+var STALE_AFTER_DAYS = 30;
 
 function readJson(key, fallback) {
   try {
@@ -48,6 +50,16 @@ function significantDrop(prev, curr, t) {
   var diff = prev - curr;
   var pct = prev === 0 ? 0 : (diff / prev) * 100;
   return diff >= t.days && pct >= t.percent;
+}
+
+/** Same rule as isStale() in freshness.ts: forecast older than STALE_AFTER_DAYS. */
+function isStale(iso, now) {
+  var m = iso && String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return false;
+  var at = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime();
+  var t = new Date(now);
+  var today = new Date(t.getFullYear(), t.getMonth(), t.getDate()).getTime();
+  return Math.round((today - at) / 86400000) > STALE_AFTER_DAYS;
 }
 
 function haversineKm(a, b) {
@@ -113,10 +125,15 @@ async function checkSearch(w, cfg, state, notifications) {
     return c ? haversineKm(w.center, c) <= w.radiusKm : false;
   });
 
+  // like bestResult(): fresh forecasts win over outdated ones (see freshness.ts)
   var best = null;
+  var now = Date.now();
   inRadius.forEach(function (d) {
-    var days = parseDays(d.attributes.dates && d.attributes.dates.pcus, d.attributes.dates && d.attributes.dates.applicable);
-    if (days !== null && (best === null || days < best.days)) best = { days: days, id: d.id, name: d.attributes.provider };
+    var dates = d.attributes.dates || {};
+    var days = parseDays(dates.pcus, dates.applicable);
+    if (days === null) return;
+    var stale = isStale(dates['date-situation-as-at'], now);
+    if (best === null || (best.stale && !stale) || (best.stale === stale && days < best.days)) best = { days: days, id: d.id, name: d.attributes.provider, stale: stale };
   });
   if (!best) return;
 
@@ -183,7 +200,7 @@ addEventListener('syncConfig', function (resolve, reject, args) {
       cfg.places.forEach(function (p) {
         keepP[p.id] = { at: Date.now(), days: p.lastDays };
       });
-      writeJson(STATE_KEY, { searches: keepS, places: keepP });
+      writeJson(STATE_KEY, { searches: keepS, places: keepP, lastRunAt: state.lastRunAt || null });
     }
     resolve();
   } catch (e) {
@@ -204,11 +221,14 @@ addEventListener('getState', function (resolve, reject) {
 addEventListener('checkWatches', async function (resolve, reject) {
   try {
     var cfg = readJson(CONFIG_KEY, null);
+    var state = readJson(STATE_KEY, { searches: {}, places: {} });
+    // the app shows this to tell whether the OS still lets the daily check run
+    state.lastRunAt = Date.now();
     if (!cfg || !cfg.enabled || (!cfg.searches.length && !cfg.places.length)) {
+      writeJson(STATE_KEY, state);
       resolve();
       return;
     }
-    var state = readJson(STATE_KEY, { searches: {}, places: {} });
     var notifications = [];
     for (var i = 0; i < cfg.searches.length; i++) await checkSearch(cfg.searches[i], cfg, state, notifications);
     for (var j = 0; j < cfg.places.length; j++) await checkPlace(cfg.places[j], cfg, state, notifications);
