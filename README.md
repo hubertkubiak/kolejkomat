@@ -64,9 +64,18 @@ Istniejące aplikacje każą wpisywać urzędowe nazwy świadczeń i czytać tab
 | ✈️ **Offline** | Odpowiedzi są zapamiętywane (kolejki 12 h, słowniki 7 dni); bez internetu widać ostatnie wyniki z dopiskiem „dane z pamięci” i datą. |
 | 🔒 **Prywatność od podstaw** | Bez kont, reklam, analityki i raportów o błędach. Wszystko zostaje w telefonie, Twoja pozycja nigdy go nie opuszcza. |
 
-Cały interfejs – teksty, powiadomienia, widżet i etykiety dla czytników ekranu (TalkBack) – jest po polsku.
-Angielskie etykiety wbudowane w komponenty Ionic są tłumaczone w locie
-([`core/platform/ionic-a11y-pl.ts`](src/app/core/platform/ionic-a11y-pl.ts)).
+## Dostępność
+
+- **Czytniki ekranu (TalkBack):** polskie etykiety na przyciskach i kartach (karta wyniku czyta się jako jedno zdanie),
+  dekoracyjne ikony ukryte, stany ładowania i błędów ogłaszane (`role="status"` / `role="alert"`), przełączniki
+  ze stanem (`aria-pressed`, `aria-checked`). Angielskie etykiety wbudowane w komponenty Ionic są tłumaczone w locie
+  ([`core/platform/ionic-a11y-pl.ts`](src/app/core/platform/ionic-a11y-pl.ts)).
+- **Nie tylko kolor:** czas oczekiwania to zawsze liczba + słowo („krótko”, „długo”); pinezki na mapie mają liczbę dni.
+- **Kontrast WCAG AA** (≥ 4,5:1 dla zwykłego tekstu) w obu motywach, także na kolorowych odznakach.
+- **Duże elementy:** pola dotyku 48 dp, przełącznik „Większy tekst”, widoczna obwódka fokusu.
+- **Ograniczone animacje:** przy systemowym „Usuń animacje” (`prefers-reduced-motion`) wyłączone są przejścia
+  między ekranami, animacje mapy i migotanie szkieletów ładowania.
+- **Lint** z regułami dostępności szablonów Angulara w CI.
 
 ## Jak działa wyszukiwanie
 
@@ -83,6 +92,11 @@ flowchart LR
     A --> R["DTO → model domenowy,<br/>geokodowanie brakujących współrzędnych,<br/>odrzucenie wyników spoza promienia"]
 ```
 
+- Odmiana z wymianą głosek też jest rozpoznawana: „kardiolodzy” → kardiolog, „okuliście” → okulista.
+- Literówki w przyjaznych nazwach („okulsta”, „dermatolgo”) są poprawiane, ale tylko gdy nic nie pasuje dokładnie –
+  żeby „urolog” nie podpowiadał neurologa.
+- Krótkie zdania działają: „boli mnie kolano” → Ortopeda, „lekarz od skóry” → Dermatolog.
+- „…dla dziecka” w zapytaniu nie psuje dopasowania, a po wyborze podpowiedzi aplikacja pyta o wiek dziecka.
 - Jedna przyjazna nazwa może odpowiadać **kilku** świadczeniom NFZ (np. *Ginekolog* → dwie poradnie); aplikacja
   odpytuje wszystkie i łączy wyniki.
 - API NFZ dopasowuje parametr `benefit` częściowo, dlatego wyniki są filtrowane do dokładnych nazw świadczeń.
@@ -223,7 +237,7 @@ Podpis wersji release jest czytany ze zmiennych środowiskowych (`KOLEJKOMAT_KEY
 
 ## Testy
 
-- **Testy jednostkowe (82)** obejmują całą logikę poza UI: parser PCUS, normalizację i obcinanie końcówek, silnik
+- **Testy jednostkowe (87)** obejmują całą logikę poza UI: parser PCUS, normalizację i obcinanie końcówek, silnik
   wyszukiwania (frazy z kryteriów akceptacji), formatowanie nazw i telefonów, mapowanie DTO, promień i województwa,
   sortowanie i filtry, kolejkę zapytań (współbieżność, ponawianie), reguły spadku, sprawdzanie obserwowanych
   (w tym debugowe „symuluj spadek”) oraz polskie etykiety komponentów Ionic.

@@ -11,6 +11,14 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 - README i historia zmian po polsku. Konwencja: interfejs i dokumentacja po polsku, kod i komentarze po angielsku.
 - Angielskie etykiety dostępności wbudowane w komponenty Ionic (pole wyszukiwania, kalendarz, uchwyt arkusza,
   przycisk „Wstecz”) są tłumaczone na polski, więc TalkBack czyta je po polsku.
+- Kontrast małych napisów na odznakach czasu oczekiwania podniesiony do WCAG AA (ciemniejsza zieleń, bez przezroczystości).
+- Wyszukiwanie rozpoznaje odmianę z wymianą głosek („kardiolodzy”, „okuliście”), poprawia literówki w przyjaznych
+  nazwach i ignoruje „dla dziecka” przy dopasowaniu.
+
+### Dodane
+
+- Obsługa systemowego „Usuń animacje” (`prefers-reduced-motion`): bez przejść Ionic, animacji mapy i migotania szkieletów.
+- Pytanie o wiek dziecka, gdy zapytanie zawiera „dla dziecka”, a opcja „Dla dziecka” jest wyłączona.
 
 ## [1.0.0] – 2026-12-19
 
