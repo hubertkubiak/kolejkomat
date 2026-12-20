@@ -6,6 +6,22 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ## [Nieopublikowane]
 
+### Dodane
+
+- Ściąga **„Zanim zadzwonisz”** w szczegółach placówki: co przygotować (kod e-skierowania i PESEL, termin
+  dostarczenia papierowego skierowania), o co zapytać w rejestracji (najbliższy termin, powiadomienie
+  o zwolnionym terminie) i o czym pamiętać (jedna kolejka na świadczenie, odwołanie wizyty).
+- Oznaczenie nieaktualnych danych: prognoza starsza niż 30 dni ma na karcie i w szczegółach dopisek
+  „dane sprzed …, potwierdź telefonicznie”, a w sortowaniu „najszybciej” trafia za aktualne prognozy.
+  Tę samą zasadę stosuje sprawdzanie obserwowanych w tle.
+- Kontrola sprawdzania w tle: zakładka Obserwowane pokazuje, kiedy system ostatnio uruchomił codzienne
+  sprawdzanie, i ostrzega, gdy powiadomienia są zablokowane albo zadanie nie działa od ponad dwóch dni
+  (z przyciskiem do ustawień aplikacji i instrukcjami dla różnych producentów). W Ustawieniach widać stan
+  oszczędzania baterii.
+- Ocena w Google Play: okno oceny pojawia się tylko w dobrych momentach (po zapisaniu wizyty lub gdy obserwowany
+  termin się skrócił), najwcześniej 3 dni od instalacji, najwyżej 3 razy i nie częściej niż co 3 miesiące.
+  W Ustawieniach doszły „Oceń w Google Play” i „Zgłoś problem lub pomysł”.
+
 ## [1.1.1] – 2026-12-20
 
 ### Naprawione

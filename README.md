@@ -56,8 +56,8 @@ Istniejące aplikacje każą wpisywać urzędowe nazwy świadczeń i czytać tab
 | 📍 **Twoja okolica** | GPS albo miejscowość ze słownika NFZ; promień 10/25/50/100 km, całe województwo lub cała Polska. |
 | 📋 **Wyniki** | Sortowanie: najszybciej / najbliżej / najmniej czekających; filtry: maksymalny czas, winda, podjazd, parking, toaleta dla niepełnosprawnych, tylko z telefonem; oznaczenie „bez skierowania”. |
 | 🗺️ **Mapa** | Leaflet + OpenStreetMap, pinezki w kolorze czasu oczekiwania z liczbą dni, grupowanie, karta w wysuwanym panelu. |
-| 🏥 **Szczegóły placówki** | Prognoza z datą, statystyki prostym językiem („W kolejce czeka 230 osób…”), orientacyjny pasek *ile to potrwa*, wszystkie numery telefonów, strona WWW, dojazd, komunikacja miejska, udogodnienia (Tak / Nie / Brak informacji), inne placówki tego samego świadczeniodawcy. |
-| 🔔 **Obserwowane i powiadomienia** | Do 10 wyszukiwań i 20 placówek; powiadomienie, gdy najkrótszy termin spadnie o ≥ 20% **i** ≥ 7 dni (do ustawienia) albo pojawi się nowe, szybsze miejsce. Sprawdzane przy starcie aplikacji i codziennie w tle. |
+| 🏥 **Szczegóły placówki** | Prognoza z datą (dane starsze niż 30 dni są wyraźnie oznaczone i trafiają na koniec sortowania „najszybciej”), ściąga **„Zanim zadzwonisz”** (co przygotować, o co zapytać, zasada jednej kolejki), statystyki prostym językiem („W kolejce czeka 230 osób…”), orientacyjny pasek *ile to potrwa*, wszystkie numery telefonów, strona WWW, dojazd, komunikacja miejska, udogodnienia (Tak / Nie / Brak informacji), inne placówki tego samego świadczeniodawcy. |
+| 🔔 **Obserwowane i powiadomienia** | Do 10 wyszukiwań i 20 placówek; powiadomienie, gdy najkrótszy termin spadnie o ≥ 20% **i** ≥ 7 dni (do ustawienia) albo pojawi się nowe, szybsze miejsce. Sprawdzane przy starcie aplikacji i codziennie w tle. Aplikacja pilnuje, czy system faktycznie uruchamia sprawdzanie w tle, i ostrzega, gdy powiadomienia są zablokowane albo oszczędzanie baterii usypia zadanie. |
 | 📅 **„Mam termin”** | Zapisz wizytę umówioną przez telefon, dostań przypomnienie dzień wcześniej, dodaj ją do kalendarza i zobacz, czy obserwowane wyszukiwanie znalazło coś szybciej. |
 | ⭐ **Ulubione** | Ostatnia znana prognoza, odświeżanie przeciągnięciem, dzwonienie jednym dotknięciem. |
 | 📱 **Widżet na ekranie głównym** | Natywny widżet (Kotlin + Jetpack Glance) z najkrótszym terminem jednego obserwowanego wyszukiwania. |
@@ -265,12 +265,13 @@ magick -background none RSVG:docs/store/play-icon.svg -resize 512x512 -strip PNG
 
 ## Testy
 
-- **Testy jednostkowe (87)** obejmują całą logikę poza UI: parser PCUS, normalizację i obcinanie końcówek, silnik
+- **Testy jednostkowe (98)** obejmują całą logikę poza UI: parser PCUS, normalizację i obcinanie końcówek, silnik
   wyszukiwania (frazy z kryteriów akceptacji), formatowanie nazw i telefonów, mapowanie DTO, promień i województwa,
-  sortowanie i filtry, kolejkę zapytań (współbieżność, ponawianie), reguły spadku, sprawdzanie obserwowanych
-  (w tym debugowe „symuluj spadek”) oraz polskie etykiety komponentów Ionic.
+  sortowanie i filtry (w tym przesuwanie nieaktualnych prognoz), kolejkę zapytań (współbieżność, ponawianie), reguły spadku, sprawdzanie obserwowanych
+  (w tym debugowe „symuluj spadek”), stan sprawdzania w tle, reguły prośby o ocenę oraz polskie etykiety komponentów Ionic.
 - **E2E (Cypress)** uruchamia prawdziwą aplikację w rozmiarze telefonu z zaślepionym API NFZ: onboarding, podpowiedzi
-  dla MRI i odmiany, sortowanie z nieczytelnym PCUS na końcu, filtrowanie po promieniu, szczegóły, ulubione,
+  dla MRI i odmiany, sortowanie z nieczytelnym PCUS na końcu, oznaczenie starych danych, filtrowanie po promieniu,
+  szczegóły ze ściągą „Zanim zadzwonisz”, ulubione,
   obserwowane i stan offline „dane z pamięci”.
 - **CI (GitHub Actions)**: lint, testy i build · walidacja synonimów na prawdziwym API (także co tydzień, by wyłapać
   zmienione nazwy świadczeń) · Cypress · APK debug i AAB release jako artefakty.
@@ -296,7 +297,8 @@ Aplikacja nie zbiera ani nie udostępnia żadnych danych. Ulubione, obserwowane,
 tylko w telefonie. Lokalizacja jest opcjonalna i przybliżona, służy w telefonie do liczenia odległości i **nigdy nie
 jest nigdzie wysyłana** (pozycja GPS nie jest nawet zamieniana na adres – wyświetla się jako „Moja lokalizacja”).
 Geokodowane są tylko adresy placówek i wybrana przez Ciebie miejscowość. Uprawnienia: internet, przybliżona
-lokalizacja, powiadomienia. Pełna polityka: [`docs/privacy.html`](docs/privacy.html).
+lokalizacja, powiadomienia. Okno oceny w aplikacji obsługuje Google Play – aplikacja nie wie, czy i jak ją oceniono.
+Pełna polityka: [`docs/privacy.html`](docs/privacy.html).
 
 ## Znane ograniczenia
 
