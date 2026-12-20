@@ -19,6 +19,26 @@ describe('SearchEngine', () => {
     expect(first('ortopedy').label).toBe('Ortopeda');
   });
 
+  it('handles consonant alternations in inflection', () => {
+    expect(first('kardiolodzy').label).toContain('Kardiolog');
+    expect(first('okuliście').label).toBe('Okulista');
+    expect(first('zęba').label).toBe('Dentysta');
+  });
+
+  it('tolerates typos in friendly names without adding noise to exact hits', () => {
+    expect(first('okulsta').label).toBe('Okulista');
+    expect(first('dermatolgo').label).toBe('Dermatolog');
+    expect(engine.suggest('urolog').map((s) => s.label)).not.toContain('Neurolog');
+  });
+
+  it('understands short sentences and "for a child"', () => {
+    expect(first('boli mnie kolano').label).toBe('Ortopeda');
+    expect(first('szukam okulisty').label).toBe('Okulista');
+    expect(first('lekarz od skóry').label).toBe('Dermatolog');
+    expect(first('stomatologa dla dziecka').label).toBe('Dentysta');
+    expect(first('urolog dla dziecka').label).toBe('Urolog');
+  });
+
   it('ignores diacritics and case', () => {
     expect(first('ZACMA').label).toBe('Operacja zaćmy');
     expect(first('żylaki').label).toBe('Operacja żylaków');

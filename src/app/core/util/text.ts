@@ -62,12 +62,30 @@ const ENDINGS = [
 /** Strip a common inflection ending from an already normalised token. */
 export function stem(token: string): string {
   if (token.length <= 4) return token;
+  let out = token;
   for (const end of ENDINGS) {
     if (token.endsWith(end) && token.length - end.length >= 4) {
-      return token.slice(0, -end.length);
+      out = token.slice(0, -end.length);
+      break;
     }
   }
-  return token;
+  // Consonant alternations at the stem end: "kardiolodzy" → kardiolog,
+  // "okuliście" → okulist, "pediatrze" → pediatr.
+  return out.replace(/dz$/, 'g').replace(/sc$/, 'st').replace(/rz$/, 'r');
+}
+
+/** Words that say the visit is for a child: "dla dziecka", "dziecięcy", "niemowlę"… */
+const CHILD_TOKEN = /^(dziec|dzieck|niemowl|noworod)/;
+
+/** True when the query mentions a child ("stomatolog dla dziecka"). */
+export function mentionsChild(input: string): boolean {
+  return tokenize(input).some((t) => CHILD_TOKEN.test(t));
+}
+
+/** Query tokens without the "for a child" part, so it does not skew matching. */
+export function withoutChildWords(tokens: string[]): string[] {
+  const out = tokens.filter((t, i) => !CHILD_TOKEN.test(t) && !(t === 'dla' && CHILD_TOKEN.test(tokens[i + 1] ?? '')));
+  return out.length ? out : tokens;
 }
 
 export function tokenize(input: string): string[] {

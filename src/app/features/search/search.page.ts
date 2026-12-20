@@ -23,7 +23,7 @@ import { SearchStore } from '../../core/data/search.store';
 import { SettingsService } from '../../core/data/settings.service';
 import { BenefitTarget, CHILD_AGE_LABELS, ChildAge } from '../../core/domain/models';
 import { Suggestion, synonymTarget, SynonymEntry } from '../../core/search/search-engine';
-import { normalizePl } from '../../core/util/text';
+import { mentionsChild, normalizePl } from '../../core/util/text';
 import { LocationPickerComponent, LocationPickerResult } from '../../shared/location-picker.component';
 
 @Component({
@@ -72,14 +72,19 @@ export class SearchPage {
 
   submit(): void {
     const first = this.suggestions()[0];
-    if (first) this.choose(first.target);
+    if (first) void this.choose(first.target);
   }
 
   chooseSynonym(entry: SynonymEntry): void {
-    this.choose(synonymTarget(entry));
+    void this.choose(synonymTarget(entry));
   }
 
-  choose(target: BenefitTarget): void {
+  async choose(target: BenefitTarget): Promise<void> {
+    // "okulista dla dziecka" typed, but the child option is off: ask for the age first.
+    if (mentionsChild(this.term()) && !this.store.child()) {
+      const age = await this.askChildAge();
+      if (age) this.store.child.set(age);
+    }
     const query = this.store.buildQuery(target);
     void this.store.run(query);
     this.term.set('');
@@ -91,7 +96,7 @@ export class SearchPage {
     // keep the current location/radius, but restore what and for whom
     this.store.urgent.set(r.query.urgent);
     this.store.child.set(r.query.child);
-    this.choose(r.query.target);
+    void this.choose(r.query.target);
   }
 
   removeRecent(r: RecentSearch, e: Event): void {
@@ -109,18 +114,22 @@ export class SearchPage {
       this.store.child.set(null);
       return;
     }
+    const age = await this.askChildAge();
+    if (age) this.store.child.set(age);
+  }
+
+  private async askChildAge(): Promise<ChildAge | null> {
     const sheet = await this.actionSheet.create({
       header: 'Wiek dziecka',
       subHeader: 'Pokażemy poradnie dziecięce i miejsca przyjmujące dzieci w tym wieku.',
       buttons: [
-        ...(Object.keys(CHILD_AGE_LABELS) as ChildAge[]).map((age) => ({
-          text: CHILD_AGE_LABELS[age],
-          handler: () => this.store.child.set(age),
-        })),
+        ...(Object.keys(CHILD_AGE_LABELS) as ChildAge[]).map((age) => ({ text: CHILD_AGE_LABELS[age], data: age })),
         { text: 'Anuluj', role: 'cancel' },
       ],
     });
     await sheet.present();
+    const { data, role } = await sheet.onDidDismiss<ChildAge>();
+    return role === 'cancel' || role === 'backdrop' ? null : (data ?? null);
   }
 
   async pickLocation(): Promise<void> {

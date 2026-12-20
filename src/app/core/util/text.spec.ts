@@ -1,4 +1,4 @@
-import { normalizePl, stem, tokenize, tokensMatch } from './text';
+import { mentionsChild, normalizePl, stem, tokenize, tokensMatch, withoutChildWords } from './text';
 
 describe('text utils', () => {
   it('normalises Polish text', () => {
@@ -19,5 +19,18 @@ describe('text utils', () => {
     expect(tokensMatch(tokenize('kardiologa'), tokenize('kardiolog'))).toBe(true);
     expect(tokensMatch(tokenize('okuliste'), tokenize('okulista'))).toBe(true);
     expect(tokensMatch(tokenize('dermatolog'), tokenize('kardiolog'))).toBe(false);
+  });
+
+  it('stems consonant alternations', () => {
+    expect(stem('kardiolodzy')).toBe('kardiolog');
+    expect(stem(normalizePl('okuliście'))).toBe('okulist');
+  });
+
+  it('detects and strips "for a child" words', () => {
+    expect(mentionsChild('Stomatolog dla dziecka')).toBe(true);
+    expect(mentionsChild('kardiolog dziecięcy')).toBe(true);
+    expect(mentionsChild('kardiolog')).toBe(false);
+    expect(withoutChildWords(['stomatolog', 'dla', 'dziecka'])).toEqual(['stomatolog']);
+    expect(withoutChildWords(['dzieci'])).toEqual(['dzieci']);
   });
 });

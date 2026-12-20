@@ -1,7 +1,7 @@
 import Fuse from 'fuse.js';
 import { BenefitTarget } from '../domain/models';
 import { sentenceCase } from '../util/format';
-import { normalizePl, stem, tokenize, tokensMatch } from '../util/text';
+import { normalizePl, stem, tokenize, tokensMatch, withoutChildWords } from '../util/text';
 
 export interface SynonymEntry {
   id?: string;
@@ -57,6 +57,8 @@ export class SearchEngine {
   private synonyms: PreparedSynonym[] = [];
   private dictionary: string[] = [];
   private fuse: Fuse<{ name: string; norm: string }> | null = null;
+  /** Typo tolerance for synonym phrases ("okulsta" → Okulista). */
+  private synonymFuse: Fuse<{ id: string; norm: string }> | null = null;
 
   constructor(synonyms: SynonymEntry[] = [], dictionary: string[] = []) {
     this.setSynonyms(synonyms);
@@ -69,6 +71,10 @@ export class SearchEngine {
       const all = [e.label, ...e.phrases];
       return { entry, phrases: all.map((p) => ({ norm: normalizePl(p), tokens: tokenize(p) })) };
     });
+    this.synonymFuse = new Fuse(
+      this.synonyms.flatMap((s) => s.phrases.map((p) => ({ id: s.entry.id, norm: p.norm }))),
+      { keys: ['norm'], includeScore: true, threshold: 0.3, minMatchCharLength: 3 },
+    );
   }
 
   setDictionary(names: string[]): void {
@@ -112,15 +118,27 @@ export class SearchEngine {
   }
 
   suggest(query: string, limit = 8): Suggestion[] {
-    const qNorm = normalizePl(query);
-    if (qNorm.length < 2) return [];
-    const qTokens = qNorm.split(' ');
+    const fullNorm = normalizePl(query);
+    if (fullNorm.length < 2) return [];
+    // "stomatolog dla dziecka": match on "stomatolog"; the child option is handled by the caller.
+    const qTokens = withoutChildWords(fullNorm.split(' '));
+    const qNorm = qTokens.join(' ');
+
+    const exact = this.synonyms.map((s) => this.scoreSynonym(s, qNorm, qTokens));
+    // Fuzzy synonym scores, only for typos: used when no synonym matched for real.
+    const typo = new Map<string, number>();
+    if (this.synonymFuse && qNorm.length >= 4 && !exact.some((x) => x > 0)) {
+      for (const r of this.synonymFuse.search(qNorm, { limit: 10 })) {
+        const score = 70 * (1 - (r.score ?? 1));
+        if (score > (typo.get(r.item.id) ?? 0)) typo.set(r.item.id, score);
+      }
+    }
 
     const out: Suggestion[] = [];
     const covered = new Set<string>();
 
-    for (const s of this.synonyms) {
-      const score = this.scoreSynonym(s, qNorm, qTokens);
+    for (const [i, s] of this.synonyms.entries()) {
+      const score = exact[i] || (typo.get(s.entry.id) ?? 0);
       if (score <= 0) continue;
       out.push({
         key: s.entry.id,
