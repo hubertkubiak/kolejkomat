@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kolejkomat – terminy leczenia NFZ na Androida</title>
+    <meta
+      name="description"
+      content="Darmowa aplikacja na Androida: sprawdź, gdzie najszybciej dostaniesz się do specjalisty na NFZ. Wyszukiwanie zwykłymi słowami, powiadomienia o krótszych terminach, bez reklam i kont."
+    />
+    <link rel="icon" href="store/play-icon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="Kolejkomat – terminy leczenia NFZ" />
+    <meta property="og:description" content="Gdzie najszybciej dostaniesz się do specjalisty na NFZ? Darmowa aplikacja na Androida." />
+    <meta property="og:image" content="https://hubertkubiak.github.io/kolejkomat/store/play-icon-512.png" />
+    <style>
+      :root { --bg: #fbf8f4; --fg: #1b2629; --muted: #5f6b70; --accent: #0f4c5c; --card: #ffffff; --line: #e6e0d8; }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg: #0d171a; --fg: #e8eef0; --muted: #a3b0b4; --accent: #7cc4d3; --card: #14232a; --line: #24363d; }
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 18px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--fg); background: var(--bg); }
+      main { max-width: 960px; margin: 0 auto; padding: 40px 20px 56px; }
+      header { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+      header img { width: 88px; height: 88px; border-radius: 22px; }
+      h1 { margin: 0; color: var(--accent); font-size: 2.2em; line-height: 1.1; }
+      .lead { font-size: 1.25em; margin: 24px 0 8px; }
+      .muted { color: var(--muted); font-size: 0.9em; }
+      .cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 8px; }
+      .btn { display: inline-block; padding: 14px 22px; border-radius: 12px; font-weight: 600; text-decoration: none; border: 2px solid var(--accent); }
+      .btn.primary { background: var(--accent); color: var(--bg); }
+      .btn.secondary { color: var(--accent); }
+      .btn:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+      .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 40px 0; }
+      figure { margin: 0; }
+      .shots img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
+      figcaption { text-align: center; color: var(--muted); font-size: 0.85em; margin-top: 6px; }
+      h2 { color: var(--accent); font-size: 1.35em; margin-top: 2em; }
+      .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; padding: 0; list-style: none; }
+      .features li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+      .features strong { display: block; margin-bottom: 4px; }
+      ol li { margin-bottom: 6px; }
+      a { color: var(--accent); }
+      footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="store/play-icon-512.png" alt="" width="88" height="88" />
+        <div>
+          <h1>Kolejkomat</h1>
+          <div class="muted">Terminy leczenia NFZ · Android 8 lub nowszy</div>
+        </div>
+      </header>
+
+      <p class="lead"><strong>Gdzie najszybciej dostaniesz się do specjalisty na NFZ?</strong></p>
+      <p>
+        Wpisz zwykłymi słowami, czego potrzebujesz, na przykład „okulista”, „rezonans kolana” albo „kardiolog dla dziecka”.
+        Zobaczysz placówki w okolicy uporządkowane od najkrótszego czasu oczekiwania, z jedną dużą liczbą dni i przyciskiem „Zadzwoń”.
+      </p>
+      <p><strong>Za darmo, bez reklam, bez kont i bez śledzenia.</strong></p>
+
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/hubertkubiak/kolejkomat/releases/latest">Pobierz aplikację (plik APK)</a>
+        <a class="btn secondary" href="https://github.com/hubertkubiak/kolejkomat">Kod źródłowy</a>
+      </div>
+      <p class="muted">Google Play: wkrótce. Do tego czasu pobierz plik <code>kolejkomat-….apk</code> z sekcji „Assets” i otwórz go na telefonie.</p>
+
+      <div class="shots">
+        <figure>
+          <img src="screenshots/light-1-search.png" width="412" height="720" alt="Ekran wyszukiwania z polem „Czego szukasz?” i popularnymi kafelkami" loading="lazy" />
+          <figcaption>Wyszukiwanie</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/light-3-results.png" width="412" height="720" alt="Lista placówek z liczbą dni oczekiwania" loading="lazy" />
+          <figcaption>Wyniki</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/light-5-details.png" width="412" height="720" alt="Szczegóły placówki z prognozą NFZ i telefonem" loading="lazy" />
+          <figcaption>Szczegóły placówki</figcaption>
+        </figure>
+      </div>
+
+      <h2>Co potrafi</h2>
+      <ul class="features">
+        <li><strong>Wyszukiwanie zwykłymi słowami</strong>Rozumie odmianę, literówki i brak polskich znaków. Nie musisz znać urzędowych nazw NFZ.</li>
+        <li><strong>Twoja okolica</strong>Promień 10–100 km, całe województwo albo cała Polska. Wyniki także na mapie.</li>
+        <li><strong>Powiadomienia</strong>Obserwuj wyszukiwanie lub placówkę. Raz dziennie aplikacja sprawdzi terminy i da znać, gdy pojawi się wyraźnie krótszy.</li>
+        <li><strong>„Zanim zadzwonisz”</strong>Ściąga: co przygotować, o co zapytać w rejestracji i czego pilnować po zapisie.</li>
+        <li><strong>Dla dziecka i pilne</strong>Poradnie dziecięce według wieku oraz terminy dla skierowań oznaczonych jako pilne.</li>
+        <li><strong>Czytelnie</strong>Duży tekst, tryb ciemny, wysoki kontrast i obsługa czytnika ekranu.</li>
+      </ul>
+
+      <h2>Jak zainstalować plik APK</h2>
+      <ol>
+        <li>Na telefonie otwórz <a href="https://github.com/hubertkubiak/kolejkomat/releases/latest">stronę najnowszej wersji</a>.</li>
+        <li>W sekcji „Assets” dotknij pliku kończącego się na <code>.apk</code>.</li>
+        <li>Otwórz pobrany plik. Jeśli telefon zapyta, zezwól przeglądarce na instalowanie aplikacji.</li>
+        <li>Nowsze wersje instalujesz tak samo – zastąpią poprzednią i zachowają Twoje dane.</li>
+      </ol>
+
+      <footer>
+        <p class="muted">
+          Kolejkomat to nieoficjalna aplikacja korzystająca z publicznego API NFZ „Terminy leczenia”. Pokazuje prognozy publikowane
+          przez NFZ, nie umawia wizyt i nie jest poradą medyczną. Nie jest powiązana z Narodowym Funduszem Zdrowia.
+        </p>
+        <p class="muted">
+          <a href="privacy.html">Polityka prywatności</a> ·
+          <a href="https://github.com/hubertkubiak/kolejkomat/issues/new/choose">Zgłoś problem lub pomysł</a> ·
+          Licencja MIT
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

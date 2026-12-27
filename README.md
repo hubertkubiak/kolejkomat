@@ -15,7 +15,7 @@ Wpisz zwykłymi słowami, czego potrzebujesz – zobaczysz jedną dużą liczbę
 ![Android 8+](https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android)
 ![Licencja: MIT](https://img.shields.io/badge/licencja-MIT-blue)
 
-**Za darmo · bez reklam · bez kont · bez analityki** · Google Play: _wkrótce (testy zamknięte)_
+**Za darmo · bez reklam · bez kont · bez analityki** · [Strona projektu i pobieranie](https://hubertkubiak.github.io/kolejkomat/) · Google Play: _wkrótce (testy zamknięte)_
 
 </div>
 
@@ -187,7 +187,7 @@ background/         runner.js – zadanie Background Runnera (codzienne sprawdza
 scripts/            validate-synonyms.mjs
 android/            projekt Androida (Capacitor) + NativeGeocoder, WidgetBridge, widżet Glance
 cypress/            testy E2E (zaślepione API) i generator zrzutów ekranu (prawdziwe API)
-docs/               privacy.html (GitHub Pages), zrzuty ekranu, ikona do sklepu (store/)
+docs/               strona projektu (index.html) i privacy.html na GitHub Pages, zrzuty ekranu, ikona do sklepu (store/)
 ```
 
 ## Uruchomienie
