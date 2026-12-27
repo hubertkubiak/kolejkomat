@@ -275,6 +275,8 @@ magick -background none RSVG:docs/store/play-icon.svg -resize 512x512 -strip PNG
   obserwowane i stan offline „dane z pamięci”.
 - **CI (GitHub Actions)**: lint, testy i build · walidacja synonimów na prawdziwym API (także co tydzień, by wyłapać
   zmienione nazwy świadczeń) · Cypress · APK debug i AAB release jako artefakty.
+- **Dependabot** ([`.github/dependabot.yml`](.github/dependabot.yml)): co tydzień PR z aktualizacjami npm
+  (drobne zgrupowane, główne wersje osobno), co miesiąc Gradle i GitHub Actions.
 
 ### Kryteria akceptacji (spec § 10)
 
