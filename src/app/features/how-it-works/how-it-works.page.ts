@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { IonBackButton, IonButtons, IonContent, IonHeader, IonIcon, IonTitle, IonToolbar } from '@ionic/angular';
 import { BenefitsRepository } from '../../core/data/benefits.repository';
 import { sentenceCase } from '../../core/util/format';
@@ -62,9 +62,18 @@ import { sentenceCase } from '../../core/util/format';
               }
             </ul>
           }
+          <p>Bez skierowania przyjmuje też <strong>optometrysta</strong>, ale NFZ nie publikuje dla niego terminów w „Terminach leczenia”.</p>
+          <p class="muted small" data-cy="no-referral-source">
+            @if (verifiedLabel(); as v) {
+              Lista sprawdzona {{ v }} na podstawie
+            } @else {
+              Źródło:
+            }
+            <a [href]="noReferral().source ?? defaultSource" target="_blank" rel="noopener">pacjent.gov.pl („Kto i kiedy nie potrzebuje skierowania”)</a>.
+          </p>
           <p class="notice warning">
             <ion-icon name="alert-circle-outline" aria-hidden="true" />
-            <span>Zasady mogą się zmieniać. Aktualną listę sprawdzisz na stronie nfz.gov.pl lub pod numerem infolinii NFZ.</span>
+            <span>Zasady mogą się zmieniać. Aktualną listę sprawdzisz na stronie pacjent.gov.pl lub pod numerem infolinii NFZ 800 190 590.</span>
           </p>
         </section>
 
@@ -94,6 +103,14 @@ import { sentenceCase } from '../../core/util/format';
 export class HowItWorksPage {
   private readonly benefits = inject(BenefitsRepository);
   readonly noReferral = this.benefits.noReferral;
+  readonly defaultSource = 'https://pacjent.gov.pl/kto-i-kiedy-nie-potrzebuje-skierowania';
+  /** "28.12.2026" or null when the list has no check date */
+  readonly verifiedLabel = computed(() => {
+    const d = this.noReferral().verifiedAt;
+    if (!d) return null;
+    const [y, m, day] = d.split('-');
+    return `${day}.${m}.${y}`;
+  });
 
   constructor() {
     void this.benefits.init();

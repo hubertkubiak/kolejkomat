@@ -20,6 +20,8 @@ interface StoredDictionary {
 
 export interface NoReferral {
   verifiedAt: string | null;
+  /** page the list was checked against */
+  source?: string;
   items: { label: string; benefits: string[] }[];
   groups: string[];
 }

@@ -1,14 +1,17 @@
 {
-  "_comment": "Specjaliści dostępni bez skierowania (stan wiedzy przy tworzeniu aplikacji). PRZED PUBLIKACJĄ zweryfikować z nfz.gov.pl.",
-  "verifiedAt": null,
+  "_comment": "Specjaliści dostępni bez skierowania, wg pacjent.gov.pl (strona NFZ „Kto i kiedy nie potrzebuje skierowania”, zmodyfikowana 12.06.2026). Okulista i dermatolog wymagają skierowania. Optometrysta też jest bez skierowania, ale NFZ nie publikuje dla niego „Terminów leczenia”.",
+  "verifiedAt": "2026-12-28",
+  "source": "https://pacjent.gov.pl/kto-i-kiedy-nie-potrzebuje-skierowania",
   "items": [
     { "label": "Ginekolog i położnik", "benefits": ["PORADNIA GINEKOLOGICZNA", "PORADNIA POŁOŻNICZO-GINEKOLOGICZNA", "PORADNIA GINEKOLOGICZNA DLA DZIEWCZĄT", "PORADNIA PATOLOGII CIĄŻY"] },
     { "label": "Dentysta", "benefits": ["PORADNIA STOMATOLOGICZNA", "PORADNIA STOMATOLOGICZNA DLA DZIECI"] },
     { "label": "Onkolog", "benefits": ["ŚWIADCZENIA Z ZAKRESU ONKOLOGII"] },
     { "label": "Psychiatra", "benefits": ["PORADNIA ZDROWIA PSYCHICZNEGO", "PORADNIA ZDROWIA PSYCHICZNEGO DLA DZIECI"] },
+    { "label": "Psycholog", "benefits": ["PORADNIA PSYCHOLOGICZNA", "PORADNIA PSYCHOLOGICZNA DLA DZIECI"] },
     { "label": "Wenerolog", "benefits": ["PORADNIA WENEROLOGICZNA"] },
     { "label": "Leczenie uzależnień (dla osób uzależnionych i ich bliskich)", "benefits": ["PORADNIA LECZENIA UZALEŻNIEŃ", "PORADNIA TERAPII UZALEŻNIENIA OD ALKOHOLU I WSPÓŁUZALEŻNIENIA", "PORADNIA TERAPII UZALEŻNIENIA OD SUBSTANCJI PSYCHOAKTYWNYCH"] },
-    { "label": "Leczenie HIV/AIDS", "benefits": ["PORADNIA PROFILAKTYCZNO-LECZNICZA (HIV/AIDS)"] }
+    { "label": "Leczenie HIV/AIDS", "benefits": ["PORADNIA PROFILAKTYCZNO-LECZNICZA (HIV/AIDS)"] },
+    { "label": "Lekarz medycyny sportowej", "benefits": ["PORADNIA MEDYCYNY SPORTOWEJ", "PORADNIA MEDYCYNY SPORTOWEJ DLA DZIECI"] }
   ],
   "groups": [
     "Inwalidzi wojenni i wojskowi, kombatanci, osoby represjonowane",
