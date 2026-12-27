@@ -95,7 +95,7 @@ export class SettingsPage implements OnInit {
   readonly repoUrl = REPO_URL;
   readonly privacyUrl = PRIVACY_URL;
   readonly storeUrl = STORE_URL;
-  readonly feedbackUrl = REPO_URL + '/issues/new';
+  readonly feedbackUrl = REPO_URL + '/issues/new/choose';
 
   readonly backgroundLabel = computed(() => {
     const last = this.health.lastRunAt();

@@ -1,0 +1,18 @@
+name: Pomysł
+description: Zaproponuj nową funkcję albo ulepszenie.
+title: "[Pomysł] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Czego potrzebujesz?
+      description: Opisz sytuację, w której aplikacja mogłaby Ci pomóc lepiej.
+      placeholder: Chcę od razu sprawdzić terminy w konkretnej przychodni, do której chodzę.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Jak to mogłoby działać?
+      description: Opcjonalnie – Twój pomysł na rozwiązanie.

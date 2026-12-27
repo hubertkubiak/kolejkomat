@@ -1,0 +1,46 @@
+name: Błąd
+description: Coś działa nie tak, jak powinno.
+title: "[Błąd] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dziękujemy za zgłoszenie! Nie wpisuj tu danych osobowych (PESEL, numer skierowania, adres zamieszkania).
+  - type: textarea
+    id: what
+    attributes:
+      label: Co się stało?
+      description: Opisz, co widzisz, a czego się spodziewałeś(-aś).
+      placeholder: Po wyszukaniu „ortopeda” lista jest pusta, choć w okolicy są poradnie.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Jak to powtórzyć?
+      description: Kolejne kroki, np. co wpisałeś(-aś), jaką miejscowość i promień wybrałeś(-aś).
+      placeholder: |
+        1. Wpisuję „ortopeda”
+        2. Miejscowość: Kraków, 25 km
+        3. Lista jest pusta
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Wersja aplikacji
+      description: Ustawienia → na dole ekranu.
+      placeholder: "1.2.0"
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Telefon i wersja Androida
+      placeholder: Samsung Galaxy A54, Android 15
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Zrzuty ekranu
+      description: Opcjonalnie – przeciągnij tu obrazki.
