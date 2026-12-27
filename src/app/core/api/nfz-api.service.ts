@@ -30,7 +30,10 @@ interface CacheEntry<T> {
 
 export interface QueuesParams {
   case: 1 | 2;
-  benefit: string;
+  /** NFZ benefit name; the API needs `benefit` or `province`. */
+  benefit?: string;
+  /** Part of the provider name, matched case-insensitively but with diacritics. */
+  provider?: string;
   province?: string | null;
   locality?: string;
   page?: number;
@@ -53,7 +56,8 @@ export function buildQuery(params: Params): string {
 export function queuesParams(p: QueuesParams): Params {
   const params: Params = {
     case: p.case,
-    benefit: p.benefit.slice(0, 250),
+    benefit: p.benefit?.slice(0, 250),
+    provider: p.provider?.slice(0, 100),
     province: p.province ?? undefined,
     locality: p.locality,
     page: p.page ?? 1,

@@ -1,0 +1,155 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/search" aria-label="Wstecz" />
+    </ion-buttons>
+    <ion-title>Konkretna placówka</ion-title>
+  </ion-toolbar>
+  @if (status() === 'loading') {
+    <ion-progress-bar type="indeterminate" aria-label="Szukam placówki" />
+  }
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="page-narrow">
+    <form role="search" (submit)="$event.preventDefault(); search()">
+      <ion-searchbar
+        class="big-search"
+        data-cy="facility-input"
+        placeholder="Nazwa przychodni lub szpitala"
+        [value]="term()"
+        (ionInput)="onInput($any($event).detail.value ?? '')"
+        (ionClear)="onInput('')"
+        enterkeyhint="search"
+        aria-label="Nazwa przychodni lub szpitala"
+        show-clear-button="focus"
+      />
+      <div class="options">
+        <ion-select
+          class="province"
+          data-cy="facility-province"
+          label="Województwo"
+          labelPlacement="stacked"
+          interface="action-sheet"
+          placeholder="Wybierz"
+          cancelText="Anuluj"
+          [value]="province()"
+          (ionChange)="setProvince($any($event).detail.value)"
+        >
+          @for (p of provinces(); track p.code) {
+            <ion-select-option [value]="p.code">{{ p.name }}</ion-select-option>
+          }
+        </ion-select>
+        <ion-chip [class.chip-active]="urgent()" (click)="toggleUrgent()" role="switch" [attr.aria-checked]="urgent()">
+          <ion-icon name="flash-outline" aria-hidden="true" />
+          <ion-label>Pilne</ion-label>
+        </ion-chip>
+      </div>
+      <ion-button expand="block" type="submit" [disabled]="!canSearch() || status() === 'loading'" data-cy="facility-submit">
+        <ion-icon slot="start" name="search-outline" aria-hidden="true" />
+        Szukaj placówki
+      </ion-button>
+      @if (!province()) {
+        <p class="hint">Wybierz województwo – NFZ wyszukuje placówki w jednym województwie naraz.</p>
+      }
+    </form>
+
+    @switch (status()) {
+      @case ('idle') {
+        <section class="k-card tips" aria-label="Wskazówki">
+          <h2>Jak szukać</h2>
+          <ul>
+            <li>Wpisz fragment nazwy, np. <strong>„Bielański”</strong>, <strong>„Medicover”</strong> albo <strong>„Centrum Medyczne”</strong>.</li>
+            <li>Używaj polskich liter – NFZ nie znajdzie „bielanski” bez „ń”.</li>
+            <li>Wielkość liter nie ma znaczenia.</li>
+          </ul>
+          <div class="notice" role="note" data-cy="doctor-note">
+            <ion-icon name="information-circle-outline" aria-hidden="true" color="primary" />
+            <span>
+              <strong>Szukasz konkretnego lekarza?</strong> NFZ nie publikuje nazwisk lekarzy. Wpisz nazwę przychodni lub szpitala, w którym
+              przyjmuje, a potem wybierz poradnię.
+            </span>
+          </div>
+        </section>
+      }
+      @case ('loading') {
+        <p class="visually-hidden" role="status">Szukam placówki…</p>
+        @for (s of skeletons; track s) {
+          <k-skeleton-card />
+        }
+      }
+      @case ('error') {
+        <k-empty-state illustration="error" title="Nie udało się pobrać danych" [text]="error() ?? ''">
+          <ion-button fill="outline" (click)="search(true)">Spróbuj ponownie</ion-button>
+        </k-empty-state>
+      }
+      @case ('done') {
+        @if (outcome()?.offline) {
+          <div class="notice warning" role="status">
+            <ion-icon name="cloud-offline-outline" aria-hidden="true" />
+            <span><strong>Dane z pamięci</strong> (pobrane {{ fetchedLabel() }}). Brak połączenia z internetem.</span>
+          </div>
+        }
+
+        @if (!groups().length) {
+          <k-empty-state
+            illustration="search"
+            title="Nie znaleziono placówki"
+            [text]="
+              diacriticsHint()
+                ? 'Spróbuj wpisać nazwę z polskimi literami, np. „Bielański” zamiast „Bielanski”.'
+                : 'Sprawdź nazwę i województwo. Wpisz krótszy fragment nazwy, np. jedno charakterystyczne słowo.'
+            "
+          />
+        } @else if (selected(); as group) {
+          <section class="facility-head k-card" data-cy="facility-selected">
+            <h2>{{ group.name }}</h2>
+            <p class="muted">{{ group.localityLabel }} · {{ queuesLabel(group.queues.length) }}</p>
+            @if (groups().length > 1) {
+              <ion-button fill="clear" size="small" (click)="backToList()" data-cy="facility-back">
+                <ion-icon slot="start" name="chevron-back-outline" aria-hidden="true" />
+                Wszystkie placówki ({{ groups().length }})
+              </ion-button>
+            }
+          </section>
+
+          <ion-searchbar
+            data-cy="facility-filter"
+            placeholder="Czego szukasz tutaj? np. ortopeda, okulista"
+            [debounce]="200"
+            [value]="filter()"
+            (ionInput)="filter.set($any($event).detail.value ?? '')"
+            (ionClear)="filter.set('')"
+            aria-label="Szukaj poradni w tej placówce"
+          />
+
+          <p class="visually-hidden" role="status">{{ queuesLabel(visibleQueues().length) }}</p>
+          @for (q of visibleQueues(); track q.id) {
+            <k-place-card [item]="q" [showBenefit]="true" [placeTitle]="true" [noReferral]="noReferral(q)" (open)="open($event)" />
+          } @empty {
+            <k-empty-state illustration="empty" title="Brak pasujących poradni" text="W tej placówce nie ma kolejki pasującej do wpisanego słowa." />
+          }
+        } @else {
+          <p class="count" role="status" data-cy="facility-count">
+            Znaleziono {{ facilitiesLabel(groups().length) }} dla „{{ searchedTerm() }}” ({{ provinceName() }})
+          </p>
+          <ion-list class="k-card groups" lines="full" data-cy="facility-groups">
+            @for (g of groups(); track g.key) {
+              <ion-item button (click)="choose(g)" [detail]="true">
+                <ion-icon slot="start" name="business-outline" aria-hidden="true" color="primary" />
+                <ion-label class="ion-text-wrap">
+                  <h3>{{ g.name }}</h3>
+                  <p>{{ g.localityLabel }} · {{ queuesLabel(g.queues.length) }}</p>
+                </ion-label>
+              </ion-item>
+            }
+          </ion-list>
+        }
+
+        @if (outcome()?.truncated) {
+          <p class="hint">Pokazujemy pierwsze {{ outcome()?.results?.length }} z {{ outcome()?.total }} kolejek. Wpisz dokładniejszą nazwę, aby zawęzić wyniki.</p>
+        }
+      }
+    }
+  </div>
+</ion-content>

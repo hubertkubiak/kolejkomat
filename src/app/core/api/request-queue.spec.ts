@@ -49,4 +49,12 @@ describe('query building', () => {
     const p = queuesParams({ case: 2, benefit: 'X', province: '07', benefitForChildren: '4_9' });
     expect(p).toMatchObject({ case: 2, benefit: 'X', province: '07', page: 1, limit: 25, benefitForChildren_4_9: 'true' });
   });
+
+  it('searches by provider name without a benefit', () => {
+    const p = queuesParams({ case: 1, provider: 'Bielański', province: '07' });
+    expect(p).toMatchObject({ case: 1, provider: 'Bielański', province: '07' });
+    expect(p['benefit']).toBeUndefined();
+    expect(buildQuery(p)).toContain('provider=Biela%C5%84ski');
+    expect(buildQuery(p)).not.toContain('benefit=');
+  });
 });
