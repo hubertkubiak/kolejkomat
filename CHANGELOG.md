@@ -6,6 +6,12 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ## [Nieopublikowane]
 
+### Zmienione
+
+- Lista specjalistów bez skierowania sprawdzona z pacjent.gov.pl (stan na 12.06.2026). Doszli **psycholog**
+  i **lekarz medycyny sportowej**, a ich poradnie mają teraz znaczek „bez skierowania”. Okulista i dermatolog
+  nadal wymagają skierowania. Ekran „Jak to działa” podaje datę sprawdzenia, źródło i numer infolinii NFZ.
+
 ## [1.2.0] – 2026-12-20
 
 ### Dodane
