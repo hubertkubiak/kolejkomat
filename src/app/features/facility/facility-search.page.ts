@@ -156,6 +156,8 @@ export class FacilitySearchPage implements OnInit {
     const province = this.province();
     if (!this.canSearch() || !province) return;
     const term = cleanFacilityTerm(this.term());
+    // hide the keyboard on phones, so the results are visible
+    (document.activeElement as HTMLElement | null)?.blur();
     this.status.set('loading');
     this.error.set(null);
     this.selectedKey.set(null);
