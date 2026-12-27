@@ -104,9 +104,11 @@ export class PlaceCardComponent {
   readonly hasCenter = input(false);
   readonly showBenefit = input(false);
   readonly noReferral = input(false);
+  /** Title with the clinic or ward instead of the provider (lists of one facility). */
+  readonly placeTitle = input(false);
   readonly open = output<QueueResult>();
 
-  readonly name = computed(() => displayName(this.item()));
+  readonly name = computed(() => (this.placeTitle() && this.item().placeLabel) || displayName(this.item()));
   readonly distance = computed(() => formatDistance(this.item().distanceKm) + (this.item().approxLocation ? ' (ok.)' : ''));
   readonly asOf = computed(() => formatDate(this.item().situationDate, true));
   /** "47 dni" when the forecast is outdated (see freshness.ts), otherwise null. */

@@ -56,6 +56,23 @@ declare global {
 
 Cypress.Commands.add('stubNfz', () => {
   cy.intercept('GET', '/nfz-api/queues?*', (req) => {
+    if (req.query['provider']) {
+      // search by facility name: one hospital with three clinics
+      const h = 'SZPITAL BIELAŃSKI IM.KS.JERZEGO POPIEŁUSZKI SPZOZ';
+      const name = String(req.query['provider']).toLowerCase();
+      const data = 'szpital bielański'.includes(name) || name.includes('bielański')
+        ? [
+            queue('f-neuro', 'PORADNIA NEUROLOGICZNA', '30 dni', 52.29, 20.95, h),
+            queue('f-orto', 'ŚWIADCZENIA Z ZAKRESU ORTOPEDII I TRAUMATOLOGII NARZĄDU RUCHU', '5 dni', 52.29, 20.95, h),
+            queue('f-oko', 'ŚWIADCZENIA Z ZAKRESU OKULISTYKI', '3 miesiące', 52.29, 20.95, h),
+          ]
+        : [];
+      for (const [i, place] of ['PORADNIA NEUROLOGICZNA', 'PORADNIA CHIRURGII URAZOWO-ORTOPEDYCZNEJ', 'PORADNIA OKULISTYCZNA'].entries()) {
+        if (data[i]) data[i].attributes.place = place;
+      }
+      req.reply({ meta: { count: data.length, page: 1, limit: 25 }, links: { next: null }, data });
+      return;
+    }
     const benefit = String(req.query['benefit'] ?? 'X');
     req.reply({
       meta: { count: 4, page: 1, limit: 25 },

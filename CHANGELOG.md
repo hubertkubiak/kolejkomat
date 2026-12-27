@@ -6,6 +6,15 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ## [Nieopublikowane]
 
+### Dodane
+
+- **Wyszukiwanie konkretnej placówki.** Na ekranie głównym jest karta „Konkretna przychodnia lub szpital”,
+  a pod podpowiedziami wiersz „Szukaj placówki o nazwie …”. Po wpisaniu fragmentu nazwy i wybraniu
+  województwa widać wszystkie kolejki placówki od najkrótszej, z nazwą poradni lub oddziału. Listę można
+  zawęzić zwykłym słowem, np. „ortopeda” albo „lekarz od oczu”. Gdy nic nie znaleziono, a nazwa była wpisana
+  bez polskich liter, aplikacja podpowiada, żeby je dodać. NFZ nie publikuje nazwisk lekarzy, więc lekarza
+  szuka się przez placówkę, w której przyjmuje.
+
 ### Zmienione
 
 - Lista specjalistów bez skierowania sprawdzona z pacjent.gov.pl (stan na 12.06.2026). Doszli **psycholog**

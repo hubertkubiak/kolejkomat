@@ -40,6 +40,25 @@ describe('Kolejkomat', () => {
     cy.get('[data-cy=results-subtitle]').should('contain', '3 miejsca').and('contain', 'Warszawa · 25 km');
   });
 
+  it('finds a facility by name and narrows it to one clinic', () => {
+    cy.visitApp('/tabs/search');
+    cy.get('[data-cy=search-input] input').type('Bielański');
+    cy.get('[data-cy=facility-suggestion]').click();
+    cy.url().should('include', '/facility');
+    cy.wait('@queues').its('request.query.provider').should('eq', 'Bielański');
+    cy.get('[data-cy=facility-selected]').should('contain', 'Szpital Bielański').and('contain', '3 świadczenia');
+    cy.get('k-place-card').should('have.length', 3).first().invoke('text').should('match', /poradnia chirurgii urazowo-ortopedycznej/i);
+    cy.get('[data-cy=facility-filter] input').type('okulista');
+    cy.get('k-place-card').should('have.length', 1).invoke('text').should('match', /poradnia okulistyczna/i);
+  });
+
+  it('hints at Polish letters when a facility is not found', () => {
+    cy.visitApp('/facility?q=bielanski');
+    cy.wait('@queues');
+    cy.contains('Nie znaleziono placówki');
+    cy.contains('z polskimi literami');
+  });
+
   it('opens place details with stats in plain language', () => {
     cy.visitApp('/tabs/search');
     cy.get('[data-cy=tile-okulista]').click();

@@ -52,6 +52,7 @@ Istniejące aplikacje każą wpisywać urzędowe nazwy świadczeń i czytać tab
 | | |
 |---|---|
 | 🔎 **Wyszukiwanie zwykłymi słowami** | 144 ręcznie przygotowane wpisy synonimów + wyszukiwanie przybliżone w pełnym słowniku NFZ; radzi sobie z odmianą, brakiem polskich znaków i literówkami. Najpierw przyjazna nazwa, urzędowa nazwa NFZ drobnym drukiem. |
+| 🏥 **Konkretna placówka** | Wpisz nazwę przychodni lub szpitala (np. „Bielański”, „Medicover”), wybierz województwo i zobacz wszystkie jej kolejki od najkrótszej. W jednej placówce zawęzisz listę zwykłym słowem („ortopeda”). NFZ nie publikuje nazwisk lekarzy, więc lekarza szuka się przez placówkę, w której przyjmuje. |
 | 👶 **Dla dziecka / pilne** | „Dla dziecka” podmienia świadczenia na dziecięce i filtruje po wieku (`benefitForChildren_*`); „Pilne” przełącza na skierowania pilne (`case=2`) i wyjaśnia, czego to wymaga. |
 | 📍 **Twoja okolica** | GPS albo miejscowość ze słownika NFZ; promień 10/25/50/100 km, całe województwo lub cała Polska. |
 | 📋 **Wyniki** | Sortowanie: najszybciej / najbliżej / najmniej czekających; filtry: maksymalny czas, winda, podjazd, parking, toaleta dla niepełnosprawnych, tylko z telefonem; oznaczenie „bez skierowania”. |
@@ -265,13 +266,13 @@ magick -background none RSVG:docs/store/play-icon.svg -resize 512x512 -strip PNG
 
 ## Testy
 
-- **Testy jednostkowe (98)** obejmują całą logikę poza UI: parser PCUS, normalizację i obcinanie końcówek, silnik
+- **Testy jednostkowe (106)** obejmują całą logikę poza UI: parser PCUS, normalizację i obcinanie końcówek, silnik
   wyszukiwania (frazy z kryteriów akceptacji), formatowanie nazw i telefonów, mapowanie DTO, promień i województwa,
-  sortowanie i filtry (w tym przesuwanie nieaktualnych prognoz), kolejkę zapytań (współbieżność, ponawianie), reguły spadku, sprawdzanie obserwowanych
+  sortowanie i filtry (w tym przesuwanie nieaktualnych prognoz), wyszukiwanie placówki po nazwie (grupowanie, zawężanie, podpowiedź o polskich literach), kolejkę zapytań (współbieżność, ponawianie), reguły spadku, sprawdzanie obserwowanych
   (w tym debugowe „symuluj spadek”), stan sprawdzania w tle, reguły prośby o ocenę oraz polskie etykiety komponentów Ionic.
 - **E2E (Cypress)** uruchamia prawdziwą aplikację w rozmiarze telefonu z zaślepionym API NFZ: onboarding, podpowiedzi
   dla MRI i odmiany, sortowanie z nieczytelnym PCUS na końcu, oznaczenie starych danych, filtrowanie po promieniu,
-  szczegóły ze ściągą „Zanim zadzwonisz”, ulubione,
+  szczegóły ze ściągą „Zanim zadzwonisz”, wyszukiwanie placówki po nazwie, ulubione,
   obserwowane i stan offline „dane z pamięci”.
 - **CI (GitHub Actions)**: lint, testy i build · walidacja synonimów na prawdziwym API (także co tydzień, by wyłapać
   zmienione nazwy świadczeń) · Cypress · APK debug i AAB release jako artefakty.

@@ -45,10 +45,19 @@
             </ion-label>
           </ion-item>
         } @empty {
-          <ion-item lines="none">
+          <ion-item>
             <ion-label class="ion-text-wrap">
               <h3>Nic nie znaleziono</h3>
               <p>Spróbuj innego słowa, np. nazwy specjalisty („okulista”) albo badania („rezonans”).</p>
+            </ion-label>
+          </ion-item>
+        }
+        @if (term().trim().length >= 3) {
+          <ion-item button lines="none" (click)="openFacility(term())" [detail]="false" data-cy="facility-suggestion">
+            <ion-icon slot="start" name="business-outline" aria-hidden="true" color="primary" />
+            <ion-label class="ion-text-wrap">
+              <h3>Szukaj placówki o nazwie „{{ term().trim() }}”</h3>
+              <p class="official">przychodnia lub szpital</p>
             </ion-label>
           </ion-item>
         }
@@ -75,6 +84,16 @@
           <span>Przypadek <strong>pilny</strong> wymaga oznaczenia „pilne” na skierowaniu przez lekarza. Bez tego zapisujesz się jako przypadek stabilny.</span>
         </div>
       }
+
+      <ion-list class="k-card facility-entry" lines="none">
+        <ion-item button (click)="openFacility()" [detail]="true" data-cy="facility-link">
+          <ion-icon slot="start" name="business-outline" aria-hidden="true" color="primary" />
+          <ion-label class="ion-text-wrap">
+            <h3>Konkretna przychodnia lub szpital</h3>
+            <p>Sprawdź terminy w placówce, do której chodzisz</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
 
       <h2 class="section-title">Popularne</h2>
       <div class="tiles">

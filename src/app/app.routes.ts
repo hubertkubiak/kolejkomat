@@ -33,6 +33,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/results/results.page').then((m) => m.ResultsPage),
   },
   {
+    path: 'facility',
+    canActivate: [onboardingGuard],
+    loadComponent: () => import('./features/facility/facility-search.page').then((m) => m.FacilitySearchPage),
+  },
+  {
     path: 'place/:id',
     loadComponent: () => import('./features/place-details/place-details.page').then((m) => m.PlaceDetailsPage),
   },

@@ -73,6 +73,7 @@ export class SearchPage {
   submit(): void {
     const first = this.suggestions()[0];
     if (first) void this.choose(first.target);
+    else if (this.term().trim().length >= 3) this.openFacility(this.term());
   }
 
   chooseSynonym(entry: SynonymEntry): void {
@@ -143,6 +144,14 @@ export class SearchPage {
     this.store.locationOverride.set(null);
     this.store.radiusOverride.set(null);
     await this.settings.update({ location: data.location, radius: data.radius });
+  }
+
+  /** Search by facility name, optionally starting with what was typed. */
+  openFacility(term?: string): void {
+    const q = term?.trim();
+    this.term.set('');
+    this.suggestions.set([]);
+    void this.router.navigate(['/facility'], q ? { queryParams: { q } } : {});
   }
 
   openSettings(): void {
