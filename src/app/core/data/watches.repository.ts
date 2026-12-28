@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HistoryPoint } from './history';
-import { QueueItem, SearchQuery } from '../domain/models';
+import { PersonRef, QueueItem, SearchQuery } from '../domain/models';
 import { KvStore } from '../platform/kv-store';
 import { ListStore } from './list-store';
 import { queryId } from './recent-searches.repository';
@@ -41,6 +41,8 @@ export interface WatchedPlace {
   refDays?: number | null;
   /** Daily waits, for the trend (see history.ts). */
   history?: HistoryPoint[];
+  /** Caregiver mode: whom the place is watched for; absent = the user. */
+  forWhom?: PersonRef | null;
 }
 
 export class WatchLimitError extends Error {}
@@ -60,7 +62,8 @@ export class WatchesRepository {
   /** Watches are identified by what + where + how far. */
   static watchId(q: SearchQuery): string {
     const loc = q.location ? `${q.location.name}@${q.location.coords?.lat.toFixed(3) ?? ''},${q.location.coords?.lng.toFixed(3) ?? ''}` : 'pl';
-    return `${queryId(q)}|${loc}|${q.radius}`;
+    // a search for someone else is a separate watch, with the same id scheme as before for the user
+    return `${queryId(q)}|${loc}|${q.radius}${q.forWhom ? `|for:${q.forWhom.id}` : ''}`;
   }
 
   isWatched(q: SearchQuery): boolean {
@@ -99,7 +102,7 @@ export class WatchesRepository {
     return this.places().some((p) => p.id === queueId);
   }
 
-  async togglePlace(item: QueueItem): Promise<boolean> {
+  async togglePlace(item: QueueItem, forWhom: PersonRef | null = null): Promise<boolean> {
     await this.load();
     if (this.isPlaceWatched(item.id)) {
       await this.placeStore.update((l) => l.filter((p) => p.id !== item.id));
@@ -117,6 +120,7 @@ export class WatchesRepository {
       checkedAt: Date.now(),
       refDays: item.wait.days,
       history: [{ at: Date.now(), days: item.wait.days }],
+      ...(forWhom ? { forWhom } : {}),
     };
     await this.placeStore.update((l) => [p, ...l]);
     return true;
