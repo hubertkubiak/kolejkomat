@@ -8,6 +8,9 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ### Poprawione
 
+- Powiadomienie wysłane z otwartej aplikacji (krótszy termin przy sprawdzaniu po uruchomieniu) i ustawianie
+  przypomnienia o wizycie nie otwierają już systemowego ekranu „Alarmy i przypomnienia”. Na Androidzie 13
+  i nowszym wtyczka powiadomień żądała tam uprawnienia do dokładnych alarmów, którego aplikacja nie potrzebuje.
 - Wyszukiwanie placówki rozumie popularne skróty. NFZ zapisuje placówki pod pełnymi nazwami, więc np. „MSWiA”
   znajdowało tylko szpital w Otwocku, a pomijało Państwowy Instytut Medyczny MSWiA w Warszawie. Teraz skróty
   takie jak MSWiA, CZD, WIM, CSK, UCK, SPSK, USK, IMiD czy ICZMP są wyszukiwane także pod pełną nazwą, a ekran
