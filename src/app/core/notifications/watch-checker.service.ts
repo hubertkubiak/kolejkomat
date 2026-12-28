@@ -8,6 +8,7 @@ import { WatchCheck, WatchedPlace, WatchedSearch, WatchesRepository } from '../d
 import { KvStore } from '../platform/kv-store';
 import { BackgroundSyncService } from './background-sync.service';
 import { addHistoryPoint, mergeHistory } from '../data/history';
+import { forWhomLabel } from '../data/people';
 import { compareSnapshots, nextReference, significantDrop } from './compare';
 import { hashId, NotificationsService } from './notifications.service';
 
@@ -122,7 +123,7 @@ export class WatchCheckerService {
       const was = ref !== null ? ` (było ${ref})` : '';
       await this.notifications.notify({
         id: hashId('watch:' + w.id),
-        title: reason === 'new-place' ? `${w.query.target.label}: nowe miejsce z krótszym terminem` : `${w.query.target.label}: krótszy termin`,
+        title: `${forWhomLabel(w.query.target.label, w.query.forWhom)}: ${reason === 'new-place' ? 'nowe miejsce z krótszym terminem' : 'krótszy termin'}`,
         body: `${w.query.target.label} ${where}: teraz ok. ${snap.days} dni${was} · ${snap.placeName ?? ''}`.trim(),
         route: snap.queueId ? `/place/${snap.queueId}` : '/tabs/watches',
       });
@@ -146,7 +147,7 @@ export class WatchCheckerService {
     if (notify) {
       await this.notifications.notify({
         id: hashId('place:' + p.id),
-        title: 'Krótszy termin w obserwowanej placówce',
+        title: p.forWhom ? `${p.forWhom.name}: krótszy termin w obserwowanej placówce` : 'Krótszy termin w obserwowanej placówce',
         body: `${displayName(item)}, ${item.benefitLabel.toLowerCase()}: teraz ok. ${days} dni (było ${ref})`,
         route: `/place/${p.id}`,
       });

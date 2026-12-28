@@ -24,6 +24,7 @@ import { BenefitsRepository } from '../../core/data/benefits.repository';
 import { FavoritesRepository } from '../../core/data/favorites.repository';
 import { friendlyError } from '../../core/data/search.store';
 import { SearchService } from '../../core/data/search.service';
+import { activePerson, personRef } from '../../core/data/people';
 import { SettingsService } from '../../core/data/settings.service';
 import { WatchesRepository, WatchLimitError } from '../../core/data/watches.repository';
 import { displayName, mapQueue } from '../../core/domain/mappers';
@@ -238,7 +239,7 @@ export class PlaceDetailsPage implements OnInit {
     const i = this.item();
     if (!i) return;
     try {
-      const on = await this.watches.togglePlace(i);
+      const on = await this.watches.togglePlace(i, personRef(activePerson(this.settings.settings())));
       await this.actions.tap(on ? 'medium' : 'light');
       if (on) await this.notifications.ensurePermission();
       await this.bg.sync();
@@ -258,14 +259,31 @@ export class PlaceDetailsPage implements OnInit {
   async editAppointment(): Promise<void> {
     const i = this.item();
     if (!i) return;
-    const m = await this.modal.create({ component: AppointmentFormComponent, componentProps: { existing: this.appointment() ?? null } });
+    const s = this.settings.settings();
+    const m = await this.modal.create({
+      component: AppointmentFormComponent,
+      componentProps: {
+        existing: this.appointment() ?? null,
+        people: s.caregiver ? s.people : [],
+        defaultFor: personRef(activePerson(s)),
+      },
+    });
     await m.present();
     const { data, role } = await m.onWillDismiss<AppointmentFormResult>();
     if (role !== 'save' || !data) return;
 
     const notificationId = hashId('appt:' + i.id);
     await this.notifications.cancel(notificationId);
-    const appt: Appointment = { queueId: i.id, date: data.date, time: data.time, note: data.note, item: i, notificationId, createdAt: Date.now() };
+    const appt: Appointment = {
+      queueId: i.id,
+      date: data.date,
+      time: data.time,
+      note: data.note,
+      item: i,
+      notificationId,
+      createdAt: Date.now(),
+      ...(data.forWhom ? { forWhom: data.forWhom } : {}),
+    };
     await this.appointments.save(appt);
 
     // reminder the day before at 18:00 (or 24 h before the visit when the time is known)
@@ -275,7 +293,7 @@ export class PlaceDetailsPage implements OnInit {
       await this.notifications.notify(
         {
           id: notificationId,
-          title: 'Jutro masz wizytę',
+          title: data.forWhom ? `Jutro wizyta: ${data.forWhom.name}` : 'Jutro masz wizytę',
           body: `${i.benefitLabel} — ${displayName(i)}${data.time ? `, godz. ${data.time}` : ''}. ${i.addressLabel}`,
           route: `/place/${i.id}`,
           at: remindAt,

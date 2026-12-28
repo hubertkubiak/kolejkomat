@@ -10,23 +10,28 @@ import {
   IonInput,
   IonItem,
   IonList,
+  IonSelect,
+  IonSelectOption,
   IonTitle,
   IonToggle,
   IonToolbar,
   ModalController,
 } from '@ionic/angular';
 import { Appointment } from '../../core/data/appointments.repository';
+import { Person, PersonRef } from '../../core/domain/models';
 
 export interface AppointmentFormResult {
   date: string;
   time: string | null;
   note: string;
+  /** caregiver mode: whose visit (null = the user's) */
+  forWhom: PersonRef | null;
 }
 
 /** "Mam termin" — date (and optional time) of a visit booked by phone. */
 @Component({
   selector: 'k-appointment-form',
-  imports: [FormsModule, IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonIcon, IonContent, IonDatetime, IonList, IonItem, IonToggle, IonInput],
+  imports: [FormsModule, IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonIcon, IonContent, IonDatetime, IonList, IonItem, IonToggle, IonInput, IonSelect, IonSelectOption],
   template: `
     <ion-header>
       <ion-toolbar>
@@ -48,6 +53,24 @@ export interface AppointmentFormResult {
         aria-label="Data wizyty"
       />
       <ion-list lines="none">
+        @if (people.length) {
+          <ion-item>
+            <ion-select
+              label="Czyja to wizyta"
+              labelPlacement="stacked"
+              interface="action-sheet"
+              cancelText="Anuluj"
+              [value]="whoId()"
+              (ionChange)="whoId.set($any($event).detail.value)"
+              data-cy="appointment-for"
+            >
+              <ion-select-option value="">Moja</ion-select-option>
+              @for (p of people; track p.id) {
+                <ion-select-option [value]="p.id">{{ p.name }}</ion-select-option>
+              }
+            </ion-select>
+          </ion-item>
+        }
         <ion-item>
           <ion-toggle [checked]="withTime()" (ionChange)="withTime.set($any($event).detail.checked)" justify="space-between">Znam godzinę</ion-toggle>
         </ion-item>
@@ -72,6 +95,10 @@ export class AppointmentFormComponent implements OnInit {
   private readonly modalCtrl = inject(ModalController);
   /** Set through ModalController componentProps. */
   existing: Appointment | null = null;
+  /** Caregiver mode: close people to choose from, and the one searched for now. */
+  people: Person[] = [];
+  defaultFor: PersonRef | null = null;
+  readonly whoId = signal('');
   readonly today = new Date().toISOString().slice(0, 10);
   readonly date = signal<string>(this.today);
   readonly withTime = signal(false);
@@ -79,6 +106,7 @@ export class AppointmentFormComponent implements OnInit {
   readonly note = signal('');
 
   ngOnInit(): void {
+    this.whoId.set((this.existing ? this.existing.forWhom?.id : this.defaultFor?.id) ?? '');
     const e = this.existing;
     if (e) {
       this.date.set(e.date);
@@ -89,7 +117,13 @@ export class AppointmentFormComponent implements OnInit {
   }
 
   save(): void {
-    const result: AppointmentFormResult = { date: this.date(), time: this.withTime() ? this.time() : null, note: this.note().trim() };
+    const who = this.people.find((p) => p.id === this.whoId());
+    const result: AppointmentFormResult = {
+      date: this.date(),
+      time: this.withTime() ? this.time() : null,
+      note: this.note().trim(),
+      forWhom: who ? { id: who.id, name: who.name } : null,
+    };
     void this.modalCtrl.dismiss(result, 'save');
   }
 
