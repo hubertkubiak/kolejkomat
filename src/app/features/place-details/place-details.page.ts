@@ -17,9 +17,10 @@ import {
   IonToolbar,
   ModalController,
   ToastController,
+  AlertController,
 } from '@ionic/angular';
 import { NfzApiService } from '../../core/api/nfz-api.service';
-import { Appointment, AppointmentsRepository, daysUntil } from '../../core/data/appointments.repository';
+import { Appointment, AppointmentsRepository, daysUntil, otherQueueForSameBenefit } from '../../core/data/appointments.repository';
 import { BenefitsRepository } from '../../core/data/benefits.repository';
 import { FavoritesRepository } from '../../core/data/favorites.repository';
 import { friendlyError } from '../../core/data/search.store';
@@ -85,6 +86,7 @@ export class PlaceDetailsPage implements OnInit {
   private readonly settings = inject(SettingsService);
   private readonly modal = inject(ModalController);
   private readonly toast = inject(ToastController);
+  private readonly alert = inject(AlertController);
   private readonly review = inject(ReviewService);
   readonly actions = inject(ActionsService);
 
@@ -302,6 +304,8 @@ export class PlaceDetailsPage implements OnInit {
       );
     }
     await this.actions.tap('medium');
+    const other = otherQueueForSameBenefit(this.appointments.appointments(), appt);
+    if (other) await this.askToLeaveOtherQueue(other);
     const t = await this.toast.create({
       message: 'Zapisano termin. Przypomnimy dzień wcześniej.',
       duration: 5000,
@@ -310,6 +314,31 @@ export class PlaceDetailsPage implements OnInit {
     await t.present();
     // a good moment for a review: the app just helped to book a visit
     void t.onDidDismiss().then(() => this.review.maybeAsk());
+  }
+
+  /** NFZ: one queue per benefit. Offer to call the other place and drop its visit here. */
+  private async askToLeaveOtherQueue(other: Appointment): Promise<void> {
+    const phone = other.item.primaryPhone;
+    const a = await this.alert.create({
+      header: 'Zostaw jedną kolejkę',
+      message:
+        `Masz też wizytę na to samo świadczenie: ${displayName(other.item)}, ${formatDate(other.date)}. ` +
+        'Na jedno świadczenie można czekać tylko w jednej kolejce – zadzwoń tam i wypisz się, żeby zwolnić miejsce innym.',
+      buttons: [
+        ...(phone ? [{ text: `Zadzwoń: ${phone.display}`, handler: () => this.actions.call(phone.href) }] : []),
+        {
+          text: 'Usuń tamtą wizytę z aplikacji',
+          role: 'destructive',
+          handler: () => {
+            void this.notifications.cancel(other.notificationId);
+            void this.appointments.remove(other.queueId);
+          },
+        },
+        { text: 'Później', role: 'cancel' },
+      ],
+    });
+    await a.present();
+    await a.onDidDismiss();
   }
 
   addToCalendar(): void {
