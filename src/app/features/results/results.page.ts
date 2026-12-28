@@ -25,6 +25,7 @@ import {
 import { BenefitsRepository } from '../../core/data/benefits.repository';
 import { CerRepository, cerEntryForBenefits, cerOnlyEntryForTerm } from '../../core/data/cer';
 import { effectiveBenefits, radiusLabel } from '../../core/data/results';
+import { travelTradeoff } from '../../core/data/travel';
 import { SearchStore } from '../../core/data/search.store';
 import { WatchesRepository, WatchLimitError } from '../../core/data/watches.repository';
 import { QueueResult, ResultFilters, SortMode, CHILD_AGE_LABELS } from '../../core/domain/models';
@@ -38,6 +39,7 @@ import { CerNoticeComponent } from '../../shared/cer-notice.component';
 import { EmptyStateComponent } from '../../shared/empty-state.component';
 import { PlaceCardComponent } from '../../shared/place-card.component';
 import { SkeletonCardComponent } from '../../shared/skeleton-card.component';
+import { TravelTradeoffComponent } from '../../shared/travel-tradeoff.component';
 import { ResultsMapComponent } from '../map/results-map.component';
 import { FiltersSheetComponent } from './filters-sheet.component';
 
@@ -64,6 +66,7 @@ import { FiltersSheetComponent } from './filters-sheet.component';
     IonModal,
     PlaceCardComponent,
     CerNoticeComponent,
+    TravelTradeoffComponent,
     SkeletonCardComponent,
     EmptyStateComponent,
     ResultsMapComponent,
@@ -99,6 +102,10 @@ export class ResultsPage {
     const entries = this.cer.data().entries;
     return cerEntryForBenefits(effectiveBenefits(q), entries) ?? cerOnlyEntryForTerm(q.target.label, entries);
   });
+  /** "Czy warto dojechać?" — only once the list has settled, so the card does not jump around */
+  readonly tradeoff = computed(() =>
+    this.hasCenter() && this.store.status() === 'done' && this.store.progress().geocodePending === 0 ? travelTradeoff(this.results()) : null,
+  );
   readonly cerPlaces = computed(() => this.results().filter((r) => r.inCer).length);
   readonly mapResults = computed(() => this.results().filter((r) => r.coords));
   readonly withoutCoords = computed(() => this.results().length - this.mapResults().length);
