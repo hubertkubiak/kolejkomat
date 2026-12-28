@@ -63,4 +63,11 @@
     <!-- exact reminder the day before a booked visit ("Mam termin") -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
     <uses-feature android:name="android.hardware.location" android:required="false" />
+
+    <!-- Android 11+: lets the app see whether a speech recognizer is installed (voice search) -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
+    </queries>
 </manifest>
