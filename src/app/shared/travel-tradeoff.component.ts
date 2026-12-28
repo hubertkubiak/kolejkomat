@@ -5,10 +5,9 @@ import { displayName } from '../core/domain/mappers';
 import { QueueResult } from '../core/domain/models';
 import { formatDistance } from '../core/util/format';
 
-const ROLE_LABELS: Record<TradeoffRole, string> = {
-  nearest: 'Najbliżej',
-  middle: 'Warto dojechać',
-  fastest: 'Najszybciej',
+const ROLE_LABELS: Record<Exclude<TradeoffRole, 'home'>, string> = {
+  middle: 'Bliżej i też szybciej',
+  fastest: 'Najszybciej w innym mieście',
 };
 
 /** "Czy warto dojechać?": nearest vs fastest place, with how much earlier the trip gets you in. */
@@ -24,11 +23,11 @@ const ROLE_LABELS: Record<TradeoffRole, string> = {
         @for (o of tradeoff().options; track o.item.id) {
           <li>
             <button type="button" (click)="open.emit(o.item)" [attr.aria-label]="ariaLabel(o)">
-              <span class="role" [class.best]="o.role !== 'nearest'">{{ roleLabel(o.role) }}</span>
+              <span class="role" [class.best]="o.role !== 'home'">{{ roleLabel(o.role) }}</span>
               <span class="name">{{ name(o.item) }}</span>
               <span class="meta">
-                {{ distance(o.item) }} · <strong>{{ o.item.wait.label }}</strong>
-                @if (o.role !== 'nearest') {
+                {{ o.town }} · {{ distance(o.item) }} · <strong>{{ o.item.wait.label }}</strong>
+                @if (o.role !== 'home') {
                   <span class="gain">· {{ gain(o) }}</span>
                 }
               </span>
@@ -116,7 +115,7 @@ export class TravelTradeoffComponent {
   readonly open = output<QueueResult>();
 
   roleLabel(r: TradeoffRole): string {
-    return ROLE_LABELS[r];
+    return r === 'home' ? this.tradeoff().homeLabel : ROLE_LABELS[r];
   }
 
   name(i: QueueResult): string {
@@ -132,7 +131,7 @@ export class TravelTradeoffComponent {
   }
 
   ariaLabel(o: TradeoffOption): string {
-    const base = `${this.roleLabel(o.role)}: ${this.name(o.item)}, ${this.distance(o.item)}, ${o.item.wait.label}`;
-    return o.role === 'nearest' ? base : `${base}, ${this.gain(o)}`;
+    const base = `${this.roleLabel(o.role)}: ${this.name(o.item)}, ${o.town}, ${this.distance(o.item)}, ${o.item.wait.label}`;
+    return o.role === 'home' ? base : `${base}, ${this.gain(o)}`;
   }
 }

@@ -68,12 +68,8 @@ describe('Kolejkomat', () => {
     cy.get('[data-cy=results-subtitle]')
       .should('contain', '3 miejsca')
       .and('contain', 'Warszawa · 25 km');
-    cy.get('[data-cy=travel-tradeoff]')
-      .should('contain', 'Czy warto dojechać?')
-      .and('contain', 'Najbliżej')
-      .and('contain', 'Szpital Bródnowski')
-      .and('contain', 'Najszybciej')
-      .and('contain', 'wcześniej');
+    // all places are in Warsaw: a faster one across the city is no reason for "Czy warto dojechać?"
+    cy.get('[data-cy=travel-tradeoff]').should('not.exist');
   });
 
   it('finds a facility by name and narrows it to one clinic', () => {
