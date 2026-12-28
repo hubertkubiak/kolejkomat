@@ -13,6 +13,11 @@ describe('Kolejkomat', () => {
     cy.contains('Popularne');
   });
 
+  it('names the area button for screen readers', () => {
+    cy.visitApp('/tabs/search');
+    cy.get('[data-cy=location-chip]').should('have.attr', 'role', 'button').and('have.attr', 'aria-label', 'Okolica: Warszawa · 25 km. Zmień');
+  });
+
   it('shows the app logo next to the title', () => {
     cy.visitApp('/tabs/search');
     cy.get('[data-cy=app-logo]')

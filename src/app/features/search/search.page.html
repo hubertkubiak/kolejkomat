@@ -106,7 +106,15 @@
         </div>
       }
       <div class="chips" role="group" aria-label="Opcje wyszukiwania">
-        <ion-chip (click)="pickLocation()" class="chip-active" data-cy="location-chip">
+        <ion-chip
+          (click)="pickLocation()"
+          (keydown.enter)="pickLocation()"
+          class="chip-active"
+          role="button"
+          tabindex="0"
+          [attr.aria-label]="'Okolica: ' + locationLabel() + '. Zmień'"
+          data-cy="location-chip"
+        >
           <ion-icon name="location-outline" aria-hidden="true" />
           <ion-label>{{ locationLabel() }}</ion-label>
         </ion-chip>
