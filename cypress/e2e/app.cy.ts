@@ -123,6 +123,13 @@ describe('Kolejkomat', () => {
     cy.contains('z polskimi literami');
   });
 
+  it('the Kardiolog tile leads to e-Rejestracja', () => {
+    cy.visitApp('/tabs/search');
+    cy.get('[data-cy=tile-kardiolog-cer]').should('contain', 'e-Rejestracja').click();
+    cy.url().should('include', '/cer');
+    cy.contains('Jak się zapisać');
+  });
+
   it('sends "kardiolog" to e-Rejestracja and explains how to book', () => {
     cy.visitApp('/tabs/search');
     cy.get('[data-cy=search-input] input').type('kardiolog');

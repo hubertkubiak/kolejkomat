@@ -147,7 +147,15 @@
 
       <h2 class="section-title">Popularne</h2>
       <div class="tiles">
-        @for (p of popular(); track p.id) {
+        @for (p of popular(); track p.id; let i = $index) {
+          @if (i === 4) {
+            <!-- outpatient cardiology is booked only through e-Rejestracja: the tile leads there -->
+            <button type="button" class="tile k-card" (click)="openCer()" data-cy="tile-kardiolog-cer" aria-label="Kardiolog – zapisy przez e-Rejestrację">
+              <ion-icon name="heart-outline" aria-hidden="true" />
+              <span>Kardiolog</span>
+              <small class="tile-note">e-Rejestracja</small>
+            </button>
+          }
           <button type="button" class="tile k-card" (click)="chooseSynonym(p)" [attr.data-cy]="'tile-' + p.id">
             <ion-icon [name]="p.icon ?? 'medkit-outline'" aria-hidden="true" />
             <span>{{ p.label }}</span>

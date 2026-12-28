@@ -222,6 +222,10 @@ export class SearchPage {
     void this.router.navigate(['/facility'], q ? { queryParams: { q } } : {});
   }
 
+  openCer(): void {
+    void this.router.navigate(['/cer']);
+  }
+
   openSettings(): void {
     void this.router.navigate(['/settings']);
   }
