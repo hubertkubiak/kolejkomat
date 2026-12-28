@@ -69,6 +69,8 @@ export interface QueueAttributesDto {
   longitude?: number | null;
   statistics?: QueueStatisticsDto | null;
   dates?: QueueDatesDto | null;
+  /** "Y" when the place takes bookings through Centralna e-Rejestracja (CeR). */
+  'queue-in-cer'?: YesNo;
 }
 
 export interface QueueDto {

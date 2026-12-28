@@ -40,6 +40,9 @@ import { WaitBadgeComponent } from './wait-badge.component';
             @if (item().case === 2) {
               <span class="tag urgent">pilne</span>
             }
+            @if (item().inCer) {
+              <span class="tag cer">e-Rejestracja</span>
+            }
             <k-amenity-icons [amenities]="item().amenities" />
           </div>
           @if (staleAge(); as age) {
@@ -87,6 +90,7 @@ import { WaitBadgeComponent } from './wait-badge.component';
     .tag { font-size: 0.75rem; font-weight: 700; padding: 4px 8px; border-radius: 999px; }
     .tag.ok { background: var(--k-wait-short-bg); color: var(--k-wait-short); }
     .tag.urgent { background: var(--k-wait-very-long-bg); color: var(--k-wait-very-long); }
+    .tag.cer { background: color-mix(in srgb, var(--ion-color-primary) 14%, transparent); color: var(--ion-color-primary); }
     .asof { margin: 8px 0 0; font-size: 0.75rem; color: var(--k-muted); }
     .asof.stale {
       display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 8px;
@@ -120,7 +124,8 @@ export class PlaceCardComponent {
     const i = this.item();
     const wait = i.wait.days !== null ? `około ${i.wait.label}` : i.wait.label;
     const stale = this.staleAge() ? `, uwaga: dane sprzed ${this.staleAge()}` : '';
-    return `${this.name()}, ${wait}${stale}, ${i.addressLabel}${this.hasCenter() ? ', ' + this.distance() : ''}`;
+    const cer = i.inCer ? ', zapisy przez e-Rejestrację' : '';
+    return `${this.name()}, ${wait}${stale}${cer}, ${i.addressLabel}${this.hasCenter() ? ', ' + this.distance() : ''}`;
   });
 
   call(e: Event): void {

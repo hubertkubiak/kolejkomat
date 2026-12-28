@@ -42,6 +42,7 @@ export const routes: Routes = [
     loadComponent: () => import('./features/place-details/place-details.page').then((m) => m.PlaceDetailsPage),
   },
   { path: 'settings', loadComponent: () => import('./features/settings/settings.page').then((m) => m.SettingsPage) },
+  { path: 'cer', loadComponent: () => import('./features/cer/cer-guide.page').then((m) => m.CerGuidePage) },
   { path: 'how-it-works', loadComponent: () => import('./features/how-it-works/how-it-works.page').then((m) => m.HowItWorksPage) },
   { path: '**', redirectTo: 'tabs/search' },
 ];

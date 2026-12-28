@@ -53,6 +53,8 @@ export interface QueueItem {
   children: { accepts: Tri; ageRanges: string[] };
   manyPlaces: boolean;
   anesthesia: Tri;
+  /** Bookings through Centralna e-Rejestracja (IKP / mojeIKP), see core/data/cer.ts. */
+  inCer: boolean;
 }
 
 /** A queue with distance computed for the current search. */
