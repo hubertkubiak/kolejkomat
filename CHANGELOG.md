@@ -23,6 +23,9 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ### Dodane
 
+- **„Czy warto dojechać?”** Nad wynikami karta porównuje najbliższą placówkę z najszybszą, a gdy jest,
+  także z kompromisem po drodze, np. „Jadąc 43 km dalej, dostaniesz się ok. 4 miesiące wcześniej”.
+  Pojawia się tylko wtedy, gdy zysk jest wyraźny, i bierze pod uwagę tylko aktualne prognozy.
 - **Przewodnik po e-Rejestracji.** NFZ przenosi zapisy do Centralnej e-Rejestracji: poradni kardiologicznej,
   mammografii i cytologii nie ma już w „Terminach leczenia”, a od 1.08.2026 dochodzą m.in. endokrynolog,
   nefrolog, immunolog i hepatolog. Po wpisaniu „kardiolog” czy „mammografia” aplikacja mówi, że zapiszesz się

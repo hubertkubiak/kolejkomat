@@ -83,6 +83,9 @@
       @if (cerEntry(); as e) {
         <k-cer-notice [entry]="e" [cerPlaces]="cerPlaces()" />
       }
+      @if (tradeoff(); as t) {
+        <k-travel-tradeoff [tradeoff]="t" (open)="open($event)" />
+      }
 
       @if (showSkeleton()) {
         <p class="visually-hidden" role="status">Ładowanie wyników…</p>

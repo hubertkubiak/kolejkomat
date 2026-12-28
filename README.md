@@ -56,6 +56,7 @@ Istniejące aplikacje każą wpisywać urzędowe nazwy świadczeń i czytać tab
 | 👶 **Dla dziecka / pilne** | „Dla dziecka” podmienia świadczenia na dziecięce i filtruje po wieku (`benefitForChildren_*`); „Pilne” przełącza na skierowania pilne (`case=2`) i wyjaśnia, czego to wymaga. |
 | 📍 **Twoja okolica** | GPS albo miejscowość ze słownika NFZ; promień 10/25/50/100 km, całe województwo lub cała Polska. |
 | 📋 **Wyniki** | Sortowanie: najszybciej / najbliżej / najmniej czekających; filtry: maksymalny czas, winda, podjazd, parking, toaleta dla niepełnosprawnych, tylko z telefonem; oznaczenie „bez skierowania”. |
+| 🚗 **Czy warto dojechać?** | Nad wynikami karta porównująca najbliższą placówkę z najszybszą (i z kompromisem po drodze): „Jadąc 43 km dalej, dostaniesz się ok. 4 miesiące wcześniej”. Pojawia się tylko, gdy zysk jest wyraźny (≥ 14 dni i ≥ 25%); liczą się tylko aktualne prognozy ze znaną odległością. |
 | 🗺️ **Mapa** | Leaflet + OpenStreetMap, pinezki w kolorze czasu oczekiwania z liczbą dni, grupowanie, karta w wysuwanym panelu. |
 | 🏥 **Szczegóły placówki** | Prognoza z datą (dane starsze niż 30 dni są wyraźnie oznaczone i trafiają na koniec sortowania „najszybciej”), ściąga **„Zanim zadzwonisz”** (co przygotować, o co zapytać, zasada jednej kolejki), statystyki prostym językiem („W kolejce czeka 230 osób…”), orientacyjny pasek *ile to potrwa*, wszystkie numery telefonów, strona WWW, dojazd, komunikacja miejska, udogodnienia (Tak / Nie / Brak informacji), inne placówki tego samego świadczeniodawcy. |
 | 🔔 **Obserwowane i powiadomienia** | Do 10 wyszukiwań i 20 placówek; powiadomienie, gdy najkrótszy termin spadnie o ≥ 20% **i** ≥ 7 dni (do ustawienia) albo pojawi się nowe, szybsze miejsce. Spadek liczymy od terminu z początku obserwowania lub z ostatniego powiadomienia (a gdy kolejka się wydłuży – od dłuższego terminu), więc powolne skracanie też w końcu daje powiadomienie. Obserwowanie włącza dzwonek w nagłówku wyników albo w szczegółach placówki. Sprawdzane przy starcie aplikacji i codziennie w tle. Aplikacja pilnuje, czy system faktycznie uruchamia sprawdzanie w tle, i ostrzega, gdy powiadomienia są zablokowane albo oszczędzanie baterii usypia zadanie. |
@@ -268,10 +269,10 @@ magick -background none RSVG:docs/store/play-icon.svg -resize 512x512 -strip PNG
 
 ## Testy
 
-- **Testy jednostkowe (128)** obejmują całą logikę poza UI: parser PCUS, normalizację i obcinanie końcówek, silnik
+- **Testy jednostkowe (133)** obejmują całą logikę poza UI: parser PCUS, normalizację i obcinanie końcówek, silnik
   wyszukiwania (frazy z kryteriów akceptacji), formatowanie nazw i telefonów, mapowanie DTO, promień i województwa,
   sortowanie i filtry (w tym przesuwanie nieaktualnych prognoz), wyszukiwanie placówki po nazwie (grupowanie, zawężanie, skróty nazw, podpowiedź o polskich literach), kolejkę zapytań (współbieżność, ponawianie), reguły spadku, sprawdzanie obserwowanych
-  (w tym punkt odniesienia dla powolnego spadku i debugowe „symuluj spadek”), stan sprawdzania w tle, reguły prośby o ocenę, kolejkę podpowiedzi przy pierwszym użyciu, dopasowanie e-Rejestracji oraz polskie etykiety komponentów Ionic.
+  (w tym punkt odniesienia dla powolnego spadku i debugowe „symuluj spadek”), stan sprawdzania w tle, reguły prośby o ocenę, kolejkę podpowiedzi przy pierwszym użyciu, dopasowanie e-Rejestracji, porównanie „Czy warto dojechać?” oraz polskie etykiety komponentów Ionic.
 - **E2E (Cypress)** uruchamia prawdziwą aplikację w rozmiarze telefonu z zaślepionym API NFZ: onboarding, podpowiedzi
   dla MRI i odmiany, sortowanie z nieczytelnym PCUS na końcu, oznaczenie starych danych, filtrowanie po promieniu,
   szczegóły ze ściągą „Zanim zadzwonisz”, wyszukiwanie placówki po nazwie, przewodnik po e-Rejestracji, podpowiedzi przy pierwszym użyciu, ulubione,
