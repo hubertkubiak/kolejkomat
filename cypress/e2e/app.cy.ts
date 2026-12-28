@@ -214,6 +214,23 @@ describe('Kolejkomat', () => {
     cy.get('[data-cy=watch-item]').should('contain', 'Neurolog').and('contain', 'dla: Mama');
   });
 
+  it('reminds about one queue per benefit when a second visit is saved', () => {
+    const save = () => {
+      cy.get('[data-cy=have-appointment]').click();
+      cy.contains('ion-button', 'Zapisz termin').click();
+    };
+    cy.visitApp('/tabs/search');
+    cy.get('[data-cy=tile-okulista]').click();
+    cy.get('k-place-card').eq(0).find('button.main').click();
+    save();
+    cy.go('back');
+    cy.get('k-place-card').eq(1).find('button.main').click();
+    save();
+    cy.get('ion-alert').should('contain', 'Zostaw jedną kolejkę').and('contain', 'Centrum Medyczne Zdrowie');
+    cy.contains('ion-alert button', 'Usuń tamtą wizytę').click();
+    cy.get('ion-alert').should('not.exist');
+  });
+
   // last: it caches the Okulista results the tests above wait to fetch
   it('shows first-use tips one at a time and not again after "Rozumiem"', () => {
     cy.visitApp('/tabs/search', { tips: true });

@@ -44,6 +44,22 @@ export class AppointmentsRepository {
   }
 }
 
+/**
+ * NFZ: one queue per benefit. Another upcoming visit for the same benefit and the
+ * same person at a different place means the user should sign off the other queue.
+ */
+export function otherQueueForSameBenefit(list: readonly Appointment[], appt: Appointment, now = new Date()): Appointment | null {
+  return (
+    list.find(
+      (a) =>
+        a.queueId !== appt.queueId &&
+        a.item.benefit === appt.item.benefit &&
+        (a.forWhom?.id ?? null) === (appt.forWhom?.id ?? null) &&
+        daysUntil(a.date, now) >= 0,
+    ) ?? null
+  );
+}
+
 /** Days from today to an ISO date (negative when in the past). */
 export function daysUntil(isoDate: string, now = new Date()): number {
   const [y, m, d] = isoDate.split('-').map(Number);
