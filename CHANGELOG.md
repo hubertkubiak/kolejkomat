@@ -17,6 +17,9 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ### Zmienione
 
+- Kafelek „Kardiolog” w Popularnych prowadzi do przewodnika po e-Rejestracji, bo do poradni kardiologicznej
+  zapisuje się teraz tylko tam. Wcześniej kafelek „Kardiologia (oddział)” pokazywał oddziały szpitalne
+  (nadal są w wyszukiwarce).
 - Logo aplikacji w lewym górnym rogu ekranu wyszukiwania, obok nazwy.
 
 ### Poprawione
