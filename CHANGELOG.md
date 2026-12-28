@@ -10,6 +10,14 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 - Logo aplikacji w lewym górnym rogu ekranu wyszukiwania, obok nazwy.
 
+### Poprawione
+
+- „Czy warto dojechać?” pokazuje się tylko wtedy, gdy wyraźnie szybciej jest **w innym mieście**. Placówka
+  kilometr dalej w tym samym mieście (także w innej dzielnicy Warszawy, Krakowa, Łodzi, Wrocławia czy Poznania)
+  nie jest powodem do karty. Porównanie liczy się od najszybszej placówki w Twoim mieście, a nie od
+  najbliższej, a przy każdej placówce widać jej miasto. Karta pojawia się zaraz po pobraniu wyników, bez
+  czekania na ustalenie wszystkich odległości.
+
 ## [1.4.0] – 2026-12-28
 
 ### Dodane

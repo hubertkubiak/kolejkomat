@@ -102,10 +102,15 @@ export class ResultsPage {
     const entries = this.cer.data().entries;
     return cerEntryForBenefits(effectiveBenefits(q), entries) ?? cerOnlyEntryForTerm(q.target.label, entries);
   });
-  /** "Czy warto dojechać?" — only once the list has settled, so the card does not jump around */
-  readonly tradeoff = computed(() =>
-    this.hasCenter() && this.store.status() === 'done' && this.store.progress().geocodePending === 0 ? travelTradeoff(this.results()) : null,
-  );
+  /**
+   * "Czy warto dojechać?" — once the NFZ pages are in. Distances still being worked out
+   * (slow in the browser) only add places later; the card uses the ones known so far.
+   */
+  readonly tradeoff = computed(() => {
+    const p = this.store.progress();
+    const pagesIn = this.store.status() === 'done' && p.pagesDone >= p.pagesPlanned;
+    return this.hasCenter() && pagesIn ? travelTradeoff(this.results(), Date.now(), this.query()?.location?.nfzLocality ?? null) : null;
+  });
   readonly cerPlaces = computed(() => this.results().filter((r) => r.inCer).length);
   readonly mapResults = computed(() => this.results().filter((r) => r.coords));
   readonly withoutCoords = computed(() => this.results().length - this.mapResults().length);
