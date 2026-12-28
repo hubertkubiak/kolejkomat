@@ -101,6 +101,15 @@ describe('Kolejkomat', () => {
     cy.get('[data-cy=watch-item]').should('have.length', 1).and('contain', 'Okulista');
   });
 
+  it('watches a search with the bell in the results header', () => {
+    cy.visitApp('/tabs/search');
+    cy.get('[data-cy=tile-ortopeda]').click(); // not watched by the previous test
+    cy.get('[data-cy=watch-search-header] ion-icon').should('have.prop', 'name', 'notifications-outline');
+    cy.get('[data-cy=watch-search-header]').click();
+    cy.get('[data-cy=watch-search-header] ion-icon').should('have.prop', 'name', 'notifications');
+    cy.contains('Obserwujesz to wyszukiwanie');
+  });
+
   it('shows last results from memory when offline (acceptance)', () => {
     cy.visitApp('/tabs/search');
     cy.get('[data-cy=tile-okulista]').click();

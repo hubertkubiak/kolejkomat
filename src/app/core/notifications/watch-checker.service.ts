@@ -7,7 +7,7 @@ import { SettingsService } from '../data/settings.service';
 import { WatchCheck, WatchedPlace, WatchedSearch, WatchesRepository } from '../data/watches.repository';
 import { KvStore } from '../platform/kv-store';
 import { BackgroundSyncService } from './background-sync.service';
-import { compareSnapshots, significantDrop } from './compare';
+import { compareSnapshots, nextReference, significantDrop } from './compare';
 import { hashId, NotificationsService } from './notifications.service';
 
 const LAST_CHECK_KEY = 'watches:last-check';
@@ -87,12 +87,19 @@ export class WatchCheckerService {
       const r = state.searches?.[w.id];
       if (r && (!w.last || r.at > w.last.at)) {
         const snap: WatchCheck = { at: r.at, days: r.days, queueId: r.queueId, placeName: r.placeName ?? w.last?.placeName ?? null, queueIds: r.queueIds ?? [], count: r.count ?? 0 };
-        await this.repo.updateSearch(w.id, { previous: w.last, last: snap });
+        await this.repo.updateSearch(w.id, { previous: w.last, last: snap, ...(r.refDays !== undefined ? { refDays: r.refDays } : {}) });
       }
     }
     for (const p of this.repo.places()) {
       const r = state.places?.[p.id];
-      if (r && (!p.checkedAt || r.at > p.checkedAt)) await this.repo.updatePlace(p.id, { previousDays: p.lastDays, lastDays: r.days, checkedAt: r.at });
+      if (r && (!p.checkedAt || r.at > p.checkedAt)) {
+        await this.repo.updatePlace(p.id, {
+          previousDays: p.lastDays,
+          lastDays: r.days,
+          checkedAt: r.at,
+          ...(r.refDays !== undefined ? { refDays: r.refDays } : {}),
+        });
+      }
     }
   }
 
@@ -100,10 +107,12 @@ export class WatchCheckerService {
     const outcome = await this.search.execute(w.query, { force, geocode: 'localities' });
     if (outcome.offline) return w.last ?? snapshotFrom(outcome.results);
     const snap = snapshotFrom(outcome.results);
-    const reason = compareSnapshots(w.last, snap, this.settings.settings().thresholds);
-    if (reason && this.settings.settings().notificationsEnabled) {
+    const ref = referenceOf(w.refDays, w.last?.days);
+    const reason = compareSnapshots(w.last, snap, this.settings.settings().thresholds, ref);
+    const notify = !!reason && this.settings.settings().notificationsEnabled;
+    if (notify) {
       const where = w.query.location ? `w okolicy: ${w.query.location.name}` : 'w Polsce';
-      const was = w.last?.days !== null && w.last?.days !== undefined ? ` (było ${w.last.days})` : '';
+      const was = ref !== null ? ` (było ${ref})` : '';
       await this.notifications.notify({
         id: hashId('watch:' + w.id),
         title: reason === 'new-place' ? `${w.query.target.label}: nowe miejsce z krótszym terminem` : `${w.query.target.label}: krótszy termin`,
@@ -111,7 +120,12 @@ export class WatchCheckerService {
         route: snap.queueId ? `/place/${snap.queueId}` : '/tabs/watches',
       });
     }
-    await this.repo.updateSearch(w.id, { previous: w.last, last: snap, coords: coordsMap(outcome.results) });
+    await this.repo.updateSearch(w.id, {
+      previous: w.last,
+      last: snap,
+      coords: coordsMap(outcome.results),
+      refDays: w.last ? nextReference(ref, snap.days, notify) : snap.days,
+    });
     return snap;
   }
 
@@ -119,15 +133,23 @@ export class WatchCheckerService {
     const { item, offline } = await this.search.queue(p.id, force);
     if (offline) return;
     const days = item.wait.days;
-    if (significantDrop(p.lastDays, days, this.settings.settings().thresholds) && this.settings.settings().notificationsEnabled) {
+    const ref = referenceOf(p.refDays, p.lastDays);
+    const notify = significantDrop(ref, days, this.settings.settings().thresholds) && this.settings.settings().notificationsEnabled;
+    if (notify) {
       await this.notifications.notify({
         id: hashId('place:' + p.id),
         title: 'Krótszy termin w obserwowanej placówce',
-        body: `${displayName(item)}, ${item.benefitLabel.toLowerCase()}: teraz ok. ${days} dni (było ${p.lastDays})`,
+        body: `${displayName(item)}, ${item.benefitLabel.toLowerCase()}: teraz ok. ${days} dni (było ${ref})`,
         route: `/place/${p.id}`,
       });
     }
-    await this.repo.updatePlace(p.id, { item, previousDays: p.lastDays, lastDays: days, checkedAt: Date.now() });
+    await this.repo.updatePlace(p.id, {
+      item,
+      previousDays: p.lastDays,
+      lastDays: days,
+      checkedAt: Date.now(),
+      refDays: nextReference(ref, days, notify),
+    });
   }
 
   /**
@@ -137,14 +159,15 @@ export class WatchCheckerService {
   async simulateDrop(w: WatchedSearch): Promise<void> {
     const base = w.last?.days ?? 10;
     const fake: WatchCheck = { ...(w.last ?? snapshotFrom([])), days: Math.max(base * 3, base + 30), queueIds: w.last?.queueIds ?? [] };
-    await this.repo.updateSearch(w.id, { last: fake });
+    await this.repo.updateSearch(w.id, { last: fake, refDays: fake.days });
     const updated = this.repo.searches().find((x) => x.id === w.id);
     if (updated) await this.checkSearch(updated, false);
   }
 
   async simulatePlaceDrop(p: WatchedPlace): Promise<void> {
     const base = p.lastDays ?? 10;
-    await this.repo.updatePlace(p.id, { lastDays: Math.max(base * 3, base + 30) });
+    const fake = Math.max(base * 3, base + 30);
+    await this.repo.updatePlace(p.id, { lastDays: fake, refDays: fake });
     const updated = this.repo.places().find((x) => x.id === p.id);
     if (updated) await this.checkPlace(updated, false);
   }
@@ -152,4 +175,9 @@ export class WatchCheckerService {
   describe(w: WatchedSearch): string {
     return [w.query.location?.name ?? 'cała Polska', w.query.location ? radiusLabel(w.query.radius) : null].filter(Boolean).join(' · ');
   }
+}
+
+/** The stored reference, or the last check for watches saved before references existed. */
+function referenceOf(refDays: number | null | undefined, lastDays: number | null | undefined): number | null {
+  return refDays !== undefined ? refDays : (lastDays ?? null);
 }

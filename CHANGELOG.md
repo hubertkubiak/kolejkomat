@@ -13,6 +13,14 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
   takie jak MSWiA, CZD, WIM, CSK, UCK, SPSK, USK, IMiD czy ICZMP są wyszukiwane także pod pełną nazwą, a ekran
   pokazuje, pod jaką. Cotygodniowe CI sprawdza, czy pełne nazwy nadal znajdują placówki w NFZ.
 - Duże szpitale nie są już ucinane: wyszukiwanie placówki pobiera do 400 kolejek zamiast 200.
+- Powiadomienia o kolejce, która skraca się powoli. Dotąd aplikacja porównywała termin tylko z poprzednim
+  dniem, więc spadek o kilka dni dziennie nigdy nie przekraczał progu: termin mógł spaść z 90 do 30 dni bez
+  powiadomienia. Teraz spadek liczy się od terminu z początku obserwowania albo z ostatniego powiadomienia,
+  a gdy kolejka się wydłuży, od dłuższego terminu. Tak samo działa sprawdzanie w tle.
+
+### Dodane
+
+- Dzwonek „Obserwuj to wyszukiwanie” w nagłówku wyników. Dotąd ten przycisk był tylko na samym dole listy.
 
 ## [1.3.0] – 2026-12-28
 

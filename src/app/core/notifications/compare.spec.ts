@@ -1,4 +1,4 @@
-import { compareSnapshots, deltaDays, significantDrop } from './compare';
+import { compareSnapshots, deltaDays, nextReference, significantDrop } from './compare';
 
 describe('significantDrop', () => {
   it('requires both percent and days thresholds (defaults 20% and 7 days)', () => {
@@ -36,5 +36,32 @@ describe('compareSnapshots', () => {
   it('computes signed delta', () => {
     expect(deltaDays(45, 18)).toBe(-27);
     expect(deltaDays(undefined, 18)).toBeNull();
+  });
+});
+
+describe('reference wait', () => {
+  it('moves down only when notified and follows increases', () => {
+    expect(nextReference(90, 87, false)).toBe(90);
+    expect(nextReference(90, 62, true)).toBe(62);
+    expect(nextReference(30, 90, false)).toBe(90);
+    expect(nextReference(null, 40, false)).toBe(40);
+    expect(nextReference(40, null, false)).toBe(40);
+  });
+
+  it('adds up a slow drop that no single day passes', () => {
+    let ref: number | null = 90;
+    const notifiedAt: number[] = [];
+    for (let days = 87; days >= 60; days -= 3) {
+      const notified = significantDrop(ref, days);
+      if (notified) notifiedAt.push(days);
+      ref = nextReference(ref, days, notified);
+    }
+    expect(notifiedAt).toEqual([72]); // 90 → 72: 18 days and 20%
+  });
+
+  it('measures a drop against the reference, not the previous check', () => {
+    const prev = { days: 70, queueId: 'a', queueIds: ['a'] };
+    expect(compareSnapshots(prev, { days: 66, queueId: 'a' })).toBeNull();
+    expect(compareSnapshots(prev, { days: 66, queueId: 'a' }, undefined, 90)).toBe('drop');
   });
 });
