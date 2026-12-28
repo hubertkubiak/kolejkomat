@@ -23,6 +23,8 @@ export interface WatchedSearch {
   previous: WatchCheck | null;
   /** Ids of queues coordinates known at last check (for the background runner). */
   coords?: Record<string, [number, number]>;
+  /** Wait a drop is measured against (see nextReference); missing in watches saved before 1.3.1. */
+  refDays?: number | null;
 }
 
 export interface WatchedPlace {
@@ -32,6 +34,8 @@ export interface WatchedPlace {
   lastDays: number | null;
   previousDays: number | null;
   checkedAt: number | null;
+  /** Wait a drop is measured against (see nextReference); missing in watches saved before 1.3.1. */
+  refDays?: number | null;
 }
 
 export class WatchLimitError extends Error {}
@@ -65,7 +69,7 @@ export class WatchesRepository {
     const existing = this.searches().find((w) => w.id === id);
     if (existing) return existing;
     if (this.searches().length >= MAX_WATCHES) throw new WatchLimitError(`Możesz obserwować maksymalnie ${MAX_WATCHES} wyszukiwań.`);
-    const w: WatchedSearch = { id, query, createdAt: Date.now(), last: initial, previous: null };
+    const w: WatchedSearch = { id, query, createdAt: Date.now(), last: initial, previous: null, refDays: initial?.days ?? null };
     await this.searchStore.update((l) => [w, ...l]);
     return w;
   }
@@ -91,7 +95,15 @@ export class WatchesRepository {
     if (this.places().length >= MAX_WATCHED_PLACES) {
       throw new WatchLimitError(`Możesz obserwować maksymalnie ${MAX_WATCHED_PLACES} placówek.`);
     }
-    const p: WatchedPlace = { id: item.id, item, createdAt: Date.now(), lastDays: item.wait.days, previousDays: null, checkedAt: Date.now() };
+    const p: WatchedPlace = {
+      id: item.id,
+      item,
+      createdAt: Date.now(),
+      lastDays: item.wait.days,
+      previousDays: null,
+      checkedAt: Date.now(),
+      refDays: item.wait.days,
+    };
     await this.placeStore.update((l) => [p, ...l]);
     return true;
   }

@@ -92,6 +92,55 @@ describe('WatchCheckerService', () => {
     expect(repo.searches()[0].last?.days).toBe(18);
   });
 
+  it('notifies once a slow drop adds up, then measures from the notified wait', async () => {
+    current = [result('a', 90)];
+    const w = await repo.addSearch(query, null);
+    await checker.checkSearch(w);
+    for (const days of [86, 82, 78, 74, 71]) {
+      current = [result('a', days)];
+      await checker.checkSearch(repo.searches()[0]);
+    }
+    expect(sent.length).toBe(1);
+    expect(sent[0].body).toContain('teraz ok. 71 dni (było 90)');
+    expect(repo.searches()[0].refDays).toBe(71);
+    current = [result('a', 66)];
+    await checker.checkSearch(repo.searches()[0]);
+    expect(sent.length).toBe(1);
+  });
+
+  it('notifies when a queue that got longer shortens again', async () => {
+    current = [result('a', 30)];
+    const w = await repo.addSearch(query, null);
+    await checker.checkSearch(w);
+    current = [result('a', 90)];
+    await checker.checkSearch(repo.searches()[0]);
+    current = [result('a', 60)];
+    await checker.checkSearch(repo.searches()[0]);
+    expect(sent.length).toBe(1);
+    expect(sent[0].body).toContain('teraz ok. 60 dni (było 90)');
+  });
+
+  it('uses the last check for watches saved before references existed', async () => {
+    current = [result('a', 45)];
+    const w = await repo.addSearch(query, null);
+    await checker.checkSearch(w);
+    await repo.updateSearch(w.id, { refDays: undefined });
+    current = [result('a', 18)];
+    await checker.checkSearch(repo.searches()[0]);
+    expect(sent.length).toBe(1);
+    expect(sent[0].body).toContain('(było 45)');
+  });
+
+  it('measures a watched place against its reference', async () => {
+    const item = { ...mapQueue(SAMPLE_QUEUE), wait: parsePcus('40 dni') };
+    await repo.togglePlace(item);
+    await repo.updatePlace(item.id, { lastDays: 14 }); // a small daily drop was already seen
+    await checker.checkPlace(repo.places()[0]);
+    expect(sent.length).toBe(1);
+    expect(sent[0].body).toContain('teraz ok. 12 dni (było 40)');
+    expect(repo.places()[0].refDays).toBe(12);
+  });
+
   it('notifies for a watched place when its forecast drops', async () => {
     const item = { ...mapQueue(SAMPLE_QUEUE), wait: parsePcus('40 dni') };
     await repo.togglePlace(item);

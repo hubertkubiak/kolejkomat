@@ -35,19 +35,40 @@ export function significantDrop(prev: number | null, curr: number | null, t: Dro
   return diff >= t.days && pct >= t.percent;
 }
 
-export function compareSnapshots(prev: BestSnapshot | null, curr: BestSnapshot, t: DropThresholds = DEFAULT_THRESHOLDS): DropReason {
+/**
+ * Compares the current check with the reference wait (see nextReference); without
+ * one, with the previous check. New places are detected against the previous check.
+ */
+export function compareSnapshots(
+  prev: BestSnapshot | null,
+  curr: BestSnapshot,
+  t: DropThresholds = DEFAULT_THRESHOLDS,
+  refDays: number | null = prev?.days ?? null,
+): DropReason {
   if (!prev) return null;
-  if (significantDrop(prev.days, curr.days, t)) return 'drop';
+  if (significantDrop(refDays, curr.days, t)) return 'drop';
   if (
     curr.queueId &&
     prev.queueIds &&
     !prev.queueIds.includes(curr.queueId) &&
     curr.days !== null &&
-    (prev.days === null || curr.days < prev.days)
+    (refDays === null || curr.days < refDays)
   ) {
     return 'new-place';
   }
   return null;
+}
+
+/**
+ * The wait a drop is measured against. It starts at the wait seen when watching
+ * began, follows the wait up when the queue gets longer, and moves down only when
+ * the user is notified. So a queue that shortens a few days at a time still
+ * notifies once the total drop passes the thresholds (90 → 87 → … → 62 days).
+ */
+export function nextReference(ref: number | null, curr: number | null, notified: boolean): number | null {
+  if (curr === null) return ref;
+  if (ref === null || notified || curr > ref) return curr;
+  return ref;
 }
 
 /** Signed change for UI arrows: negative = got shorter. */

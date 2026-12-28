@@ -22,13 +22,17 @@ export interface RunnerConfig {
     radiusKm: number | null;
     coords: Record<string, [number, number]>;
     last: { days: number | null; queueId: string | null; queueIds: string[] } | null;
+    refDays: number | null;
   }[];
-  places: { id: string; label: string; benefit: string; lastDays: number | null }[];
+  places: { id: string; label: string; benefit: string; lastDays: number | null; refDays: number | null }[];
 }
 
 export interface RunnerState {
-  searches: Record<string, { at: number; days: number | null; queueId: string | null; placeName?: string; queueIds: string[]; count?: number }>;
-  places: Record<string, { at: number; days: number | null }>;
+  searches: Record<
+    string,
+    { at: number; days: number | null; queueId: string | null; placeName?: string; queueIds: string[]; count?: number; refDays?: number | null }
+  >;
+  places: Record<string, { at: number; days: number | null; refDays?: number | null }>;
   /** Last time the OS ran the daily task (set by runner.js). */
   lastRunAt?: number | null;
 }
@@ -71,9 +75,16 @@ export class BackgroundSyncService {
           radiusKm: radiusKm(w.query.radius),
           coords: w.coords ?? {},
           last: w.last ? { days: w.last.days, queueId: w.last.queueId, queueIds: w.last.queueIds } : null,
+          refDays: w.refDays !== undefined ? w.refDays : (w.last?.days ?? null),
         };
       }),
-      places: this.repo.places().map((p) => ({ id: p.id, label: p.item.providerLabel, benefit: p.item.benefitLabel, lastDays: p.lastDays })),
+      places: this.repo.places().map((p) => ({
+        id: p.id,
+        label: p.item.providerLabel,
+        benefit: p.item.benefitLabel,
+        lastDays: p.lastDays,
+        refDays: p.refDays !== undefined ? p.refDays : p.lastDays,
+      })),
     };
   }
 

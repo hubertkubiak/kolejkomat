@@ -52,6 +52,18 @@ function significantDrop(prev, curr, t) {
   return diff >= t.days && pct >= t.percent;
 }
 
+/** Same rule as nextReference() in compare.ts: follows increases, moves down only when notified. */
+function nextReference(ref, curr, notified) {
+  if (curr === null || curr === undefined) return ref;
+  if (ref === null || ref === undefined || notified || curr > ref) return curr;
+  return ref;
+}
+
+/** The stored reference, or the last check for watches saved before references existed. */
+function referenceOf(stored, fallbackDays) {
+  return stored !== undefined ? stored : fallbackDays === undefined ? null : fallbackDays;
+}
+
 /** Same rule as isStale() in freshness.ts: forecast older than STALE_AFTER_DAYS. */
 function isStale(iso, now) {
   var m = iso && String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -138,17 +150,21 @@ async function checkSearch(w, cfg, state, notifications) {
   if (!best) return;
 
   var prev = state.searches[w.id] || w.last;
-  var isNewPlace = prev && prev.queueIds && prev.queueIds.indexOf(best.id) === -1 && (prev.days === null || best.days < prev.days);
-  if (prev && (significantDrop(prev.days, best.days, cfg.thresholds) || isNewPlace)) {
+  var stored = state.searches[w.id] && state.searches[w.id].refDays !== undefined ? state.searches[w.id].refDays : w.refDays;
+  var ref = referenceOf(stored, prev ? prev.days : null);
+  var isNewPlace = prev && prev.queueIds && prev.queueIds.indexOf(best.id) === -1 && (ref === null || best.days < ref);
+  var notified = !!prev && (significantDrop(ref, best.days, cfg.thresholds) || !!isNewPlace);
+  if (notified) {
     notifications.push({
       id: hashId('watch:' + w.id),
       title: w.label + ': krótszy termin',
-      body: w.label + ' ' + w.where + ': teraz ok. ' + best.days + ' dni' + (prev.days !== null ? ' (było ' + prev.days + ')' : '') + ' · ' + prettify(best.name),
+      body: w.label + ' ' + w.where + ': teraz ok. ' + best.days + ' dni' + (ref !== null ? ' (było ' + ref + ')' : '') + ' · ' + prettify(best.name),
       channelId: 'waits',
       extra: { route: '/place/' + best.id },
     });
   }
   state.searches[w.id] = {
+    refDays: prev ? nextReference(ref, best.days, notified) : best.days,
     at: Date.now(),
     days: best.days,
     queueId: best.id,
@@ -167,16 +183,19 @@ async function checkPlace(p, cfg, state, notifications) {
     if (!a) return;
     var days = parseDays(a.dates && a.dates.pcus, a.dates && a.dates.applicable);
     var prevDays = state.places[p.id] !== undefined ? state.places[p.id].days : p.lastDays;
-    if (significantDrop(prevDays, days, cfg.thresholds)) {
+    var stored = state.places[p.id] && state.places[p.id].refDays !== undefined ? state.places[p.id].refDays : p.refDays;
+    var ref = referenceOf(stored, prevDays);
+    var notified = significantDrop(ref, days, cfg.thresholds);
+    if (notified) {
       notifications.push({
         id: hashId('place:' + p.id),
         title: 'Krótszy termin w obserwowanej placówce',
-        body: p.label + ', ' + p.benefit.toLowerCase() + ': teraz ok. ' + days + ' dni (było ' + prevDays + ')',
+        body: p.label + ', ' + p.benefit.toLowerCase() + ': teraz ok. ' + days + ' dni (było ' + ref + ')',
         channelId: 'waits',
         extra: { route: '/place/' + p.id },
       });
     }
-    state.places[p.id] = { at: Date.now(), days: days };
+    state.places[p.id] = { at: Date.now(), days: days, refDays: nextReference(ref, days, notified) };
   } catch (e) {
     /* offline or API error — try next time */
   }
@@ -193,12 +212,12 @@ addEventListener('syncConfig', function (resolve, reject, args) {
       var keepS = {};
       cfg.searches.forEach(function (w) {
         // the app just checked: its snapshot is the freshest baseline
-        if (w.last) keepS[w.id] = { at: Date.now(), days: w.last.days, queueId: w.last.queueId, queueIds: w.last.queueIds };
+        if (w.last) keepS[w.id] = { at: Date.now(), days: w.last.days, queueId: w.last.queueId, queueIds: w.last.queueIds, refDays: w.refDays };
         else if (state.searches[w.id]) keepS[w.id] = state.searches[w.id];
       });
       var keepP = {};
       cfg.places.forEach(function (p) {
-        keepP[p.id] = { at: Date.now(), days: p.lastDays };
+        keepP[p.id] = { at: Date.now(), days: p.lastDays, refDays: p.refDays };
       });
       writeJson(STATE_KEY, { searches: keepS, places: keepP, lastRunAt: state.lastRunAt || null });
     }

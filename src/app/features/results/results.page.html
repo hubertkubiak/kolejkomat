@@ -8,6 +8,16 @@
       <div class="subtitle" data-cy="results-subtitle">{{ subtitle() }}</div>
     </ion-title>
     <ion-buttons slot="end">
+      @if (store.status() === 'done' && query()) {
+        <ion-button
+          (click)="watch()"
+          [attr.aria-label]="isWatched() ? 'Przestań obserwować to wyszukiwanie' : 'Obserwuj to wyszukiwanie – powiadomimy o krótszym terminie'"
+          [attr.aria-pressed]="isWatched()"
+          data-cy="watch-search-header"
+        >
+          <ion-icon slot="icon-only" [name]="isWatched() ? 'notifications' : 'notifications-outline'" />
+        </ion-button>
+      }
       <ion-button (click)="howItWorks()" aria-label="Jak to działa">
         <ion-icon slot="icon-only" name="help-circle-outline" />
       </ion-button>
