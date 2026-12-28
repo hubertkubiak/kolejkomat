@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
  * Checks that every NFZ benefit name used in public/assets/synonyms.json and
- * public/assets/no-referral.json exists in the live NFZ dictionary (API v1.4).
+ * public/assets/no-referral.json exists in the live NFZ dictionary (API v1.4),
+ * and that every facility abbreviation expansion in
+ * src/app/core/data/facility-aliases.json still finds queues (live API only).
  *
  * The dictionary endpoint needs `name` with at least 3 characters, so each name is
  * looked up directly (`/dictionaries/benefits?name=<name>`) and compared exactly.
@@ -18,6 +20,7 @@ const offline = process.argv.includes('--offline');
 
 const synonyms = JSON.parse(await readFile(new URL('public/assets/synonyms.json', root), 'utf8'));
 const noReferral = JSON.parse(await readFile(new URL('public/assets/no-referral.json', root), 'utf8'));
+const facilityAliases = JSON.parse(await readFile(new URL('src/app/core/data/facility-aliases.json', root), 'utf8')).aliases;
 
 /** @type {Map<string, string[]>} name -> where it is used */
 const names = new Map();
@@ -81,5 +84,35 @@ if (missing.length) {
   console.error(`\n${missing.length} benefit name(s) not found in the NFZ dictionary:`);
   for (const m of missing) console.error(`  - "${m.name}"  ← ${m.where.join('; ')}`);
 }
-if (problems.length || missing.length) process.exit(1);
-console.log(`OK: ${synonyms.length} synonym entries, ${names.size} distinct NFZ names, all matched ${offline ? '(offline snapshot)' : '(live API)'}.`);
+
+/** Queues found for a provider name fragment in one province. */
+async function providerCount(provider, province) {
+  const sp = new URLSearchParams({ case: '1', province, provider, page: '1', limit: '1', format: 'json', 'api-version': '1.4' });
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const res = await fetch(`${BASE}/queues?${sp}`, { headers: { 'User-Agent': 'Kolejkomat-validate/1.0', Accept: 'application/json' } });
+    if (res.status === 429 || res.status >= 500) {
+      await sleep(500 * 2 ** attempt);
+      continue;
+    }
+    return (await res.json()).meta?.count ?? 0;
+  }
+  throw new Error(`API unavailable for provider "${provider}"`);
+}
+
+const deadAliases = [];
+if (!offline) {
+  for (const a of facilityAliases) {
+    if ((await providerCount(a.expansion, a.checkProvince)) === 0) deadAliases.push(a);
+    await sleep(300);
+  }
+  if (deadAliases.length) {
+    console.error(`\n${deadAliases.length} facility abbreviation(s) whose official name finds no queues:`);
+    for (const a of deadAliases) console.error(`  - ${a.keys.join('/')} → "${a.expansion}" (province ${a.checkProvince})`);
+  }
+}
+
+if (problems.length || missing.length || deadAliases.length) process.exit(1);
+console.log(
+  `OK: ${synonyms.length} synonym entries, ${names.size} distinct NFZ names, all matched ${offline ? '(offline snapshot)' : '(live API)'}` +
+    (offline ? '.' : `; ${facilityAliases.length} facility abbreviations find queues.`),
+);

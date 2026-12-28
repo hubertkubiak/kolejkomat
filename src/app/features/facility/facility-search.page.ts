@@ -24,6 +24,7 @@ import {
   FACILITY_MIN_CHARS,
   FacilityGroup,
   cleanFacilityTerm,
+  expansionLabel,
   filterFacilityQueues,
   groupFacilities,
   needsDiacriticsHint,
@@ -115,6 +116,7 @@ export class FacilitySearchPage implements OnInit {
     return filterFacilityQueues(group.queues, f, resolved);
   });
   readonly provinceName = computed(() => this.provinces().find((p) => p.code === this.province())?.name ?? '');
+  readonly expansionLabels = computed(() => (this.outcome()?.expansions ?? []).map(expansionLabel));
   readonly diacriticsHint = computed(() => needsDiacriticsHint(this.searchedTerm(), this.outcome()?.results.length ?? 0));
   readonly fetchedLabel = computed(() => {
     const ts = this.outcome()?.fetchedAt;

@@ -1,12 +1,13 @@
 import { QueueResult } from '../domain/models';
 import { plural } from '../util/format';
-import { tokenize, tokensMatch } from '../util/text';
+import { normalizePl, tokenize, tokensMatch } from '../util/text';
+import aliasData from './facility-aliases.json';
 import { sortResults } from './results';
 
 /** The API needs at least this many characters in `provider`. */
 export const FACILITY_MIN_CHARS = 3;
-/** Pages of 25 fetched per facility search (a big hospital has ~120 queues). */
-export const FACILITY_PAGE_BUDGET = 8;
+/** Pages of 25 fetched per searched name: the biggest institutes have ~350 queues in one province. */
+export const FACILITY_PAGE_BUDGET = 16;
 
 /** One provider (hospital, clinic, company) with all its queues found. */
 export interface FacilityGroup {
@@ -33,6 +34,45 @@ export function hasPolishChars(term: string): boolean {
  */
 export function needsDiacriticsHint(term: string, found: number): boolean {
   return found === 0 && !hasPolishChars(term) && /[acelnosz]/i.test(term);
+}
+
+export interface FacilityAlias {
+  /** normalised abbreviations, e.g. "mswia" */
+  keys: string[];
+  /** fragment of the official NFZ name, e.g. "SPRAW WEWNĘTRZNYCH I ADMINISTRACJI" */
+  expansion: string;
+}
+
+export const FACILITY_ALIASES: readonly FacilityAlias[] = aliasData.aliases;
+/** At most this many extra queries for abbreviations in one search. */
+export const MAX_EXPANSIONS = 2;
+
+/**
+ * Official name fragments for abbreviations in the term: "szpital MSWiA" →
+ * ["SPRAW WEWNĘTRZNYCH I ADMINISTRACJI"]. The API matches literal fragments and
+ * NFZ registers most providers under full names, so the abbreviation alone
+ * misses them. Skips expansions the term already contains.
+ */
+export function expandFacilityTerm(term: string, aliases: readonly FacilityAlias[] = FACILITY_ALIASES): string[] {
+  const tokens = new Set(tokenize(term));
+  const norm = normalizePl(term);
+  const out: string[] = [];
+  for (const a of aliases) {
+    if (!a.keys.some((k) => tokens.has(k))) continue;
+    if (norm.includes(normalizePl(a.expansion))) continue;
+    if (!out.includes(a.expansion)) out.push(a.expansion);
+  }
+  return out.slice(0, MAX_EXPANSIONS);
+}
+
+/** "SPRAW WEWNĘTRZNYCH I ADMINISTRACJI" → "Spraw Wewnętrznych i Administracji" */
+export function expansionLabel(expansion: string): string {
+  const small = new Set(['i', 'w', 'z', 'im', 'na', 'do']);
+  return expansion
+    .toLowerCase()
+    .split(' ')
+    .map((w, idx) => (idx > 0 && small.has(w) ? w : w.charAt(0).toLocaleUpperCase('pl') + w.slice(1)))
+    .join(' ');
 }
 
 /** Groups queues by provider; providers with more queues first, then by name. */

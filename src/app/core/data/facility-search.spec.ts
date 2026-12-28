@@ -2,7 +2,18 @@ import { SAMPLE_QUEUE } from '../../../testing/fixtures';
 import { mapQueue } from '../domain/mappers';
 import { QueueResult } from '../domain/models';
 import { parsePcus } from '../util/pcus';
-import { cleanFacilityTerm, filterFacilityQueues, groupFacilities, hasPolishChars, needsDiacriticsHint } from './facility-search';
+import { normalizePl } from '../util/text';
+import {
+  FACILITY_ALIASES,
+  MAX_EXPANSIONS,
+  cleanFacilityTerm,
+  expandFacilityTerm,
+  expansionLabel,
+  filterFacilityQueues,
+  groupFacilities,
+  hasPolishChars,
+  needsDiacriticsHint,
+} from './facility-search';
 
 function queue(id: string, provider: string, benefit: string, place: string, pcus: string, locality = 'WARSZAWA'): QueueResult {
   const base = mapQueue({ ...SAMPLE_QUEUE, id, attributes: { ...SAMPLE_QUEUE.attributes, provider, benefit, place, locality } });
@@ -67,5 +78,34 @@ describe('filtering queues of one facility', () => {
   it('matches benefits the search engine resolved the term to', () => {
     const resolved = new Set(['ŚWIADCZENIA Z ZAKRESU OKULISTYKI']);
     expect(filterFacilityQueues(group.queues, 'lekarz od oczu', resolved).map((q) => q.id)).toEqual(['c']);
+  });
+});
+
+describe('facility abbreviations', () => {
+  it('expands MSWiA to the official name, in any case and with other words', () => {
+    expect(expandFacilityTerm('MSWiA')).toEqual(['SPRAW WEWNĘTRZNYCH I ADMINISTRACJI']);
+    expect(expandFacilityTerm('szpital mswia warszawa')).toEqual(['SPRAW WEWNĘTRZNYCH I ADMINISTRACJI']);
+    expect(expandFacilityTerm('IP CZD')).toEqual(['CENTRUM ZDROWIA DZIECKA']);
+  });
+
+  it('expands whole words only and skips names already typed in full', () => {
+    expect(expandFacilityTerm('Bielański')).toEqual([]);
+    expect(expandFacilityTerm('wimbledon')).toEqual([]);
+    expect(expandFacilityTerm('Centrum Zdrowia Dziecka CZD')).toEqual([]);
+  });
+
+  it('caps the number of extra queries', () => {
+    expect(expandFacilityTerm('wim czd mswia csk')).toHaveLength(MAX_EXPANSIONS);
+  });
+
+  it('keeps alias keys normalised and unique', () => {
+    const keys = FACILITY_ALIASES.flatMap((a) => a.keys);
+    expect(new Set(keys).size).toBe(keys.length);
+    for (const k of keys) expect(normalizePl(k)).toBe(k);
+  });
+
+  it('labels expansions for the notice', () => {
+    expect(expansionLabel('SPRAW WEWNĘTRZNYCH I ADMINISTRACJI')).toBe('Spraw Wewnętrznych i Administracji');
+    expect(expansionLabel('INSTYTUT MATKI I DZIECKA')).toBe('Instytut Matki i Dziecka');
   });
 });
