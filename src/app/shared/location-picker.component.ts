@@ -68,9 +68,9 @@ const RADII: { value: RadiusOption; label: string }[] = [
   template: `
     <ion-header>
       <ion-toolbar>
-        <ion-title>Twoja okolica</ion-title>
+        <ion-title>{{ heading }}</ion-title>
         <ion-buttons slot="end">
-          <ion-button (click)="close()" aria-label="Zamknij">
+          <ion-button (click)="close()" aria-label="Zamknij" data-cy="location-close">
             <ion-icon slot="icon-only" name="close-outline" />
           </ion-button>
         </ion-buttons>
@@ -141,6 +141,8 @@ export class LocationPickerComponent implements OnDestroy {
 
   /** Set through ModalController componentProps (plain properties, not signal inputs). */
   initialRadius: RadiusOption = 25;
+  /** Set through ModalController componentProps, e.g. "Okolica: Mama". */
+  heading = 'Twoja okolica';
   showRadius = true;
 
   readonly radii = RADII;

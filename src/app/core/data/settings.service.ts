@@ -1,6 +1,6 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { Preferences } from '@capacitor/preferences';
-import { RadiusOption, UserLocation } from '../domain/models';
+import { Person, RadiusOption, UserLocation } from '../domain/models';
 import { DEFAULT_THRESHOLDS, DropThresholds } from '../notifications/compare';
 
 export type ThemeMode = 'system' | 'light' | 'dark';
@@ -21,6 +21,11 @@ export interface AppSettings {
   tips: boolean;
   /** Ids of tips already shown and dismissed. */
   tipsSeen: string[];
+  /** Caregiver mode: search, watch and save visits for close people too. */
+  caregiver: boolean;
+  people: Person[];
+  /** Whom the Search screen searches for; null = the user. */
+  activePersonId: string | null;
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
@@ -35,6 +40,9 @@ export const DEFAULT_SETTINGS: AppSettings = {
   widgetWatchId: null,
   tips: true,
   tipsSeen: [],
+  caregiver: false,
+  people: [],
+  activePersonId: null,
 };
 
 const KEY = 'settings.v1';

@@ -101,6 +101,22 @@ export interface SearchQuery {
   radius: RadiusOption;
   urgent: boolean;
   child: ChildAge | null;
+  /** Caregiver mode: the person this search is for; absent = the user. */
+  forWhom?: PersonRef | null;
+}
+
+/** A close person the user searches for ("Mama"), with where they live. */
+export interface Person {
+  id: string;
+  name: string;
+  location: UserLocation | null;
+  radius: RadiusOption;
+}
+
+/** What a watch, appointment or search keeps of a person. */
+export interface PersonRef {
+  id: string;
+  name: string;
 }
 
 export interface ResultFilters {

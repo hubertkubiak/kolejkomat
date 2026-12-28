@@ -151,6 +151,15 @@ describe('WatchCheckerService', () => {
     expect(repo.searches()[0].history?.map((p) => p.days)).toEqual([30]);
   });
 
+  it('names the person in notifications for someone else', async () => {
+    current = [result('a', 45)];
+    const w = await repo.addSearch({ ...query, forWhom: { id: 'p1', name: 'Mama' } }, null);
+    await checker.checkSearch(w);
+    current = [result('a', 18)];
+    await checker.checkSearch(repo.searches()[0]);
+    expect(sent[0].title).toBe('Mama · Kardiolog: krótszy termin');
+  });
+
   it('notifies for a watched place when its forecast drops', async () => {
     const item = { ...mapQueue(SAMPLE_QUEUE), wait: parsePcus('40 dni') };
     await repo.togglePlace(item);

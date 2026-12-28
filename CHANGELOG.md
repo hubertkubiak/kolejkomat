@@ -8,6 +8,7 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ### Poprawione
 
+- Przełączniki „Pilne” i „Dla dziecka” mają nazwy dla czytnika ekranu.
 - Enter wciśnięty zaraz po wpisaniu, np. „dermatolog”, otwiera pierwszą podpowiedź. Wcześniej mógł otworzyć
   wyszukiwanie placówki, bo podpowiedzi liczyły się dopiero po 0,3 s.
 - Powiadomienie wysłane z otwartej aplikacji (krótszy termin przy sprawdzaniu po uruchomieniu) i ustawianie
@@ -25,6 +26,10 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ### Dodane
 
+- **Tryb opiekuna („Szukam też dla bliskich”).** W Ustawieniach dodajesz bliskie osoby, np. „Mama”, z ich
+  miejscowością. Na ekranie wyszukiwania wybierasz „Dla kogo”: wyszukiwanie dla Mamy liczy odległości od jej
+  miejscowości, obserwowane i zapisane wizyty są podpisane, a powiadomienia brzmią np. „Mama · Neurolog:
+  krótszy termin”. Wszystko zostaje w telefonie.
 - **Historia i trend kolejki.** Aplikacja zapamiętuje wyniki codziennych sprawdzeń obserwowanych wyszukiwań
   i placówek (do 90 dni) i pokazuje trend: „Od 3 tygodni krócej o 28 dni”, mały wykres oraz rozwijaną
   tabelę „Historia sprawdzeń”. NFZ podaje tylko stan na dziś.

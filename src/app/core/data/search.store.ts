@@ -2,6 +2,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { HttpError, OfflineError } from '../api/request-queue';
 import { ChildAge, QueueResult, RadiusOption, ResultFilters, SearchQuery, SortMode, UserLocation } from '../domain/models';
 import { KvStore } from '../platform/kv-store';
+import { activePerson, personRef } from './people';
 import { RecentSearchesRepository } from './recent-searches.repository';
 import { filterResults, sortResults } from './results';
 import { SearchProgress, SearchService } from './search.service';
@@ -30,8 +31,11 @@ export class SearchStore {
   readonly child = signal<ChildAge | null>(null);
   readonly locationOverride = signal<UserLocation | null>(null);
   readonly radiusOverride = signal<RadiusOption | null>(null);
-  readonly location = computed(() => this.locationOverride() ?? this.settings.location());
-  readonly radius = computed(() => this.radiusOverride() ?? this.settings.radius());
+  /** caregiver mode: whom the search is for (null = the user) */
+  readonly person = computed(() => activePerson(this.settings.settings()));
+  // a person without a town of their own searches around the user's
+  readonly location = computed(() => this.locationOverride() ?? this.person()?.location ?? this.settings.location());
+  readonly radius = computed(() => this.radiusOverride() ?? (this.person()?.location ? this.person()!.radius : this.settings.radius()));
 
   // current results
   readonly query = signal<SearchQuery | null>(null);
@@ -60,7 +64,14 @@ export class SearchStore {
   private runId = 0;
 
   buildQuery(target: SearchQuery['target']): SearchQuery {
-    return { target, location: this.location(), radius: this.radius(), urgent: this.urgent(), child: this.child() };
+    return {
+      target,
+      location: this.location(),
+      radius: this.radius(),
+      urgent: this.urgent(),
+      child: this.child(),
+      forWhom: personRef(this.person()),
+    };
   }
 
   async run(query: SearchQuery, opts: { force?: boolean } = {}): Promise<void> {

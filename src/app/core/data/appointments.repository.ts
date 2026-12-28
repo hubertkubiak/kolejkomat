@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { QueueItem } from '../domain/models';
+import { PersonRef, QueueItem } from '../domain/models';
 import { KvStore } from '../platform/kv-store';
 import { ListStore } from './list-store';
 
@@ -14,6 +14,8 @@ export interface Appointment {
   item: QueueItem;
   notificationId: number;
   createdAt: number;
+  /** Caregiver mode: whose visit it is; absent = the user's. */
+  forWhom?: PersonRef | null;
 }
 
 @Injectable({ providedIn: 'root' })

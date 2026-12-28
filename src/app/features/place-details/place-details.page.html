@@ -70,7 +70,7 @@
         <section class="appt k-card" aria-labelledby="appt-h">
           <ion-icon name="calendar-outline" aria-hidden="true" color="primary" />
           <div class="appt-body">
-            <h2 id="appt-h">Twoja wizyta: {{ formatDay(a.date) }}{{ a.time ? ', godz. ' + a.time : '' }}</h2>
+            <h2 id="appt-h">{{ a.forWhom ? 'Wizyta – ' + a.forWhom.name : 'Twoja wizyta' }}: {{ formatDay(a.date) }}{{ a.time ? ', godz. ' + a.time : '' }}</h2>
             <p class="muted">
               @if (appointmentInDays()! > 0) {
                 za {{ appointmentInDays() }} {{ appointmentInDays() === 1 ? 'dzień' : 'dni' }}

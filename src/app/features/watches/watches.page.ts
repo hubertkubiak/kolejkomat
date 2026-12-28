@@ -117,7 +117,7 @@ export class WatchesPage {
   }
 
   searchMeta(w: WatchedSearch): string {
-    const parts = [this.checker.describe(w)];
+    const parts = [w.query.forWhom ? `dla: ${w.query.forWhom.name}` : null, this.checker.describe(w)].filter((x): x is string => !!x);
     if (w.query.urgent) parts.push('pilne');
     if (w.query.child) parts.push(`dziecko ${CHILD_AGE_LABELS[w.query.child]}`);
     return parts.join(' · ');

@@ -1,4 +1,5 @@
 import { Injectable, inject } from '@angular/core';
+import { forWhomLabel } from '../data/people';
 import { HistoryPoint } from '../data/history';
 import { BackgroundRunner } from '@capacitor/background-runner';
 import { Capacitor } from '@capacitor/core';
@@ -77,7 +78,7 @@ export class BackgroundSyncService {
         const c = w.query.location?.coords;
         return {
           id: w.id,
-          label: w.query.target.label,
+          label: forWhomLabel(w.query.target.label, w.query.forWhom),
           where: w.query.location ? `w okolicy: ${w.query.location.name}` : 'w Polsce',
           paths: paths.slice(0, 8),
           benefits: effectiveBenefits(w.query),
@@ -90,7 +91,7 @@ export class BackgroundSyncService {
       }),
       places: this.repo.places().map((p) => ({
         id: p.id,
-        label: p.item.providerLabel,
+        label: forWhomLabel(p.item.providerLabel, p.forWhom),
         benefit: p.item.benefitLabel,
         lastDays: p.lastDays,
         refDays: p.refDays !== undefined ? p.refDays : p.lastDays,

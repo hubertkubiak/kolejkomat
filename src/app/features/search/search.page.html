@@ -66,16 +66,37 @@
         }
       </ion-list>
     } @else {
+      @if (people().length) {
+        <div class="chips for-whom" role="radiogroup" aria-label="Dla kogo szukasz" data-cy="for-whom">
+          <span class="for-label" aria-hidden="true">Dla kogo:</span>
+          <ion-chip role="radio" aria-label="Dla mnie" [attr.aria-checked]="!store.person()" [class.chip-active]="!store.person()" (click)="setPerson(null)">
+            <ion-icon name="person-outline" aria-hidden="true" />
+            <ion-label>Ja</ion-label>
+          </ion-chip>
+          @for (p of people(); track p.id) {
+            <ion-chip
+              role="radio"
+              [attr.aria-label]="'Dla: ' + p.name"
+              [attr.aria-checked]="store.person()?.id === p.id"
+              [class.chip-active]="store.person()?.id === p.id"
+              (click)="setPerson(p.id)"
+            >
+              <ion-icon name="people-outline" aria-hidden="true" />
+              <ion-label>{{ p.name }}</ion-label>
+            </ion-chip>
+          }
+        </div>
+      }
       <div class="chips" role="group" aria-label="Opcje wyszukiwania">
         <ion-chip (click)="pickLocation()" class="chip-active" data-cy="location-chip">
           <ion-icon name="location-outline" aria-hidden="true" />
           <ion-label>{{ locationLabel() }}</ion-label>
         </ion-chip>
-        <ion-chip [class.chip-active]="store.urgent()" (click)="toggleUrgent()" role="switch" [attr.aria-checked]="store.urgent()">
+        <ion-chip [class.chip-active]="store.urgent()" (click)="toggleUrgent()" role="switch" aria-label="Pilne" [attr.aria-checked]="store.urgent()">
           <ion-icon name="flash-outline" aria-hidden="true" />
           <ion-label>Pilne</ion-label>
         </ion-chip>
-        <ion-chip [class.chip-active]="!!store.child()" (click)="toggleChild()" role="switch" [attr.aria-checked]="!!store.child()">
+        <ion-chip [class.chip-active]="!!store.child()" (click)="toggleChild()" role="switch" [attr.aria-label]="childLabel()" [attr.aria-checked]="!!store.child()">
           <ion-icon name="happy-outline" aria-hidden="true" />
           <ion-label>{{ childLabel() }}</ion-label>
         </ion-chip>
