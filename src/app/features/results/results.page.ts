@@ -23,7 +23,8 @@ import {
   ToastController,
 } from '@ionic/angular';
 import { BenefitsRepository } from '../../core/data/benefits.repository';
-import { radiusLabel } from '../../core/data/results';
+import { CerRepository, cerEntryForBenefits, cerOnlyEntryForTerm } from '../../core/data/cer';
+import { effectiveBenefits, radiusLabel } from '../../core/data/results';
 import { SearchStore } from '../../core/data/search.store';
 import { WatchesRepository, WatchLimitError } from '../../core/data/watches.repository';
 import { QueueResult, ResultFilters, SortMode, CHILD_AGE_LABELS } from '../../core/domain/models';
@@ -33,6 +34,7 @@ import { NotificationsService } from '../../core/notifications/notifications.ser
 import { ActionsService } from '../../core/platform/actions.service';
 import { CoachService } from '../../core/platform/coach.service';
 import { formatDate, plural } from '../../core/util/format';
+import { CerNoticeComponent } from '../../shared/cer-notice.component';
 import { EmptyStateComponent } from '../../shared/empty-state.component';
 import { PlaceCardComponent } from '../../shared/place-card.component';
 import { SkeletonCardComponent } from '../../shared/skeleton-card.component';
@@ -61,6 +63,7 @@ import { FiltersSheetComponent } from './filters-sheet.component';
     IonRefresherContent,
     IonModal,
     PlaceCardComponent,
+    CerNoticeComponent,
     SkeletonCardComponent,
     EmptyStateComponent,
     ResultsMapComponent,
@@ -77,6 +80,7 @@ export class ResultsPage {
   private readonly notifications = inject(NotificationsService);
   private readonly actions = inject(ActionsService);
   private readonly benefits = inject(BenefitsRepository);
+  private readonly cer = inject(CerRepository);
   readonly store = inject(SearchStore);
   private readonly coach = inject(CoachService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -88,6 +92,14 @@ export class ResultsPage {
   readonly query = this.store.query;
   readonly hasCenter = computed(() => !!this.query()?.location?.coords);
   readonly results = this.store.results;
+  /** e-Rejestracja card: the searched service is (partly) booked through CeR */
+  readonly cerEntry = computed(() => {
+    const q = this.query();
+    if (!q) return null;
+    const entries = this.cer.data().entries;
+    return cerEntryForBenefits(effectiveBenefits(q), entries) ?? cerOnlyEntryForTerm(q.target.label, entries);
+  });
+  readonly cerPlaces = computed(() => this.results().filter((r) => r.inCer).length);
   readonly mapResults = computed(() => this.results().filter((r) => r.coords));
   readonly withoutCoords = computed(() => this.results().length - this.mapResults().length);
 
@@ -131,6 +143,7 @@ export class ResultsPage {
   });
 
   constructor() {
+    void this.cer.load();
     if (!this.store.query()) void this.router.navigate(['/tabs/search'], { replaceUrl: true });
   }
 

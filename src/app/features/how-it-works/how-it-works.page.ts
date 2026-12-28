@@ -1,11 +1,12 @@
 import { Component, computed, inject } from '@angular/core';
-import { IonBackButton, IonButtons, IonContent, IonHeader, IonIcon, IonTitle, IonToolbar } from '@ionic/angular';
+import { Router } from '@angular/router';
+import { IonBackButton, IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonTitle, IonToolbar } from '@ionic/angular';
 import { BenefitsRepository } from '../../core/data/benefits.repository';
 import { sentenceCase } from '../../core/util/format';
 
 @Component({
   selector: 'k-how-it-works',
-  imports: [IonHeader, IonToolbar, IonTitle, IonButtons, IonBackButton, IonContent, IonIcon],
+  imports: [IonHeader, IonToolbar, IonTitle, IonButtons, IonBackButton, IonContent, IonIcon, IonButton],
   template: `
     <ion-header>
       <ion-toolbar>
@@ -78,6 +79,15 @@ import { sentenceCase } from '../../core/util/format';
         </section>
 
         <section class="k-card block">
+          <h2><ion-icon name="phone-portrait-outline" aria-hidden="true" /> e-Rejestracja</h2>
+          <p>
+            Do kardiologa, na mammografię i cytologię, a coraz częściej także do innych specjalistów, zapiszesz się sam przez
+            <strong>Centralną e-Rejestrację</strong>: w aplikacji mojeIKP albo na pacjent.gov.pl.
+          </p>
+          <ion-button fill="outline" size="small" (click)="openCer()" data-cy="how-cer">Jak się zapisać przez e-Rejestrację</ion-button>
+        </section>
+
+        <section class="k-card block">
           <h2><ion-icon name="search-outline" aria-hidden="true" /> Jak szukamy?</h2>
           <p>
             Rozumiemy potoczne nazwy („lekarz od oczu”, „rezonans kolana”, „kardiologa”) i zamieniamy je na urzędowe nazwy świadczeń NFZ –
@@ -102,6 +112,11 @@ import { sentenceCase } from '../../core/util/format';
 })
 export class HowItWorksPage {
   private readonly benefits = inject(BenefitsRepository);
+  private readonly router = inject(Router);
+
+  openCer(): void {
+    void this.router.navigate(['/cer']);
+  }
   readonly noReferral = this.benefits.noReferral;
   readonly defaultSource = 'https://pacjent.gov.pl/kto-i-kiedy-nie-potrzebuje-skierowania';
   /** "28.12.2026" or null when the list has no check date */

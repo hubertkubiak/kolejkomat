@@ -163,6 +163,10 @@ export class PlaceDetailsPage implements OnInit {
     return d !== null && d !== undefined ? formatDistance(d) : '';
   });
 
+  openCerGuide(): void {
+    void this.router.navigate(['/cer']);
+  }
+
   ionViewDidEnter(): void {
     this.coach.offerWhenReady('details-appointment', this.host.nativeElement, '[data-cy=have-appointment]');
   }
