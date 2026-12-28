@@ -209,3 +209,11 @@ export function formatAddress(address: string | null | undefined, locality: stri
   const l = prettifyName(locality ?? '');
   return [a, l].filter(Boolean).join(', ');
 }
+
+/**
+ * "2026-12-29" in the phone's time zone. `toISOString()` gives the UTC date, which in
+ * Poland is still yesterday between midnight and 1:00 (2:00 in summer).
+ */
+export function localIsoDate(d: Date = new Date()): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}

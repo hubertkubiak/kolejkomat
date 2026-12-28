@@ -34,7 +34,7 @@ import { BackgroundSyncService } from '../../core/notifications/background-sync.
 import { NotificationsService } from '../../core/notifications/notifications.service';
 import { ActionsService } from '../../core/platform/actions.service';
 import { CoachService } from '../../core/platform/coach.service';
-import { formatDate, plural } from '../../core/util/format';
+import { formatDate, localIsoDate, plural } from '../../core/util/format';
 import { CerNoticeComponent } from '../../shared/cer-notice.component';
 import { EmptyStateComponent } from '../../shared/empty-state.component';
 import { PlaceCardComponent } from '../../shared/place-card.component';
@@ -141,7 +141,7 @@ export class ResultsPage {
     const t = this.store.fetchedAt();
     if (!t) return '';
     const d = new Date(t);
-    return `${formatDate(d.toISOString().slice(0, 10))}, ${d.toTimeString().slice(0, 5)}`;
+    return `${formatDate(localIsoDate(d))}, ${d.toTimeString().slice(0, 5)}`;
   });
   readonly isWatched = computed(() => {
     const q = this.query();

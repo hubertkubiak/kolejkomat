@@ -1,4 +1,4 @@
-import { formatAddress, formatDate, formatDistance, formatPhone, monthLocative, plural, prettifyName, sentenceCase, telHref, websiteHref } from './format';
+import { localIsoDate, formatAddress, formatDate, formatDistance, formatPhone, monthLocative, plural, prettifyName, sentenceCase, telHref, websiteHref } from './format';
 
 describe('prettifyName', () => {
   it('shortens legal forms and converts shouting case', () => {
@@ -80,5 +80,12 @@ describe('misc formatting', () => {
     expect(plural(12, 'osoba', 'osoby', 'osób')).toBe('osób');
     expect(plural(22, 'osoba', 'osoby', 'osób')).toBe('osoby');
     expect(plural(230, 'osoba', 'osoby', 'osób')).toBe('osób');
+  });
+});
+
+describe('local date', () => {
+  it('uses the phone time zone, not UTC', () => {
+    const justAfterMidnight = new Date(2026, 11, 29, 0, 30); // local time
+    expect(localIsoDate(justAfterMidnight)).toBe('2026-12-29');
   });
 });

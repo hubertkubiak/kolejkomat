@@ -12,6 +12,9 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ### Poprawione
 
+- „Mam termin” po północy podpowiadał wczorajszą datę i nie pozwalał wybrać dzisiejszej, a dopisek „dane
+  z pamięci (pobrane …)” pokazywał wczorajszą datę. Aplikacja liczyła „dziś” według czasu UTC, który
+  w Polsce między północą a 1:00 (latem 2:00) jest jeszcze poprzednim dniem.
 - W oknie „Okolica” można zmienić sam promień, bez ponownego wpisywania miejscowości: przycisk
   „Gotowe: Warszawa · 100 km”.
 - Przycisk okolicy na ekranie wyszukiwania („Warszawa · 25 km”) czytnik ekranu odczytuje jako przycisk
