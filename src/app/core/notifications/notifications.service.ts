@@ -82,6 +82,10 @@ export class NotificationsService {
             smallIcon: 'ic_stat_kolejkomat',
             extra: { route: p.route },
             schedule: p.at ? { at: p.at, allowWhileIdle: true } : undefined,
+            // Neither "now" nor a reminder a day ahead needs a to-the-minute alarm. With the
+            // default (true) the plugin opens the system "Alarms & reminders" screen on Android 13+,
+            // because the app does not hold SCHEDULE_EXACT_ALARM there (see AndroidManifest.xml).
+            isExactNotification: false,
           },
         ],
       });
