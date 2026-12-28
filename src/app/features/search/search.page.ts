@@ -92,6 +92,9 @@ export class SearchPage {
   }
 
   submit(): void {
+    // Enter can come before the searchbar's 300 ms debounce: match what is typed now
+    const typed = this.host.nativeElement.querySelector<HTMLInputElement>('ion-searchbar.big-search input')?.value;
+    if (typed !== undefined && typed !== this.term()) this.onInput(typed);
     const first = this.suggestions()[0];
     if (first) void this.choose(first.target);
     else if (this.term().trim().length >= 3) this.openFacility(this.term());

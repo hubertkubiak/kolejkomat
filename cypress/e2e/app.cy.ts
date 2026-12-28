@@ -26,6 +26,13 @@ describe('Kolejkomat', () => {
       .should('contain', 'Rezonans magnetyczny (MRI)');
   });
 
+  it('Enter right after typing opens the first suggestion, not the facility search', () => {
+    cy.visitApp('/tabs/search');
+    cy.get('[data-cy=search-input] input').type('dermatolog{enter}', { delay: 0 }); // not okulista: later tests wait to fetch it
+    cy.url().should('include', '/results');
+    cy.contains('Dermatolog');
+  });
+
   it('finds an inflected form: "kardiologa" (acceptance)', () => {
     cy.visitApp('/tabs/search');
     cy.get('[data-cy=search-input] input').type('kardiologa');
@@ -97,7 +104,9 @@ describe('Kolejkomat', () => {
   it('sends "kardiolog" to e-Rejestracja and explains how to book', () => {
     cy.visitApp('/tabs/search');
     cy.get('[data-cy=search-input] input').type('kardiolog');
-    cy.get('[data-cy=cer-notice]').should('contain', 'Zapisy tylko przez e-Rejestrację').and('contain', 'mojeIKP');
+    cy.get('[data-cy=cer-notice]')
+      .should('contain', 'Zapisy tylko przez e-Rejestrację')
+      .and('contain', 'mojeIKP');
     cy.get('[data-cy=cer-guide-link]').click();
     cy.url().should('include', '/cer');
     cy.contains('Jak się zapisać');
