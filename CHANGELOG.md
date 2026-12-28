@@ -6,6 +6,10 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ## [Nieopublikowane]
 
+### Zmienione
+
+- Logo aplikacji w lewym górnym rogu ekranu wyszukiwania, obok nazwy.
+
 ## [1.4.0] – 2026-12-28
 
 ### Dodane
