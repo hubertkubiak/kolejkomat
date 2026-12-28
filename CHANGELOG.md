@@ -23,6 +23,11 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ### Dodane
 
+- **Przewodnik po e-Rejestracji.** NFZ przenosi zapisy do Centralnej e-Rejestracji: poradni kardiologicznej,
+  mammografii i cytologii nie ma już w „Terminach leczenia”, a od 1.08.2026 dochodzą m.in. endokrynolog,
+  nefrolog, immunolog i hepatolog. Po wpisaniu „kardiolog” czy „mammografia” aplikacja mówi, że zapiszesz się
+  w mojeIKP albo na pacjent.gov.pl. W wynikach tych poradni jest karta e-Rejestracji, placówki zapisujące
+  przez e-Rejestrację mają znaczek, a nowy ekran „e-Rejestracja” wyjaśnia zapis krok po kroku.
 - **Podpowiedzi przy pierwszym użyciu.** Krótkie dymki przy najważniejszych przyciskach, po jednym naraz:
   jak wpisać, czego szukasz, dzwonek do powiadomień, „Zadzwoń” (aplikacja nie umawia wizyt) i „Mam termin”.
   Każdy pojawia się tylko raz. W Ustawieniach („Podpowiedzi na ekranie”) można je wyłączyć albo pokazać od nowa.
