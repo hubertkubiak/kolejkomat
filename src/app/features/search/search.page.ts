@@ -18,6 +18,7 @@ import {
 } from '@ionic/angular';
 import { BenefitsRepository } from '../../core/data/benefits.repository';
 import { CerRepository, cerOnlyEntryForTerm } from '../../core/data/cer';
+import { forWhomLabel } from '../../core/data/people';
 import { CoachService } from '../../core/platform/coach.service';
 import { RecentSearchesRepository, RecentSearch } from '../../core/data/recent-searches.repository';
 import { radiusLabel } from '../../core/data/results';
@@ -50,6 +51,8 @@ export class SearchPage {
   readonly term = signal('');
   readonly suggestions = signal<Suggestion[]>([]);
   readonly showUrgentInfo = signal(false);
+  /** caregiver mode: the people to search for, besides the user */
+  readonly people = computed(() => (this.settings.settings().caregiver ? this.settings.settings().people : []));
   readonly recent = this.recentRepo.recent;
 
   /** Tests NFZ does not publish in "Terminy leczenia" (checked against API v1.4 dictionary). */
@@ -119,6 +122,9 @@ export class SearchPage {
 
   openRecent(r: RecentSearch): void {
     // keep the current location/radius, but restore what and for whom
+    const s = this.settings.settings();
+    const person = r.query.forWhom && s.caregiver ? s.people.find((p) => p.id === r.query.forWhom!.id) : undefined;
+    if ((person?.id ?? null) !== s.activePersonId) void this.setPerson(person?.id ?? null);
     this.store.urgent.set(r.query.urgent);
     this.store.child.set(r.query.child);
     void this.choose(r.query.target);
@@ -160,13 +166,20 @@ export class SearchPage {
   async pickLocation(): Promise<void> {
     const m = await this.modal.create({
       component: LocationPickerComponent,
-      componentProps: { initialRadius: this.store.radius() },
+      componentProps: { initialRadius: this.store.radius(), heading: this.store.person() ? `Okolica: ${this.store.person()!.name}` : 'Twoja okolica' },
     });
     await m.present();
     const { data, role } = await m.onWillDismiss<LocationPickerResult>();
     if (role !== 'confirm' || !data) return;
     this.store.locationOverride.set(null);
     this.store.radiusOverride.set(null);
+    const person = this.store.person();
+    if (person) {
+      // searching for someone else: this is where they live
+      const people = this.settings.settings().people.map((p) => (p.id === person.id ? { ...p, location: data.location, radius: data.radius } : p));
+      await this.settings.update({ people });
+      return;
+    }
     await this.settings.update({ location: data.location, radius: data.radius });
   }
 
@@ -184,6 +197,14 @@ export class SearchPage {
 
   recentLabel(r: RecentSearch): string {
     const extra = [r.query.child ? 'dla dziecka' : null, r.query.urgent ? 'pilne' : null].filter(Boolean).join(', ');
-    return extra ? `${r.query.target.label} (${extra})` : r.query.target.label;
+    const label = forWhomLabel(r.query.target.label, r.query.forWhom);
+    return extra ? `${label} (${extra})` : label;
+  }
+
+  /** Caregiver mode: search for the user (null) or a close person. */
+  async setPerson(id: string | null): Promise<void> {
+    this.store.locationOverride.set(null);
+    this.store.radiusOverride.set(null);
+    await this.settings.update({ activePersonId: id });
   }
 }

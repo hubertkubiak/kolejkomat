@@ -175,6 +175,23 @@ describe('Kolejkomat', () => {
     cy.get('k-place-card').should('have.length', 3);
   });
 
+  it('caregiver mode: searches and watches for a close person', () => {
+    cy.visitApp('/settings');
+    cy.get('[data-cy=caregiver-toggle]').click();
+    cy.get('[data-cy=add-person]').click();
+    cy.get('ion-alert input').type('mama');
+    cy.contains('ion-alert button', 'Zapisz').click();
+    cy.get('[data-cy=location-close]').click(); // keep the user's area
+    cy.get('[data-cy=person-item]').should('contain', 'Mama');
+    cy.visit('/tabs/search');
+    cy.get('[data-cy=for-whom]').contains('ion-chip', 'Mama').click();
+    cy.get('[data-cy=tile-neurolog]').click();
+    cy.get('[data-cy=results-subtitle]').should('contain', 'dla: Mama');
+    cy.get('[data-cy=watch-search-header]').click();
+    cy.visit('/tabs/watches');
+    cy.get('[data-cy=watch-item]').should('contain', 'Neurolog').and('contain', 'dla: Mama');
+  });
+
   // last: it caches the Okulista results the tests above wait to fetch
   it('shows first-use tips one at a time and not again after "Rozumiem"', () => {
     cy.visitApp('/tabs/search', { tips: true });

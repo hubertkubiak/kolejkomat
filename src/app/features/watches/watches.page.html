@@ -78,7 +78,7 @@
             <k-wait-badge [wait]="waitOf(p.lastDays)" />
             <div class="body">
               <h3>{{ placeName(p) }}</h3>
-              <p class="muted">{{ p.item.benefitLabel }} · {{ p.item.addressLabel }}</p>
+              <p class="muted">{{ p.forWhom ? 'dla: ' + p.forWhom.name + ' · ' : '' }}{{ p.item.benefitLabel }} · {{ p.item.addressLabel }}</p>
               <p class="change">
                 @if (delta(p.previousDays, p.lastDays); as d) {
                   <span [class]="d < 0 ? 'down' : 'up'">

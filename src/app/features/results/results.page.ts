@@ -117,7 +117,8 @@ export class ResultsPage {
     const n = this.results().length;
     const where = !q.location || q.radius === 'country' ? 'cała Polska' : `${q.location.name} · ${radiusLabel(q.radius)}`;
     const extras = [q.urgent ? 'pilne' : null, q.child ? `dziecko ${CHILD_AGE_LABELS[q.child]}` : null].filter(Boolean);
-    return [`${n} ${plural(n, 'miejsce', 'miejsca', 'miejsc')}`, where, ...extras].join(' · ');
+    const forWhom = q.forWhom ? [`dla: ${q.forWhom.name}`] : [];
+    return [...forWhom, `${n} ${plural(n, 'miejsce', 'miejsca', 'miejsc')}`, where, ...extras].join(' · ');
   });
   readonly officialNames = computed(() => {
     const q = this.query();

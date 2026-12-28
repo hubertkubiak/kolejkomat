@@ -19,6 +19,36 @@
     </ion-list>
 
     <ion-list>
+      <ion-list-header>Bliscy</ion-list-header>
+      <ion-item>
+        <ion-icon slot="start" name="people-outline" aria-hidden="true" />
+        <ion-toggle [checked]="s().caregiver" (ionChange)="setCaregiver($any($event).detail.checked)" justify="space-between" data-cy="caregiver-toggle">
+          <ion-label class="ion-text-wrap">
+            Szukam też dla bliskich
+            <p>Wyszukuj, obserwuj i zapisuj wizyty np. dla mamy czy taty – każde z własną miejscowością.</p>
+          </ion-label>
+        </ion-toggle>
+      </ion-item>
+      @if (s().caregiver) {
+        @for (p of s().people; track p.id) {
+          <ion-item button (click)="editPerson(p)" data-cy="person-item">
+            <ion-icon slot="start" name="person-outline" aria-hidden="true" />
+            <ion-label class="ion-text-wrap">
+              <h3>{{ p.name }}</h3>
+              <p>{{ personLocation(p) }}</p>
+            </ion-label>
+          </ion-item>
+        }
+        @if (s().people.length < maxPeople) {
+          <ion-item button (click)="addPerson()" data-cy="add-person">
+            <ion-icon slot="start" name="add-outline" aria-hidden="true" />
+            <ion-label>Dodaj bliską osobę</ion-label>
+          </ion-item>
+        }
+      }
+    </ion-list>
+
+    <ion-list>
       <ion-list-header>Powiadomienia</ion-list-header>
       <ion-item>
         <ion-icon slot="start" name="notifications-outline" aria-hidden="true" />
