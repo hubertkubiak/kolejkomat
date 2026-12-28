@@ -22,6 +22,7 @@ import { RadiusOption, UserLocation } from '../core/domain/models';
 import { provinceAt } from '../core/geo/geo';
 import { GeocodingService } from '../core/geo/geocoding.service';
 import { ProvincesService } from '../core/geo/provinces.service';
+import { radiusLabel } from '../core/data/results';
 import { prettifyName } from '../core/util/format';
 
 export interface LocationPickerResult {
@@ -86,6 +87,13 @@ const RADII: { value: RadiusOption; label: string }[] = [
             </ion-segment-button>
           }
         </ion-segment>
+        @if (initialLocation) {
+          <ion-button expand="block" (click)="keepTown()" data-cy="location-keep">
+            <ion-icon slot="start" name="checkmark-outline" aria-hidden="true" />
+            Gotowe: {{ initialLocation.name }} · {{ radiusText() }}
+          </ion-button>
+          <p class="hint">Albo wybierz poniżej inną miejscowość.</p>
+        }
       }
 
       <p class="section-title">Miejscowość</p>
@@ -144,6 +152,8 @@ export class LocationPickerComponent implements OnDestroy {
   /** Set through ModalController componentProps, e.g. "Okolica: Mama". */
   heading = 'Twoja okolica';
   showRadius = true;
+  /** Set through componentProps: the town chosen so far, so the radius can change on its own. */
+  initialLocation: UserLocation | null = null;
 
   readonly radii = RADII;
   readonly radius = signal<RadiusOption | null>(null);
@@ -155,6 +165,14 @@ export class LocationPickerComponent implements OnDestroy {
   private searchSeq = 0;
 
   radiusKey = () => this.key(this.radius() ?? this.initialRadius);
+  radiusText = () => radiusLabel(this.currentRadius());
+
+  /** Keep the town, change only the radius. */
+  keepTown(): void {
+    if (!this.initialLocation) return;
+    const radius = !this.initialLocation.coords && typeof this.currentRadius() === 'number' ? 'province' : this.currentRadius();
+    void this.modalCtrl.dismiss({ location: this.initialLocation, radius } satisfies LocationPickerResult, 'confirm');
+  }
   key = (r: RadiusOption) => String(r);
 
   setRadius(v: string): void {

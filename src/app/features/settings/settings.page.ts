@@ -162,7 +162,7 @@ export class SettingsPage implements OnInit {
   }
 
   private async pickPersonLocation(p: Person): Promise<void> {
-    const m = await this.modal.create({ component: LocationPickerComponent, componentProps: { initialRadius: p.radius, heading: `Okolica: ${p.name}` } });
+    const m = await this.modal.create({ component: LocationPickerComponent, componentProps: { initialRadius: p.radius, initialLocation: p.location, heading: `Okolica: ${p.name}` } });
     await m.present();
     const { data, role } = await m.onWillDismiss<LocationPickerResult>();
     if (role === 'confirm' && data) await this.updatePerson(p.id, { location: data.location, radius: data.radius });
@@ -205,7 +205,7 @@ export class SettingsPage implements OnInit {
   }
 
   async pickLocation(): Promise<void> {
-    const m = await this.modal.create({ component: LocationPickerComponent, componentProps: { initialRadius: this.s().radius } });
+    const m = await this.modal.create({ component: LocationPickerComponent, componentProps: { initialRadius: this.s().radius, initialLocation: this.s().location } });
     await m.present();
     const { data, role } = await m.onWillDismiss<LocationPickerResult>();
     if (role === 'confirm' && data) await this.settingsService.update({ location: data.location, radius: data.radius });

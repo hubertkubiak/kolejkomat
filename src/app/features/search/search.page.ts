@@ -193,7 +193,11 @@ export class SearchPage {
   async pickLocation(): Promise<void> {
     const m = await this.modal.create({
       component: LocationPickerComponent,
-      componentProps: { initialRadius: this.store.radius(), heading: this.store.person() ? `Okolica: ${this.store.person()!.name}` : 'Twoja okolica' },
+      componentProps: {
+        initialRadius: this.store.radius(),
+        initialLocation: this.store.location(),
+        heading: this.store.person() ? `Okolica: ${this.store.person()!.name}` : 'Twoja okolica',
+      },
     });
     await m.present();
     const { data, role } = await m.onWillDismiss<LocationPickerResult>();

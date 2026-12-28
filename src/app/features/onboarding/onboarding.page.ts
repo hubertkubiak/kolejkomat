@@ -116,7 +116,7 @@ export class OnboardingPage {
   readonly chosen = signal<string | null>(null);
 
   async pickLocation(): Promise<void> {
-    const m = await this.modal.create({ component: LocationPickerComponent, componentProps: { initialRadius: this.settings.radius() } });
+    const m = await this.modal.create({ component: LocationPickerComponent, componentProps: { initialRadius: this.settings.radius(), initialLocation: this.settings.location() } });
     await m.present();
     const { data, role } = await m.onWillDismiss<LocationPickerResult>();
     if (role !== 'confirm' || !data) return;

@@ -12,6 +12,8 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ### Poprawione
 
+- W oknie „Okolica” można zmienić sam promień, bez ponownego wpisywania miejscowości: przycisk
+  „Gotowe: Warszawa · 100 km”.
 - Przycisk okolicy na ekranie wyszukiwania („Warszawa · 25 km”) czytnik ekranu odczytuje jako przycisk
   „Okolica: Warszawa · 25 km. Zmień”. Można go też otworzyć z klawiatury.
 - „Czy warto dojechać?” pokazuje się tylko wtedy, gdy wyraźnie szybciej jest **w innym mieście**. Placówka
