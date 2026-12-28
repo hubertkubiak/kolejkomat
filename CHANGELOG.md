@@ -8,6 +8,8 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ### Poprawione
 
+- Enter wciśnięty zaraz po wpisaniu, np. „dermatolog”, otwiera pierwszą podpowiedź. Wcześniej mógł otworzyć
+  wyszukiwanie placówki, bo podpowiedzi liczyły się dopiero po 0,3 s.
 - Powiadomienie wysłane z otwartej aplikacji (krótszy termin przy sprawdzaniu po uruchomieniu) i ustawianie
   przypomnienia o wizycie nie otwierają już systemowego ekranu „Alarmy i przypomnienia”. Na Androidzie 13
   i nowszym wtyczka powiadomień żądała tam uprawnienia do dokładnych alarmów, którego aplikacja nie potrzebuje.
