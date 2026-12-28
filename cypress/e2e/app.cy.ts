@@ -39,7 +39,7 @@ describe('Kolejkomat', () => {
     cy.wait('@queues');
     cy.get('k-place-card').should('have.length', 3); // Kraków is outside 25 km
     cy.get('k-place-card').eq(0).should('contain', 'Centrum Medyczne Zdrowie').and('contain', '11');
-    cy.get('k-place-card').eq(1).should('contain', 'sp. z o.o.');
+    cy.get('k-place-card').eq(1).should('contain', 'sp. z o.o.').and('contain', 'e-Rejestracja');
     cy.get('k-place-card')
       .eq(2)
       .should('contain', 'brak danych')
@@ -86,6 +86,17 @@ describe('Kolejkomat', () => {
     cy.wait('@queues');
     cy.contains('Nie znaleziono placówki');
     cy.contains('z polskimi literami');
+  });
+
+  it('sends "kardiolog" to e-Rejestracja and explains how to book', () => {
+    cy.visitApp('/tabs/search');
+    cy.get('[data-cy=search-input] input').type('kardiolog');
+    cy.get('[data-cy=cer-notice]').should('contain', 'Zapisy tylko przez e-Rejestrację').and('contain', 'mojeIKP');
+    cy.get('[data-cy=cer-guide-link]').click();
+    cy.url().should('include', '/cer');
+    cy.contains('Jak się zapisać');
+    cy.contains('e-skierowania');
+    cy.contains('Endokrynolog');
   });
 
   it('opens place details with stats in plain language', () => {

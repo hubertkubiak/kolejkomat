@@ -44,6 +44,11 @@ function queue(id: string, benefit: string, pcus: string, lat: number | null, ln
   };
 }
 
+/** Marks a queue as booked through Centralna e-Rejestracja. */
+function inCer<T extends { attributes: object }>(q: T): T {
+  return { ...q, attributes: { ...q.attributes, 'queue-in-cer': 'Y' } };
+}
+
 declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace Cypress {
@@ -88,7 +93,7 @@ Cypress.Commands.add('stubNfz', () => {
       meta: { count: 4, page: 1, limit: 25 },
       links: { next: null },
       data: [
-        queue('q-slow', benefit, '3 miesiące', 52.25, 21.03, 'SZPITAL BRÓDNOWSKI SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ'),
+        inCer(queue('q-slow', benefit, '3 miesiące', 52.25, 21.03, 'SZPITAL BRÓDNOWSKI SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ')),
         queue('q-fast', benefit, '11 dni', 52.2, 21.0, 'CENTRUM MEDYCZNE ZDROWIE'),
         queue('q-unknown', benefit, 'brak danych', 52.21, 21.02, 'PRZYCHODNIA NIEZNANA', 75),
         queue('q-far', benefit, '2 dni', 50.06, 19.94, 'KLINIKA W KRAKOWIE'),

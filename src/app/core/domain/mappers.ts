@@ -94,6 +94,7 @@ export function mapQueue(dto: Pick<QueueDto, 'id'> & { attributes: Partial<Queue
     children: { accepts: yesNo(a['benefits-for-children']), ageRanges: parseAgeRanges(a['age-range']) },
     manyPlaces: a['many-places'] === 'Y',
     anesthesia: yesNo(a.anesthesia),
+    inCer: a['queue-in-cer'] === 'Y',
   };
 }
 

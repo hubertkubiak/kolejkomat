@@ -17,6 +17,7 @@ import {
   ModalController,
 } from '@ionic/angular';
 import { BenefitsRepository } from '../../core/data/benefits.repository';
+import { CerRepository, cerOnlyEntryForTerm } from '../../core/data/cer';
 import { CoachService } from '../../core/platform/coach.service';
 import { RecentSearchesRepository, RecentSearch } from '../../core/data/recent-searches.repository';
 import { radiusLabel } from '../../core/data/results';
@@ -25,11 +26,12 @@ import { SettingsService } from '../../core/data/settings.service';
 import { BenefitTarget, CHILD_AGE_LABELS, ChildAge } from '../../core/domain/models';
 import { Suggestion, synonymTarget, SynonymEntry } from '../../core/search/search-engine';
 import { mentionsChild, normalizePl } from '../../core/util/text';
+import { CerNoticeComponent } from '../../shared/cer-notice.component';
 import { LocationPickerComponent, LocationPickerResult } from '../../shared/location-picker.component';
 
 @Component({
   selector: 'k-search',
-  imports: [IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonIcon, IonContent, IonSearchbar, IonList, IonItem, IonLabel, IonChip],
+  imports: [IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonIcon, IonContent, IonSearchbar, IonList, IonItem, IonLabel, IonChip, CerNoticeComponent],
   templateUrl: './search.page.html',
   styleUrl: './search.page.scss',
 })
@@ -42,6 +44,7 @@ export class SearchPage {
   private readonly settings = inject(SettingsService);
   readonly store = inject(SearchStore);
   private readonly coach = inject(CoachService);
+  private readonly cer = inject(CerRepository);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly term = signal('');
@@ -51,10 +54,17 @@ export class SearchPage {
 
   /** Tests NFZ does not publish in "Terminy leczenia" (checked against API v1.4 dictionary). */
   readonly notPublishedHint = computed(() =>
-    /\b(usg|rtg|rentgen|mammograf|densytometr|holter|echo|ekg|spirometr|morfolog|badani[ae] krwi|cytolog)/.test(normalizePl(this.term()))
-      ? 'Badań takich jak USG, RTG, EKG czy mammografia NFZ nie publikuje w „Terminach leczenia”. Zwykle wykonuje się je w przychodni na zlecenie lekarza – zapytaj w rejestracji. Poniżej poradnie, które mogą Ci pomóc.'
+    /\b(usg|rtg|rentgen|densytometr|holter|echo|ekg|spirometr|morfolog|badani[ae] krwi)/.test(normalizePl(this.term()))
+      ? 'Badań takich jak USG, RTG czy EKG NFZ nie publikuje w „Terminach leczenia”. Zwykle wykonuje się je w przychodni na zlecenie lekarza – zapytaj w rejestracji. Poniżej poradnie, które mogą Ci pomóc.'
       : null,
   );
+
+  /** "kardiolog", "mammografia": booked only through e-Rejestracja, not in "Terminy leczenia" */
+  readonly cerHint = computed(() => cerOnlyEntryForTerm(this.term(), this.cer.data().entries));
+
+  constructor() {
+    void this.cer.load();
+  }
 
   readonly popular = computed(() => (this.benefits.ready() ? this.benefits.engine.popular(12) : []));
   readonly locationLabel = computed(() => {

@@ -1,0 +1,112 @@
+{
+  "_comment": "Services booked through Centralna e-Rejestracja (CeR). Stage I from 1.01.2026, stage II from 1.08.2026 (transition until 31.01.2027). `cerOnly`: NFZ no longer publishes these in 'Terminy leczenia' (checked on the API 28.12.2026). `benefits`: NFZ benefit names, validated by scripts/validate-synonyms.mjs. `phrases`: normalised words that point to the entry in the search box.",
+  "verifiedAt": "2026-12-28",
+  "sources": [
+    "https://www.gov.pl/web/zdrowie/centralna-e-rejestracja-cer.",
+    "https://www.gov.pl/web/gis/centralna-e-rejestracja",
+    "https://pacjent.gov.pl"
+  ],
+  "mojeIkpStoreUrl": "https://play.google.com/store/apps/details?id=pl.gov.cez.mojeikp",
+  "ikpUrl": "https://pacjent.gov.pl/internetowe-konto-pacjenta",
+  "entries": [
+    {
+      "key": "kardiologia",
+      "label": "Kardiolog (poradnia, pierwsza wizyta)",
+      "since": "2026-01-01",
+      "cerOnly": true,
+      "referral": true,
+      "phrases": ["kardiolog", "kardiologa", "kardiologia", "kardiologiczna", "kardiologiczny", "serce", "lekarz od serca"],
+      "benefits": []
+    },
+    {
+      "key": "mammografia",
+      "label": "Mammografia w programie profilaktyki raka piersi",
+      "since": "2026-01-01",
+      "cerOnly": true,
+      "referral": false,
+      "phrases": ["mammografia", "mammografii", "mammograf", "rak piersi", "badanie piersi"],
+      "benefits": []
+    },
+    {
+      "key": "cytologia",
+      "label": "Cytologia lub test HPV w programie profilaktyki raka szyjki macicy",
+      "since": "2026-01-01",
+      "cerOnly": true,
+      "referral": false,
+      "phrases": ["cytologia", "cytologii", "cytolog", "hpv", "test hpv", "szyjki macicy"],
+      "benefits": []
+    },
+    {
+      "key": "angiologia",
+      "label": "Choroby naczyń (angiolog)",
+      "since": "2026-08-01",
+      "cerOnly": false,
+      "referral": true,
+      "phrases": [],
+      "benefits": ["PORADNIA CHORÓB NACZYŃ", "PORADNIA CHORÓB NACZYŃ DLA DZIECI"]
+    },
+    {
+      "key": "zakazne",
+      "label": "Choroby zakaźne",
+      "since": "2026-08-01",
+      "cerOnly": false,
+      "referral": true,
+      "phrases": [],
+      "benefits": ["PORADNIA CHORÓB ZAKAŹNYCH", "PORADNIA CHORÓB ZAKAŹNYCH DLA DZIECI"]
+    },
+    {
+      "key": "endokrynologia",
+      "label": "Endokrynolog",
+      "since": "2026-08-01",
+      "cerOnly": false,
+      "referral": true,
+      "phrases": [],
+      "benefits": ["ŚWIADCZENIA Z ZAKRESU ENDOKRYNOLOGII"]
+    },
+    {
+      "key": "hepatologia",
+      "label": "Hepatolog",
+      "since": "2026-08-01",
+      "cerOnly": false,
+      "referral": true,
+      "phrases": [],
+      "benefits": ["PORADNIA HEPATOLOGICZNA", "PORADNIA HEPATOLOGICZNA DLA DZIECI"]
+    },
+    {
+      "key": "immunologia",
+      "label": "Immunolog",
+      "since": "2026-08-01",
+      "cerOnly": false,
+      "referral": true,
+      "phrases": [],
+      "benefits": ["PORADNIA IMMUNOLOGICZNA", "PORADNIA IMMUNOLOGICZNA DLA DZIECI"]
+    },
+    {
+      "key": "nefrologia",
+      "label": "Nefrolog",
+      "since": "2026-08-01",
+      "cerOnly": false,
+      "referral": true,
+      "phrases": [],
+      "benefits": ["ŚWIADCZENIA Z ZAKRESU NEFROLOGII"]
+    },
+    {
+      "key": "neonatologia",
+      "label": "Neonatolog",
+      "since": "2026-08-01",
+      "cerOnly": false,
+      "referral": true,
+      "phrases": [],
+      "benefits": ["PORADNIA NEONATOLOGICZNA"]
+    },
+    {
+      "key": "pulmonologia",
+      "label": "Gruźlica i choroby płuc (pulmonolog)",
+      "since": "2026-08-01",
+      "cerOnly": false,
+      "referral": true,
+      "phrases": [],
+      "benefits": ["ŚWIADCZENIA Z ZAKRESU GRUŹLICY I CHORÓB PŁUC"]
+    }
+  ]
+}

@@ -20,6 +20,7 @@ const offline = process.argv.includes('--offline');
 
 const synonyms = JSON.parse(await readFile(new URL('public/assets/synonyms.json', root), 'utf8'));
 const noReferral = JSON.parse(await readFile(new URL('public/assets/no-referral.json', root), 'utf8'));
+const cer = JSON.parse(await readFile(new URL('public/assets/cer.json', root), 'utf8'));
 const facilityAliases = JSON.parse(await readFile(new URL('src/app/core/data/facility-aliases.json', root), 'utf8')).aliases;
 
 /** @type {Map<string, string[]>} name -> where it is used */
@@ -30,6 +31,7 @@ for (const e of synonyms) {
   for (const b of e.kidsBenefits ?? []) use(b, `synonyms: ${e.label} (kids)`);
 }
 for (const e of noReferral.items) for (const b of e.benefits) use(b, `no-referral: ${e.label}`);
+for (const e of cer.entries) for (const b of e.benefits) use(b, `cer: ${e.label}`);
 
 // sanity checks of the synonyms file itself
 const problems = [];
@@ -88,10 +90,10 @@ if (missing.length) {
 /** Queues found for a provider name fragment in one province. */
 async function providerCount(provider, province) {
   const sp = new URLSearchParams({ case: '1', province, provider, page: '1', limit: '1', format: 'json', 'api-version': '1.4' });
-  for (let attempt = 0; attempt < 4; attempt++) {
+  for (let attempt = 0; attempt < 7; attempt++) {
     const res = await fetch(`${BASE}/queues?${sp}`, { headers: { 'User-Agent': 'Kolejkomat-validate/1.0', Accept: 'application/json' } });
     if (res.status === 429 || res.status >= 500) {
-      await sleep(500 * 2 ** attempt);
+      await sleep(1000 * 2 ** attempt); // up to ~1 min in total: the API rate-limits bursts
       continue;
     }
     return (await res.json()).meta?.count ?? 0;
