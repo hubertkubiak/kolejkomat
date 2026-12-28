@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   ActionSheetController,
@@ -17,6 +17,7 @@ import {
   ModalController,
 } from '@ionic/angular';
 import { BenefitsRepository } from '../../core/data/benefits.repository';
+import { CoachService } from '../../core/platform/coach.service';
 import { RecentSearchesRepository, RecentSearch } from '../../core/data/recent-searches.repository';
 import { radiusLabel } from '../../core/data/results';
 import { SearchStore } from '../../core/data/search.store';
@@ -40,6 +41,8 @@ export class SearchPage {
   private readonly recentRepo = inject(RecentSearchesRepository);
   private readonly settings = inject(SettingsService);
   readonly store = inject(SearchStore);
+  private readonly coach = inject(CoachService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly term = signal('');
   readonly suggestions = signal<Suggestion[]>([]);
@@ -63,6 +66,14 @@ export class SearchPage {
     const c = this.store.child();
     return c ? `Dla dziecka · ${CHILD_AGE_LABELS[c]}` : 'Dla dziecka';
   });
+
+  ionViewDidEnter(): void {
+    this.coach.offerWhenReady('search', this.host.nativeElement, 'ion-searchbar.big-search');
+  }
+
+  ionViewWillLeave(): void {
+    this.coach.leave();
+  }
 
   onInput(value: string): void {
     this.term.set(value);

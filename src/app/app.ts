@@ -14,6 +14,7 @@ import { WidgetService } from './core/platform/widget.service';
 import { ReviewService } from './core/platform/review.service';
 import { BackgroundHealthService } from './core/notifications/background-health.service';
 import { installIonicA11yPl } from './core/platform/ionic-a11y-pl';
+import { CoachMarkComponent } from './shared/coach-mark.component';
 import { registerIcons } from './icons';
 
 registerIcons();
@@ -21,10 +22,11 @@ installIonicA11yPl();
 
 @Component({
   selector: 'app-root',
-  imports: [IonApp, IonRouterOutlet],
+  imports: [IonApp, IonRouterOutlet, CoachMarkComponent],
   template: `
     <ion-app>
       <ion-router-outlet />
+      <k-coach-mark />
     </ion-app>
   `,
 })

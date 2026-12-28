@@ -49,7 +49,7 @@ declare global {
   namespace Cypress {
     interface Chainable {
       stubNfz(): Chainable<void>;
-      visitApp(path?: string, opts?: { onboarded?: boolean }): Chainable<void>;
+      visitApp(path?: string, opts?: { onboarded?: boolean; tips?: boolean }): Chainable<void>;
     }
   }
 }
@@ -120,6 +120,8 @@ Cypress.Commands.add('visitApp', (path = '/', opts = {}) => {
             onboardingDone: true,
             location: { name: 'Warszawa', coords: WARSAW, provinceCode: '07', nfzLocality: 'WARSZAWA', source: 'manual' },
             radius: 25,
+            // first-use tips would cover the controls the tests tap
+            tips: opts.tips ?? false,
           }),
         );
       }

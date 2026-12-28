@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   IonBackButton,
@@ -31,6 +31,7 @@ import { snapshotFrom, coordsMap } from '../../core/notifications/watch-checker.
 import { BackgroundSyncService } from '../../core/notifications/background-sync.service';
 import { NotificationsService } from '../../core/notifications/notifications.service';
 import { ActionsService } from '../../core/platform/actions.service';
+import { CoachService } from '../../core/platform/coach.service';
 import { formatDate, plural } from '../../core/util/format';
 import { EmptyStateComponent } from '../../shared/empty-state.component';
 import { PlaceCardComponent } from '../../shared/place-card.component';
@@ -77,6 +78,8 @@ export class ResultsPage {
   private readonly actions = inject(ActionsService);
   private readonly benefits = inject(BenefitsRepository);
   readonly store = inject(SearchStore);
+  private readonly coach = inject(CoachService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly view = signal<'list' | 'map'>('list');
   readonly selected = signal<QueueResult | null>(null);
@@ -167,6 +170,16 @@ export class ResultsPage {
   retry(): void {
     const q = this.query();
     if (q) void this.store.run(q, { force: true });
+  }
+
+  ionViewDidEnter(): void {
+    // first results: how to get notified, and that booking happens by phone
+    this.coach.offerWhenReady('results-bell', this.host.nativeElement, '[data-cy=watch-search-header]', 30000);
+    this.coach.offerWhenReady('results-call', this.host.nativeElement, 'k-place-card ion-button[color="tertiary"]', 30000);
+  }
+
+  ionViewWillLeave(): void {
+    this.coach.leave();
   }
 
   async refresh(ev: CustomEvent): Promise<void> {

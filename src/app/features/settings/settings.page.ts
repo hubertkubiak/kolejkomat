@@ -34,6 +34,7 @@ import { NotificationsService } from '../../core/notifications/notifications.ser
 import { BackgroundHealthService } from '../../core/notifications/background-health.service';
 import { ActionsService, REPO_URL, STORE_URL } from '../../core/platform/actions.service';
 import { DeviceSupportService } from '../../core/platform/device-support';
+import { CoachService } from '../../core/platform/coach.service';
 import { LocationPickerComponent, LocationPickerResult } from '../../shared/location-picker.component';
 import { version } from '../../../../package.json';
 
@@ -87,6 +88,7 @@ export class SettingsPage implements OnInit {
   private readonly health = inject(BackgroundHealthService);
   readonly settingsService = inject(SettingsService);
   readonly s = this.settingsService.settings;
+  private readonly coach = inject(CoachService);
 
   readonly apiVersion = signal<string>('sprawdzam…');
   readonly dictionarySize = this.benefits.dictionarySize;
@@ -145,6 +147,10 @@ export class SettingsPage implements OnInit {
 
   setTheme(theme: ThemeMode): void {
     void this.settingsService.update({ theme });
+  }
+
+  setTips(on: boolean): void {
+    void this.coach.setEnabled(on);
   }
 
   setLargeText(on: boolean): void {
