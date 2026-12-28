@@ -4,9 +4,12 @@ import type * as Leaflet from 'leaflet';
 import { QueueResult } from '../../core/domain/models';
 import { LatLng } from '../../core/geo/geo';
 import { prefersReducedMotion } from '../../core/platform/motion';
+import { plural } from '../../core/util/format';
 import { waitLevel } from '../../core/util/pcus';
 
 type L = typeof Leaflet;
+/** leaflet.markercluster 2 exports a class; its bundled types target Leaflet 2, so it is typed loosely here. */
+type ClusterGroupCtor = new (options: object) => Leaflet.LayerGroup;
 
 /**
  * Leaflet + OpenStreetMap tiles (attribution required). Pins are coloured by wait
@@ -43,6 +46,7 @@ export class ResultsMapComponent implements AfterViewInit, OnDestroy {
 
   private readonly el = viewChild.required<ElementRef<HTMLDivElement>>('map');
   private L: L | null = null;
+  private ClusterGroup: ClusterGroupCtor | null = null;
   private readonly reducedMotion = prefersReducedMotion();
   private map: Leaflet.Map | null = null;
   private layer: Leaflet.LayerGroup | null = null;
@@ -61,8 +65,8 @@ export class ResultsMapComponent implements AfterViewInit, OnDestroy {
   async ngAfterViewInit(): Promise<void> {
     const leaflet = await import('leaflet');
     const L = ((leaflet as unknown as { default?: L }).default ?? leaflet) as L;
-    (window as unknown as { L: L }).L = L;
-    await import('leaflet.markercluster');
+    const cluster = (await import('leaflet.markercluster')) as unknown as { MarkerClusterGroup?: ClusterGroupCtor };
+    this.ClusterGroup = cluster.MarkerClusterGroup ?? null;
     this.L = L;
     const c = this.center() ?? { lat: 52.07, lng: 19.48 };
     this.map = L.map(this.el().nativeElement, {
@@ -89,12 +93,16 @@ export class ResultsMapComponent implements AfterViewInit, OnDestroy {
     const map = this.map;
     if (!L || !map) return;
     this.layer?.remove();
-    const MC = (L as unknown as { markerClusterGroup?: (o: object) => Leaflet.LayerGroup }).markerClusterGroup;
-    const group: Leaflet.LayerGroup = MC
-      ? MC({
+    const ClusterGroup = this.ClusterGroup;
+    const group: Leaflet.LayerGroup = ClusterGroup
+      ? new ClusterGroup({
           showCoverageOnHover: false,
           animate: !this.reducedMotion,
           maxClusterRadius: 48,
+          clusterLabel: (cluster: { getChildCount(): number }) => {
+            const n = cluster.getChildCount();
+            return `${n} ${plural(n, 'placówka', 'placówki', 'placówek')} – przybliż mapę, aby zobaczyć`;
+          },
           iconCreateFunction: (cluster: { getChildCount(): number }) => {
             const n = cluster.getChildCount();
             const size = n < 10 ? 38 : n < 50 ? 46 : 54;

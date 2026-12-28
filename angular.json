@@ -36,7 +36,7 @@
               }
             ],
             "styles": ["src/styles.scss"],
-            "allowedCommonJsDependencies": ["leaflet", "leaflet.markercluster"]
+            "allowedCommonJsDependencies": ["leaflet"]
           },
           "configurations": {
             "production": {
