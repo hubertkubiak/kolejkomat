@@ -17,6 +17,10 @@ export interface AppSettings {
   debug: boolean;
   /** Watched search shown on the Android home-screen widget. */
   widgetWatchId: string | null;
+  /** First-use tips ("dymki") next to the main controls. */
+  tips: boolean;
+  /** Ids of tips already shown and dismissed. */
+  tipsSeen: string[];
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
@@ -29,6 +33,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
   largeText: false,
   debug: false,
   widgetWatchId: null,
+  tips: true,
+  tipsSeen: [],
 };
 
 const KEY = 'settings.v1';

@@ -1,5 +1,6 @@
-import { Component, computed, inject, input, OnInit, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, input, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { CoachService } from '../../core/platform/coach.service';
 import {
   IonBackButton,
   IonButton,
@@ -70,6 +71,8 @@ export class PlaceDetailsPage implements OnInit {
   readonly id = input.required<string>();
 
   private readonly router = inject(Router);
+  private readonly coach = inject(CoachService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly search = inject(SearchService);
   private readonly api = inject(NfzApiService);
   private readonly favorites = inject(FavoritesRepository);
@@ -159,6 +162,14 @@ export class PlaceDetailsPage implements OnInit {
     const d = this.item()?.distanceKm;
     return d !== null && d !== undefined ? formatDistance(d) : '';
   });
+
+  ionViewDidEnter(): void {
+    this.coach.offerWhenReady('details-appointment', this.host.nativeElement, '[data-cy=have-appointment]');
+  }
+
+  ionViewWillLeave(): void {
+    this.coach.leave();
+  }
 
   ngOnInit(): void {
     const fromState = (this.router.currentNavigation()?.extras.state ?? history.state)?.['item'] as QueueResult | undefined;

@@ -23,6 +23,9 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ### Dodane
 
+- **Podpowiedzi przy pierwszym użyciu.** Krótkie dymki przy najważniejszych przyciskach, po jednym naraz:
+  jak wpisać, czego szukasz, dzwonek do powiadomień, „Zadzwoń” (aplikacja nie umawia wizyt) i „Mam termin”.
+  Każdy pojawia się tylko raz. W Ustawieniach („Podpowiedzi na ekranie”) można je wyłączyć albo pokazać od nowa.
 - Dzwonek „Obserwuj to wyszukiwanie” w nagłówku wyników. Dotąd ten przycisk był tylko na samym dole listy.
 
 ## [1.3.0] – 2026-12-28

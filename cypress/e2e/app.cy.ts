@@ -16,9 +16,14 @@ describe('Kolejkomat', () => {
   it('suggests MRI for "rezonans kolana" and "mri" (acceptance)', () => {
     cy.visitApp('/tabs/search');
     cy.get('[data-cy=search-input] input').type('rezonans kolana');
-    cy.get('[data-cy=suggestions] ion-item').first().should('contain', 'Rezonans magnetyczny (MRI)').and('contain', 'Rezonans magnetyczny');
+    cy.get('[data-cy=suggestions] ion-item')
+      .first()
+      .should('contain', 'Rezonans magnetyczny (MRI)')
+      .and('contain', 'Rezonans magnetyczny');
     cy.get('[data-cy=search-input] input').clear().type('mri');
-    cy.get('[data-cy=suggestions] ion-item').first().should('contain', 'Rezonans magnetyczny (MRI)');
+    cy.get('[data-cy=suggestions] ion-item')
+      .first()
+      .should('contain', 'Rezonans magnetyczny (MRI)');
   });
 
   it('finds an inflected form: "kardiologa" (acceptance)', () => {
@@ -35,9 +40,14 @@ describe('Kolejkomat', () => {
     cy.get('k-place-card').should('have.length', 3); // Kraków is outside 25 km
     cy.get('k-place-card').eq(0).should('contain', 'Centrum Medyczne Zdrowie').and('contain', '11');
     cy.get('k-place-card').eq(1).should('contain', 'sp. z o.o.');
-    cy.get('k-place-card').eq(2).should('contain', 'brak danych').and('contain', 'dane sprzed 2 miesięcy');
+    cy.get('k-place-card')
+      .eq(2)
+      .should('contain', 'brak danych')
+      .and('contain', 'dane sprzed 2 miesięcy');
     cy.get('k-place-card').eq(0).should('not.contain', 'dane sprzed');
-    cy.get('[data-cy=results-subtitle]').should('contain', '3 miejsca').and('contain', 'Warszawa · 25 km');
+    cy.get('[data-cy=results-subtitle]')
+      .should('contain', '3 miejsca')
+      .and('contain', 'Warszawa · 25 km');
   });
 
   it('finds a facility by name and narrows it to one clinic', () => {
@@ -46,17 +56,29 @@ describe('Kolejkomat', () => {
     cy.get('[data-cy=facility-suggestion]').click();
     cy.url().should('include', '/facility');
     cy.wait('@queues').its('request.query.provider').should('eq', 'Bielański');
-    cy.get('[data-cy=facility-selected]').should('contain', 'Szpital Bielański').and('contain', '3 świadczenia');
-    cy.get('k-place-card').should('have.length', 3).first().invoke('text').should('match', /poradnia chirurgii urazowo-ortopedycznej/i);
+    cy.get('[data-cy=facility-selected]')
+      .should('contain', 'Szpital Bielański')
+      .and('contain', '3 świadczenia');
+    cy.get('k-place-card')
+      .should('have.length', 3)
+      .first()
+      .invoke('text')
+      .should('match', /poradnia chirurgii urazowo-ortopedycznej/i);
     cy.get('[data-cy=facility-filter] input').type('okulista');
-    cy.get('k-place-card').should('have.length', 1).invoke('text').should('match', /poradnia okulistyczna/i);
+    cy.get('k-place-card')
+      .should('have.length', 1)
+      .invoke('text')
+      .should('match', /poradnia okulistyczna/i);
   });
 
   it('also searches the official name of an abbreviation (MSWiA)', () => {
     cy.visitApp('/facility?q=MSWiA');
     cy.get('[data-cy=facility-expansions]').should('contain', 'Spraw Wewnętrznych i Administracji');
     cy.get('[data-cy=facility-count]').should('contain', '2 placówki');
-    cy.get('[data-cy=facility-groups] ion-item').should('have.length', 2).invoke('text').should('match', /Państwowy Instytut Medyczny/i);
+    cy.get('[data-cy=facility-groups] ion-item')
+      .should('have.length', 2)
+      .invoke('text')
+      .should('match', /Państwowy Instytut Medyczny/i);
   });
 
   it('hints at Polish letters when a facility is not found', () => {
@@ -104,7 +126,11 @@ describe('Kolejkomat', () => {
   it('watches a search with the bell in the results header', () => {
     cy.visitApp('/tabs/search');
     cy.get('[data-cy=tile-ortopeda]').click(); // not watched by the previous test
-    cy.get('[data-cy=watch-search-header] ion-icon').should('have.prop', 'name', 'notifications-outline');
+    cy.get('[data-cy=watch-search-header] ion-icon').should(
+      'have.prop',
+      'name',
+      'notifications-outline',
+    );
     cy.get('[data-cy=watch-search-header]').click();
     cy.get('[data-cy=watch-search-header] ion-icon').should('have.prop', 'name', 'notifications');
     cy.contains('Obserwujesz to wyszukiwanie');
@@ -121,5 +147,23 @@ describe('Kolejkomat', () => {
     cy.get('[data-cy=tile-okulista]').click();
     cy.get('[data-cy=offline-notice]').should('contain', 'Dane z pamięci');
     cy.get('k-place-card').should('have.length', 3);
+  });
+
+  // last: it caches the Okulista results the tests above wait to fetch
+  it('shows first-use tips one at a time and not again after "Rozumiem"', () => {
+    cy.visitApp('/tabs/search', { tips: true });
+    cy.get('[data-cy=coach-mark]').should('contain', 'Wpisz zwykłymi słowami');
+    cy.get('[data-cy=coach-ok]').click();
+    cy.get('[data-cy=coach-mark]').should('not.exist');
+    cy.get('[data-cy=tile-okulista]').click();
+    cy.get('[data-cy=coach-mark]').should('contain', 'dzwonka');
+    cy.get('[data-cy=coach-ok]').click();
+    cy.get('[data-cy=coach-mark]').should('contain', 'Zadzwoń do rejestracji');
+    cy.get('[data-cy=coach-ok]').click();
+    cy.get('[data-cy=coach-mark]').should('not.exist');
+    cy.go('back');
+    cy.get('[data-cy=search-input]').should('be.visible');
+    cy.wait(1000);
+    cy.get('[data-cy=coach-mark]').should('not.exist');
   });
 });

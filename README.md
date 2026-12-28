@@ -60,6 +60,7 @@ Istniejące aplikacje każą wpisywać urzędowe nazwy świadczeń i czytać tab
 | 🏥 **Szczegóły placówki** | Prognoza z datą (dane starsze niż 30 dni są wyraźnie oznaczone i trafiają na koniec sortowania „najszybciej”), ściąga **„Zanim zadzwonisz”** (co przygotować, o co zapytać, zasada jednej kolejki), statystyki prostym językiem („W kolejce czeka 230 osób…”), orientacyjny pasek *ile to potrwa*, wszystkie numery telefonów, strona WWW, dojazd, komunikacja miejska, udogodnienia (Tak / Nie / Brak informacji), inne placówki tego samego świadczeniodawcy. |
 | 🔔 **Obserwowane i powiadomienia** | Do 10 wyszukiwań i 20 placówek; powiadomienie, gdy najkrótszy termin spadnie o ≥ 20% **i** ≥ 7 dni (do ustawienia) albo pojawi się nowe, szybsze miejsce. Spadek liczymy od terminu z początku obserwowania lub z ostatniego powiadomienia (a gdy kolejka się wydłuży – od dłuższego terminu), więc powolne skracanie też w końcu daje powiadomienie. Obserwowanie włącza dzwonek w nagłówku wyników albo w szczegółach placówki. Sprawdzane przy starcie aplikacji i codziennie w tle. Aplikacja pilnuje, czy system faktycznie uruchamia sprawdzanie w tle, i ostrzega, gdy powiadomienia są zablokowane albo oszczędzanie baterii usypia zadanie. |
 | 📅 **„Mam termin”** | Zapisz wizytę umówioną przez telefon, dostań przypomnienie dzień wcześniej, dodaj ją do kalendarza i zobacz, czy obserwowane wyszukiwanie znalazło coś szybciej. |
+| 💬 **Podpowiedzi przy pierwszym użyciu** | Cztery krótkie dymki przy najważniejszych przyciskach: jak wpisać, czego szukasz, dzwonek do powiadomień, „Zadzwoń” (aplikacja nie umawia wizyt) i „Mam termin”. Każdy pojawia się raz, po jednym naraz; w Ustawieniach można je wyłączyć albo pokazać od nowa. |
 | ⭐ **Ulubione** | Ostatnia znana prognoza, odświeżanie przeciągnięciem, dzwonienie jednym dotknięciem. |
 | 📱 **Widżet na ekranie głównym** | Natywny widżet (Kotlin + Jetpack Glance) z najkrótszym terminem jednego obserwowanego wyszukiwania. |
 | ✈️ **Offline** | Odpowiedzi są zapamiętywane (kolejki 12 h, słowniki 7 dni); bez internetu widać ostatnie wyniki z dopiskiem „dane z pamięci” i datą. |
@@ -266,13 +267,13 @@ magick -background none RSVG:docs/store/play-icon.svg -resize 512x512 -strip PNG
 
 ## Testy
 
-- **Testy jednostkowe (118)** obejmują całą logikę poza UI: parser PCUS, normalizację i obcinanie końcówek, silnik
+- **Testy jednostkowe (123)** obejmują całą logikę poza UI: parser PCUS, normalizację i obcinanie końcówek, silnik
   wyszukiwania (frazy z kryteriów akceptacji), formatowanie nazw i telefonów, mapowanie DTO, promień i województwa,
   sortowanie i filtry (w tym przesuwanie nieaktualnych prognoz), wyszukiwanie placówki po nazwie (grupowanie, zawężanie, skróty nazw, podpowiedź o polskich literach), kolejkę zapytań (współbieżność, ponawianie), reguły spadku, sprawdzanie obserwowanych
-  (w tym punkt odniesienia dla powolnego spadku i debugowe „symuluj spadek”), stan sprawdzania w tle, reguły prośby o ocenę oraz polskie etykiety komponentów Ionic.
+  (w tym punkt odniesienia dla powolnego spadku i debugowe „symuluj spadek”), stan sprawdzania w tle, reguły prośby o ocenę, kolejkę podpowiedzi przy pierwszym użyciu oraz polskie etykiety komponentów Ionic.
 - **E2E (Cypress)** uruchamia prawdziwą aplikację w rozmiarze telefonu z zaślepionym API NFZ: onboarding, podpowiedzi
   dla MRI i odmiany, sortowanie z nieczytelnym PCUS na końcu, oznaczenie starych danych, filtrowanie po promieniu,
-  szczegóły ze ściągą „Zanim zadzwonisz”, wyszukiwanie placówki po nazwie, ulubione,
+  szczegóły ze ściągą „Zanim zadzwonisz”, wyszukiwanie placówki po nazwie, podpowiedzi przy pierwszym użyciu, ulubione,
   obserwowane i stan offline „dane z pamięci”.
 - **CI (GitHub Actions)**: lint, testy i build · walidacja synonimów i skrótów nazw placówek na prawdziwym API (także co tydzień, by wyłapać
   zmienione nazwy świadczeń) · Cypress · APK debug i AAB release jako artefakty.
