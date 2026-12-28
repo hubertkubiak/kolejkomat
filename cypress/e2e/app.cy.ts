@@ -18,6 +18,14 @@ describe('Kolejkomat', () => {
     cy.get('[data-cy=location-chip]').should('have.attr', 'role', 'button').and('have.attr', 'aria-label', 'Okolica: Warszawa · 25 km. Zmień');
   });
 
+  it('changes only the radius without picking the town again', () => {
+    cy.visitApp('/tabs/search');
+    cy.get('[data-cy=location-chip]').click();
+    cy.contains('ion-segment-button', '100 km').click();
+    cy.get('[data-cy=location-keep]').should('contain', 'Warszawa · 100 km').click();
+    cy.get('[data-cy=location-chip]').should('contain', 'Warszawa · 100 km');
+  });
+
   it('shows the app logo next to the title', () => {
     cy.visitApp('/tabs/search');
     cy.get('[data-cy=app-logo]')
