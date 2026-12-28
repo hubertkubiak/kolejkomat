@@ -18,6 +18,7 @@ import {
   ModalController,
 } from '@ionic/angular';
 import { Appointment } from '../../core/data/appointments.repository';
+import { localIsoDate } from '../../core/util/format';
 import { Person, PersonRef } from '../../core/domain/models';
 
 export interface AppointmentFormResult {
@@ -99,7 +100,7 @@ export class AppointmentFormComponent implements OnInit {
   people: Person[] = [];
   defaultFor: PersonRef | null = null;
   readonly whoId = signal('');
-  readonly today = new Date().toISOString().slice(0, 10);
+  readonly today = localIsoDate();
   readonly date = signal<string>(this.today);
   readonly withTime = signal(false);
   readonly time = signal<string>('09:00');
