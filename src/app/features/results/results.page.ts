@@ -25,10 +25,10 @@ import {
 import { BenefitsRepository } from '../../core/data/benefits.repository';
 import { CerRepository, cerEntryForBenefits, cerOnlyEntryForTerm } from '../../core/data/cer';
 import { effectiveBenefits, radiusLabel } from '../../core/data/results';
-import { travelTradeoff } from '../../core/data/travel';
+import { daysLabel, travelTradeoff, widenSuggestion } from '../../core/data/travel';
 import { SearchStore } from '../../core/data/search.store';
 import { WatchesRepository, WatchLimitError } from '../../core/data/watches.repository';
-import { QueueResult, ResultFilters, SortMode, CHILD_AGE_LABELS } from '../../core/domain/models';
+import { QueueResult, ResultFilters, SortMode, CHILD_AGE_LABELS, RadiusOption } from '../../core/domain/models';
 import { snapshotFrom, coordsMap } from '../../core/notifications/watch-checker.service';
 import { BackgroundSyncService } from '../../core/notifications/background-sync.service';
 import { NotificationsService } from '../../core/notifications/notifications.service';
@@ -111,6 +111,33 @@ export class ResultsPage {
     const pagesIn = this.store.status() === 'done' && p.pagesDone >= p.pagesPlanned;
     return this.hasCenter() && pagesIn ? travelTradeoff(this.results(), Date.now(), this.query()?.location?.nfzLocality ?? null) : null;
   });
+  /** "Poszukaj dalej": long waits (or nothing) within the radius, and no other town on the card */
+  readonly widen = computed(() => {
+    const q = this.query();
+    const p = this.store.progress();
+    if (!q?.location || this.tradeoff() || this.store.status() !== 'done' || p.pagesDone < p.pagesPlanned) return null;
+    return widenSuggestion(this.results(), q.radius);
+  });
+  readonly widenText = computed(() => {
+    const w = this.widen();
+    const q = this.query();
+    if (!w || !q) return '';
+    const where = `W promieniu ${radiusLabel(q.radius)}`;
+    return w.bestDays === null ? `${where} nie znaleźliśmy tej usługi.` : `${where} najkrótszy termin to ${daysLabel(w.bestDays)}.`;
+  });
+
+  /** Same search, larger radius. */
+  widenTo(r: RadiusOption): void {
+    const q = this.query();
+    if (!q) return;
+    this.store.radiusOverride.set(r);
+    void this.store.run({ ...q, radius: r });
+  }
+
+  radiusName(r: RadiusOption): string {
+    return radiusLabel(r);
+  }
+
   readonly cerPlaces = computed(() => this.results().filter((r) => r.inCer).length);
   readonly mapResults = computed(() => this.results().filter((r) => r.coords));
   readonly withoutCoords = computed(() => this.results().length - this.mapResults().length);

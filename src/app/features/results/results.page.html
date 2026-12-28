@@ -86,6 +86,19 @@
       @if (tradeoff(); as t) {
         <k-travel-tradeoff [tradeoff]="t" (open)="open($event)" />
       }
+      @if (widen(); as w) {
+        <section class="widen k-card" role="note" data-cy="widen-search">
+          <p>
+            <ion-icon name="search-outline" aria-hidden="true" />
+            <span>{{ widenText() }} Dalej może być szybciej.</span>
+          </p>
+          <div class="widen-buttons">
+            @for (r of w.radii; track r) {
+              <ion-button size="small" fill="outline" (click)="widenTo(r)" [attr.data-cy]="'widen-' + r">Szukaj w promieniu {{ radiusName(r) }}</ion-button>
+            }
+          </div>
+        </section>
+      }
 
       @if (showSkeleton()) {
         <p class="visually-hidden" role="status">Ładowanie wyników…</p>

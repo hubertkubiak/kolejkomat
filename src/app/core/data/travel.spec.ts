@@ -2,7 +2,7 @@ import { SAMPLE_QUEUE } from '../../../testing/fixtures';
 import { mapQueue } from '../domain/mappers';
 import { QueueResult } from '../domain/models';
 import { parsePcus } from '../util/pcus';
-import { daysLabel, townLabel, townOf, travelTradeoff } from './travel';
+import { daysLabel, townLabel, townOf, travelTradeoff, widenSuggestion } from './travel';
 
 const NOW = new Date('2026-12-28T12:00:00').getTime();
 
@@ -79,5 +79,30 @@ describe('Czy warto dojechać?', () => {
     expect(daysLabel(108)).toBe('ok. 4 miesiące');
     expect(daysLabel(150)).toBe('ok. 5 miesięcy');
     expect(daysLabel(400)).toBe('ponad rok');
+  });
+});
+
+describe('Poszukaj dalej', () => {
+  it('offers larger radii when every fresh wait is long', () => {
+    const r = [place('a', 'RADOM', 2, 240), place('b', 'RADOM', 3, 270)];
+    expect(widenSuggestion(r, 25, NOW)).toEqual({ bestDays: 240, radii: [50, 100] });
+    expect(widenSuggestion(r, 10, NOW)!.radii).toEqual([50, 100]);
+    expect(widenSuggestion(r, 50, NOW)!.radii).toEqual([100]);
+  });
+
+  it('offers them when nothing was found', () => {
+    expect(widenSuggestion([], 25, NOW)).toEqual({ bestDays: null, radii: [50, 100] });
+  });
+
+  it('stays quiet for a short wait, the widest km radius, a province or the whole country', () => {
+    expect(widenSuggestion([place('a', 'RADOM', 2, 30)], 25, NOW)).toBeNull();
+    expect(widenSuggestion([place('a', 'RADOM', 2, 240)], 100, NOW)).toBeNull();
+    expect(widenSuggestion([place('a', 'RADOM', 2, 240)], 'province', NOW)).toBeNull();
+    expect(widenSuggestion([], 'country', NOW)).toBeNull();
+  });
+
+  it('ignores outdated forecasts', () => {
+    expect(widenSuggestion([place('a', 'RADOM', 2, 240), place('old', 'RADOM', 3, 5, '2026-09-01')], 25, NOW)!.bestDays).toBe(240);
+    expect(widenSuggestion([place('old', 'RADOM', 3, 5, '2026-09-01')], 25, NOW)).toBeNull();
   });
 });

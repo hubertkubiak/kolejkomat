@@ -6,6 +6,12 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ## [Nieopublikowane]
 
+### Dodane
+
+- **„Poszukaj dalej”.** Gdy w wybranym promieniu najkrótszy aktualny termin to co najmniej 2 miesiące (albo nic
+  nie znaleziono), nad wynikami pojawiają się przyciski „Szukaj w promieniu 50 km / 100 km”. Karta „Czy warto
+  dojechać?” może porównać tylko miasta w promieniu – teraz łatwo ją poszerzyć.
+
 ### Zmienione
 
 - Logo aplikacji w lewym górnym rogu ekranu wyszukiwania, obok nazwy.

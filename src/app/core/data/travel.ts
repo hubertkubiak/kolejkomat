@@ -1,4 +1,4 @@
-import { QueueResult } from '../domain/models';
+import { QueueResult, RadiusOption } from '../domain/models';
 import { plural, prettifyName } from '../util/format';
 import { isStale } from '../util/freshness';
 import { normalizePl } from '../util/text';
@@ -103,4 +103,30 @@ export function daysLabel(days: number): string {
     return `ok. ${m} ${plural(m, 'miesiąc', 'miesiące', 'miesięcy')}`;
   }
   return `ok. ${days} ${plural(days, 'dzień', 'dni', 'dni')}`;
+}
+
+/** The best wait in the radius counts as long from this many days: worth looking further. */
+export const LONG_WAIT_DAYS = 60;
+
+export interface WidenSuggestion {
+  /** shortest fresh wait in the current radius, null when nothing was found */
+  bestDays: number | null;
+  /** larger radii to try, nearest first */
+  radii: RadiusOption[];
+}
+
+/**
+ * "Poszukaj dalej": when the shortest fresh wait within a km radius is long (or
+ * nothing was found), offer the next larger radii – the card "Czy warto dojechać?"
+ * can only compare towns that are inside the radius.
+ */
+export function widenSuggestion(results: readonly QueueResult[], radius: RadiusOption, now: number = Date.now()): WidenSuggestion | null {
+  if (typeof radius !== 'number') return null;
+  const radii = ([25, 50, 100] as const).filter((r) => r > radius);
+  if (!radii.length) return null;
+  const fresh = results.filter((r) => r.wait.days !== null && !isStale(r.situationDate, now));
+  const bestDays = fresh.length ? Math.min(...fresh.map((r) => r.wait.days!)) : null;
+  if (bestDays !== null && bestDays < LONG_WAIT_DAYS) return null;
+  if (bestDays === null && results.length) return null; // only unknown or old forecasts: widening tells nothing new
+  return { bestDays, radii: [...radii].slice(-2) };
 }
