@@ -238,6 +238,12 @@ describe('Kolejkomat', () => {
     cy.get('ion-alert').should('not.exist');
   });
 
+  it('says when NFZ no longer publishes a queue', () => {
+    cy.visitApp('/place/q-gone');
+    cy.contains('NFZ nie publikuje już tej kolejki');
+    cy.contains('Nie udało się wczytać placówki').should('not.exist');
+  });
+
   // last: it caches the Okulista results the tests above wait to fetch
   it('shows first-use tips one at a time and not again after "Rozumiem"', () => {
     cy.visitApp('/tabs/search', { tips: true });

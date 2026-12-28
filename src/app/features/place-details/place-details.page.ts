@@ -1,6 +1,8 @@
 import { Component, ElementRef, computed, inject, input, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { CoachService } from '../../core/platform/coach.service';
+import { isQueueGone } from '../../core/api/request-queue';
+import { SearchStore } from '../../core/data/search.store';
 import {
   IonBackButton,
   IonButton,
@@ -74,6 +76,7 @@ export class PlaceDetailsPage implements OnInit {
 
   private readonly router = inject(Router);
   private readonly coach = inject(CoachService);
+  private readonly store = inject(SearchStore);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly search = inject(SearchService);
   private readonly api = inject(NfzApiService);
@@ -193,8 +196,20 @@ export class PlaceDetailsPage implements OnInit {
     void this.load();
   }
 
+  /** NFZ no longer publishes this queue */
+  readonly gone = signal(false);
+
+  /** The queue is gone: the same benefit around the current area. */
+  searchInstead(): void {
+    const i = this.item();
+    if (!i) return;
+    this.store.searchBenefit(i);
+    void this.router.navigate(['/results']);
+  }
+
   async load(force = false): Promise<void> {
     this.error.set(null);
+    this.gone.set(false);
     try {
       const { item, offline } = await this.search.queue(this.id(), force);
       const prev = this.item();
@@ -205,7 +220,8 @@ export class PlaceDetailsPage implements OnInit {
       void this.favorites.refreshItem(item);
       if (item.manyPlaces) void this.loadOtherPlaces(item);
     } catch (e) {
-      if (!this.item()) this.error.set(friendlyError(e));
+      if (isQueueGone(e)) this.gone.set(true);
+      else if (!this.item()) this.error.set(friendlyError(e));
       else this.offline.set(true);
     } finally {
       this.loading.set(false);

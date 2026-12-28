@@ -21,6 +21,15 @@
 <ion-content>
   <div class="page-narrow wrap">
     @if (item(); as i) {
+      @if (gone()) {
+        <div class="notice warning" role="status" data-cy="details-gone">
+          <ion-icon name="alert-circle-outline" aria-hidden="true" />
+          <span>
+            <strong>NFZ nie publikuje już tej kolejki.</strong> Poniżej ostatnie znane dane – termin mógł się zmienić.
+            <ion-button size="small" fill="clear" (click)="searchInstead()">Szukaj: {{ i.benefitLabel }}</ion-button>
+          </span>
+        </div>
+      }
       @if (offline()) {
         <div class="notice warning" role="status">
           <ion-icon name="cloud-offline-outline" aria-hidden="true" />
@@ -257,6 +266,8 @@
         <ion-skeleton-text animated style="width: 70%" />
         <ion-skeleton-text animated style="width: 100%; height: 120px; margin-top: 16px" />
       </div>
+    } @else if (gone()) {
+      <k-empty-state illustration="empty" title="NFZ nie publikuje już tej kolejki" text="Placówka mogła zakończyć umowę z NFZ albo zmienić sposób zapisów. Wróć do wyników i wybierz inną placówkę." />
     } @else {
       <k-empty-state illustration="error" title="Nie udało się wczytać placówki" [text]="error() ?? ''">
         <ion-button (click)="load(true)">Spróbuj ponownie</ion-button>

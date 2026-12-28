@@ -102,6 +102,10 @@ Cypress.Commands.add('stubNfz', () => {
   }).as('queues');
   cy.intercept('GET', '/nfz-api/queues/*', (req) => {
     const id = req.url.split('/queues/')[1].split('?')[0];
+    if (id === 'q-gone') {
+      req.reply({ statusCode: 400, body: { errors: [{ 'error-code': 1200051, 'error-reason': 'Nieprawidłowa wartość atrybutu id' }] } });
+      return;
+    }
     req.reply({ meta: {}, data: queue(id, 'ŚWIADCZENIA Z ZAKRESU OKULISTYKI', '11 dni', 52.2, 21.0, 'CENTRUM MEDYCZNE ZDROWIE') });
   });
   cy.intercept('GET', '/nfz-api/dictionaries/benefits*', { meta: {}, links: { next: null }, data: [] });
