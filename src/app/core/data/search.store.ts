@@ -74,6 +74,13 @@ export class SearchStore {
     };
   }
 
+  /** "Szukaj: Poradnia okulistyczna": the benefit of a place, around the current area. */
+  searchBenefit(item: Pick<QueueResult, 'benefit' | 'benefitLabel'>): SearchQuery {
+    const q = this.buildQuery({ key: `nfz:${item.benefit}`, label: item.benefitLabel, benefits: [item.benefit] });
+    void this.run(q);
+    return q;
+  }
+
   async run(query: SearchQuery, opts: { force?: boolean } = {}): Promise<void> {
     this.controller?.abort();
     const controller = new AbortController();

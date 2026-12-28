@@ -104,6 +104,13 @@ export class WatchesPage {
     this.actions.open(DONT_KILL_MY_APP_URL);
   }
 
+  /** The queue is gone: the same benefit around the current area. */
+  searchInstead(p: WatchedPlace, e: Event): void {
+    e.stopPropagation();
+    this.store.searchBenefit(p.item);
+    void this.router.navigate(['/results']);
+  }
+
   trend(history: HistoryPoint[] | undefined): Trend | null {
     return trendOf(history);
   }

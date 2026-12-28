@@ -43,7 +43,7 @@ export interface RunnerState {
       history?: HistoryPoint[];
     }
   >;
-  places: Record<string, { at: number; days: number | null; refDays?: number | null; history?: HistoryPoint[] }>;
+  places: Record<string, { at: number; days: number | null; refDays?: number | null; history?: HistoryPoint[]; gone?: boolean }>;
   /** Last time the OS ran the daily task (set by runner.js). */
   lastRunAt?: number | null;
 }

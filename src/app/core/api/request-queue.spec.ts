@@ -1,5 +1,5 @@
 import { buildQuery, queuesParams } from './nfz-api.service';
-import { HttpError, RequestQueue } from './request-queue';
+import { HttpError, RequestQueue, isQueueGone } from './request-queue';
 
 describe('RequestQueue', () => {
   it('limits concurrency to 2', async () => {
@@ -56,5 +56,20 @@ describe('query building', () => {
     expect(p['benefit']).toBeUndefined();
     expect(buildQuery(p)).toContain('provider=Biela%C5%84ski');
     expect(buildQuery(p)).not.toContain('benefit=');
+  });
+});
+
+describe('vanished queues', () => {
+  const body = { errors: [{ 'error-code': 1200051, 'error-reason': 'Nieprawidłowa wartość atrybutu id' }] };
+
+  it('recognises NFZ "no such id" and 404', () => {
+    expect(isQueueGone(new HttpError(400, 'x', body))).toBe(true);
+    expect(isQueueGone(new HttpError(404, 'x'))).toBe(true);
+  });
+
+  it('does not treat other errors as a vanished queue', () => {
+    expect(isQueueGone(new HttpError(400, 'x', { errors: [{ 'error-code': 1200005 }] }))).toBe(false);
+    expect(isQueueGone(new HttpError(500, 'x', body))).toBe(false);
+    expect(isQueueGone(new Error('offline'))).toBe(false);
   });
 });

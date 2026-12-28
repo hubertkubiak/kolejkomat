@@ -79,7 +79,17 @@
             <div class="body">
               <h3>{{ placeName(p) }}</h3>
               <p class="muted">{{ p.forWhom ? 'dla: ' + p.forWhom.name + ' · ' : '' }}{{ p.item.benefitLabel }} · {{ p.item.addressLabel }}</p>
-              <p class="change">
+@if (p.gone) {
+                <div class="notice warning gone" role="note" data-cy="queue-gone">
+                  <ion-icon name="alert-circle-outline" aria-hidden="true" />
+                  <span>NFZ nie publikuje już tej kolejki (od {{ checkedAt(p.gone) }}). Termin mógł się zmienić – poszukaj innej placówki.</span>
+                </div>
+                <ion-button size="small" (click)="searchInstead(p, $event)" data-cy="queue-gone-search">
+                  <ion-icon slot="start" name="search-outline" aria-hidden="true" />
+                  Szukaj: {{ p.item.benefitLabel }}
+                </ion-button>
+              } @else {
+                            <p class="change">
                 @if (delta(p.previousDays, p.lastDays); as d) {
                   <span [class]="d < 0 ? 'down' : 'up'">
                     <ion-icon [name]="d < 0 ? 'arrow-down-outline' : 'arrow-up-outline'" aria-hidden="true" />
@@ -90,6 +100,7 @@
                 }
                 <span class="muted"> · sprawdzono {{ checkedAt(p.checkedAt) }}</span>
               </p>
+              }
               @if (trend(p.history); as t) {
                 <k-trend-line [trend]="t" />
               }

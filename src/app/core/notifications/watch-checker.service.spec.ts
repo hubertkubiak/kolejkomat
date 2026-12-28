@@ -10,6 +10,7 @@ import { parsePcus } from '../util/pcus';
 import { BackgroundSyncService } from './background-sync.service';
 import { NotificationPayload, NotificationsService } from './notifications.service';
 import { WatchCheckerService } from './watch-checker.service';
+import { HttpError } from '../api/request-queue';
 
 class MemoryKv {
   private m = new Map<string, unknown>();
@@ -158,6 +159,22 @@ describe('WatchCheckerService', () => {
     current = [result('a', 18)];
     await checker.checkSearch(repo.searches()[0]);
     expect(sent[0].title).toBe('Mama · Kardiolog: krótszy termin');
+  });
+
+  it('marks a watched place whose queue NFZ no longer publishes, and clears it when it is back', async () => {
+    const item = { ...mapQueue(SAMPLE_QUEUE), wait: parsePcus('40 dni') };
+    await repo.togglePlace(item);
+    const search = TestBed.inject(SearchService) as unknown as { queue: (id: string) => Promise<unknown> };
+    const original = search.queue;
+    search.queue = async () => {
+      throw new HttpError(400, 'Nieprawidłowa wartość atrybutu id', { errors: [{ 'error-code': 1200051 }] });
+    };
+    await checker.checkPlace(repo.places()[0]);
+    expect(repo.places()[0].gone).toBeGreaterThan(0);
+    expect(sent.length).toBe(0);
+    search.queue = original;
+    await checker.checkPlace(repo.places()[0]);
+    expect(repo.places()[0].gone).toBeNull();
   });
 
   it('notifies for a watched place when its forecast drops', async () => {

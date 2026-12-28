@@ -8,6 +8,10 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ### Dodane
 
+- **Zniknięta kolejka.** Gdy NFZ przestaje publikować kolejkę obserwowanej placówki (np. placówka zakończyła
+  umowę), Obserwowane i szczegóły placówki mówią to wprost: „NFZ nie publikuje już tej kolejki” z przyciskiem
+  „Szukaj: …” tego samego świadczenia w okolicy. Wcześniej sprawdzanie po cichu kończyło się błędem każdego
+  dnia. Gdy kolejka wróci, oznaczenie znika samo.
 - **Jedna kolejka na świadczenie.** Gdy zapisujesz „Mam termin”, a ta sama osoba ma już nadchodzącą wizytę
   na to samo świadczenie w innej placówce, aplikacja przypomina, że NFZ pozwala czekać tylko w jednej
   kolejce. Proponuje telefon do tamtej placówki, żeby się wypisać, i usunięcie tamtej wizyty z aplikacji.

@@ -272,7 +272,7 @@ magick -background none RSVG:docs/store/play-icon.svg -resize 512x512 -strip PNG
 
 ## Testy
 
-- **Testy jednostkowe (157)** obejmują całą logikę poza UI: parser PCUS, normalizację i obcinanie końcówek, silnik
+- **Testy jednostkowe (160)** obejmują całą logikę poza UI: parser PCUS, normalizację i obcinanie końcówek, silnik
   wyszukiwania (frazy z kryteriów akceptacji), formatowanie nazw i telefonów, mapowanie DTO, promień i województwa,
   sortowanie i filtry (w tym przesuwanie nieaktualnych prognoz), wyszukiwanie placówki po nazwie (grupowanie, zawężanie, skróty nazw, podpowiedź o polskich literach), kolejkę zapytań (współbieżność, ponawianie), reguły spadku, sprawdzanie obserwowanych
   (w tym punkt odniesienia dla powolnego spadku i debugowe „symuluj spadek”), stan sprawdzania w tle, reguły prośby o ocenę, kolejkę podpowiedzi przy pierwszym użyciu, dopasowanie e-Rejestracji, porównanie „Czy warto dojechać?”, historię i trend kolejki, tryb opiekuna, wyszukiwanie głosem w przeglądarce oraz polskie etykiety komponentów Ionic.
