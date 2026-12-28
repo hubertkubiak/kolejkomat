@@ -52,6 +52,13 @@ describe('Kolejkomat', () => {
     cy.get('k-place-card').should('have.length', 1).invoke('text').should('match', /poradnia okulistyczna/i);
   });
 
+  it('also searches the official name of an abbreviation (MSWiA)', () => {
+    cy.visitApp('/facility?q=MSWiA');
+    cy.get('[data-cy=facility-expansions]').should('contain', 'Spraw Wewnętrznych i Administracji');
+    cy.get('[data-cy=facility-count]').should('contain', '2 placówki');
+    cy.get('[data-cy=facility-groups] ion-item').should('have.length', 2).invoke('text').should('match', /Państwowy Instytut Medyczny/i);
+  });
+
   it('hints at Polish letters when a facility is not found', () => {
     cy.visitApp('/facility?q=bielanski');
     cy.wait('@queues');

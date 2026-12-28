@@ -6,6 +6,14 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ## [Nieopublikowane]
 
+### Poprawione
+
+- Wyszukiwanie placówki rozumie popularne skróty. NFZ zapisuje placówki pod pełnymi nazwami, więc np. „MSWiA”
+  znajdowało tylko szpital w Otwocku, a pomijało Państwowy Instytut Medyczny MSWiA w Warszawie. Teraz skróty
+  takie jak MSWiA, CZD, WIM, CSK, UCK, SPSK, USK, IMiD czy ICZMP są wyszukiwane także pod pełną nazwą, a ekran
+  pokazuje, pod jaką. Cotygodniowe CI sprawdza, czy pełne nazwy nadal znajdują placówki w NFZ.
+- Duże szpitale nie są już ucinane: wyszukiwanie placówki pobiera do 400 kolejek zamiast 200.
+
 ## [1.3.0] – 2026-12-28
 
 ### Dodane

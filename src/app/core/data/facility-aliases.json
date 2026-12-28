@@ -1,0 +1,23 @@
+{
+  "_comment": "Popular abbreviations of facility names. NFZ registers providers under full names, and the API matches `provider` as a literal fragment, so 'MSWiA' does not find 'Państwowy Instytut Medyczny Ministerstwa Spraw Wewnętrznych i Administracji'. `keys` are normalised (lower case, no diacritics); `expansion` is a fragment of the official NFZ name; `checkProvince` is where scripts/validate-synonyms.mjs checks that the expansion still finds queues.",
+  "aliases": [
+    { "keys": ["mswia", "msw"], "expansion": "SPRAW WEWNĘTRZNYCH I ADMINISTRACJI", "checkProvince": "07" },
+    { "keys": ["wim"], "expansion": "WOJSKOWY INSTYTUT MEDYCZNY", "checkProvince": "07" },
+    { "keys": ["czd", "ipczd"], "expansion": "CENTRUM ZDROWIA DZIECKA", "checkProvince": "07" },
+    { "keys": ["csk"], "expansion": "CENTRALNY SZPITAL KLINICZNY", "checkProvince": "05" },
+    { "keys": ["uck"], "expansion": "UNIWERSYTECKIE CENTRUM KLINICZNE", "checkProvince": "11" },
+    { "keys": ["spsk"], "expansion": "SAMODZIELNY PUBLICZNY SZPITAL KLINICZNY", "checkProvince": "07" },
+    { "keys": ["usk"], "expansion": "UNIWERSYTECKI SZPITAL KLINICZNY", "checkProvince": "01" },
+    { "keys": ["usd"], "expansion": "UNIWERSYTECKI SZPITAL DZIECIĘCY", "checkProvince": "06" },
+    { "keys": ["wss"], "expansion": "WOJEWÓDZKI SZPITAL SPECJALISTYCZNY", "checkProvince": "05" },
+    { "keys": ["wsz"], "expansion": "WOJEWÓDZKI SZPITAL ZESPOLONY", "checkProvince": "14" },
+    { "keys": ["wum"], "expansion": "WARSZAWSKIEGO UNIWERSYTETU MEDYCZNEGO", "checkProvince": "07" },
+    { "keys": ["imid"], "expansion": "INSTYTUT MATKI I DZIECKA", "checkProvince": "07" },
+    { "keys": ["iczmp"], "expansion": "INSTYTUT CENTRUM ZDROWIA MATKI POLKI", "checkProvince": "05" },
+    { "keys": ["nio", "coi"], "expansion": "NARODOWY INSTYTUT ONKOLOGII", "checkProvince": "07" },
+    { "keys": ["ihit"], "expansion": "INSTYTUT HEMATOLOGII I TRANSFUZJOLOGII", "checkProvince": "07" },
+    { "keys": ["ipin"], "expansion": "INSTYTUT PSYCHIATRII I NEUROLOGII", "checkProvince": "07" },
+    { "keys": ["igichp"], "expansion": "INSTYTUT GRUŹLICY I CHORÓB PŁUC", "checkProvince": "07" },
+    { "keys": ["nigrir"], "expansion": "NARODOWY INSTYTUT GERIATRII, REUMATOLOGII I REHABILITACJI", "checkProvince": "07" }
+  ]
+}

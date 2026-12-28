@@ -60,6 +60,16 @@ Cypress.Commands.add('stubNfz', () => {
       // search by facility name: one hospital with three clinics
       const h = 'SZPITAL BIELAŃSKI IM.KS.JERZEGO POPIEŁUSZKI SPZOZ';
       const name = String(req.query['provider']).toLowerCase();
+      if (name === 'mswia' || name === 'spraw wewnętrznych i administracji') {
+        // the abbreviation finds only Otwock; the official name finds the Warsaw institute
+        const provider =
+          name === 'mswia'
+            ? 'SAMODZIELNY PUBLICZNY ZAKŁAD OPIEKI ZDROWOTNEJ SZPITAL SPECJALISTYCZNY MSWIA W OTWOCKU'
+            : 'PAŃSTWOWY INSTYTUT MEDYCZNY MINISTERSTWA SPRAW WEWNĘTRZNYCH I ADMINISTRACJI';
+        const q = queue(name === 'mswia' ? 'm-otwock' : 'm-warszawa', 'PORADNIA NEUROLOGICZNA', '20 dni', 52.2, 21.0, provider);
+        req.reply({ meta: { count: 1, page: 1, limit: 25 }, links: { next: null }, data: [q] });
+        return;
+      }
       const data = 'szpital bielański'.includes(name) || name.includes('bielański')
         ? [
             queue('f-neuro', 'PORADNIA NEUROLOGICZNA', '30 dni', 52.29, 20.95, h),
