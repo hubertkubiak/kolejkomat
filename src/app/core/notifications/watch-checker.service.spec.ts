@@ -141,6 +141,16 @@ describe('WatchCheckerService', () => {
     expect(repo.places()[0].refDays).toBe(12);
   });
 
+  it('records the history of checks for the trend', async () => {
+    current = [result('a', 45)];
+    const w = await repo.addSearch(query, null);
+    await checker.checkSearch(w);
+    expect(repo.searches()[0].history?.map((p) => p.days)).toEqual([45]);
+    current = [result('a', 30)];
+    await checker.checkSearch(repo.searches()[0]); // same day: replaces the point
+    expect(repo.searches()[0].history?.map((p) => p.days)).toEqual([30]);
+  });
+
   it('notifies for a watched place when its forecast drops', async () => {
     const item = { ...mapQueue(SAMPLE_QUEUE), wait: parsePcus('40 dni') };
     await repo.togglePlace(item);

@@ -90,6 +90,9 @@
                 }
                 <span class="muted"> · sprawdzono {{ checkedAt(p.checkedAt) }}</span>
               </p>
+              @if (trend(p.history); as t) {
+                <k-trend-line [trend]="t" />
+              }
               @if (debug()) {
                 <ion-button size="small" fill="outline" color="medium" (click)="simulatePlace(p, $event)">Debug: symuluj spadek</ion-button>
               }
@@ -120,6 +123,9 @@
                 }
                 <span class="muted"> · sprawdzono {{ checkedAt(w.last?.at) }}</span>
               </p>
+              @if (trend(w.history); as t) {
+                <k-trend-line [trend]="t" />
+              }
               @if (w.last?.placeName) {
                 <button type="button" class="best" (click)="openBest(w, $event)">Najszybciej: {{ w.last!.placeName }}</button>
               }

@@ -1,4 +1,5 @@
 import { Injectable, inject } from '@angular/core';
+import { HistoryPoint } from './history';
 import { QueueItem, SearchQuery } from '../domain/models';
 import { KvStore } from '../platform/kv-store';
 import { ListStore } from './list-store';
@@ -25,6 +26,8 @@ export interface WatchedSearch {
   coords?: Record<string, [number, number]>;
   /** Wait a drop is measured against (see nextReference); missing in watches saved before 1.3.1. */
   refDays?: number | null;
+  /** Daily shortest waits, for the trend (see history.ts). */
+  history?: HistoryPoint[];
 }
 
 export interface WatchedPlace {
@@ -36,6 +39,8 @@ export interface WatchedPlace {
   checkedAt: number | null;
   /** Wait a drop is measured against (see nextReference); missing in watches saved before 1.3.1. */
   refDays?: number | null;
+  /** Daily waits, for the trend (see history.ts). */
+  history?: HistoryPoint[];
 }
 
 export class WatchLimitError extends Error {}
@@ -69,7 +74,15 @@ export class WatchesRepository {
     const existing = this.searches().find((w) => w.id === id);
     if (existing) return existing;
     if (this.searches().length >= MAX_WATCHES) throw new WatchLimitError(`Możesz obserwować maksymalnie ${MAX_WATCHES} wyszukiwań.`);
-    const w: WatchedSearch = { id, query, createdAt: Date.now(), last: initial, previous: null, refDays: initial?.days ?? null };
+    const w: WatchedSearch = {
+      id,
+      query,
+      createdAt: Date.now(),
+      last: initial,
+      previous: null,
+      refDays: initial?.days ?? null,
+      history: initial ? [{ at: initial.at, days: initial.days }] : [],
+    };
     await this.searchStore.update((l) => [w, ...l]);
     return w;
   }
@@ -103,6 +116,7 @@ export class WatchesRepository {
       previousDays: null,
       checkedAt: Date.now(),
       refDays: item.wait.days,
+      history: [{ at: Date.now(), days: item.wait.days }],
     };
     await this.placeStore.update((l) => [p, ...l]);
     return true;
