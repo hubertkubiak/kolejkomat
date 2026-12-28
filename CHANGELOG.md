@@ -23,6 +23,9 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ### Dodane
 
+- **Historia i trend kolejki.** Aplikacja zapamiętuje wyniki codziennych sprawdzeń obserwowanych wyszukiwań
+  i placówek (do 90 dni) i pokazuje trend: „Od 3 tygodni krócej o 28 dni”, mały wykres oraz rozwijaną
+  tabelę „Historia sprawdzeń”. NFZ podaje tylko stan na dziś.
 - **„Czy warto dojechać?”** Nad wynikami karta porównuje najbliższą placówkę z najszybszą, a gdy jest,
   także z kompromisem po drodze, np. „Jadąc 43 km dalej, dostaniesz się ok. 4 miesiące wcześniej”.
   Pojawia się tylko wtedy, gdy zysk jest wyraźny, i bierze pod uwagę tylko aktualne prognozy.
