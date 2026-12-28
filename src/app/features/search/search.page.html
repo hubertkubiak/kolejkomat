@@ -13,7 +13,7 @@
   <div class="page-narrow">
     <h1 class="hero">Gdzie najszybciej dostaniesz się do&nbsp;specjalisty na&nbsp;NFZ?</h1>
 
-    <form role="search" (submit)="$event.preventDefault(); submit()">
+    <form role="search" class="search-row" (submit)="$event.preventDefault(); submit()">
       <ion-searchbar
         class="big-search"
         data-cy="search-input"
@@ -26,6 +26,19 @@
         aria-label="Czego szukasz?"
         show-clear-button="focus"
       />
+      @if (voice()) {
+        <button
+          type="button"
+          class="mic"
+          [class.listening]="listening()"
+          (click)="speak()"
+          [disabled]="listening()"
+          [attr.aria-label]="listening() ? 'Słucham…' : 'Powiedz, czego szukasz'"
+          data-cy="voice-search"
+        >
+          <ion-icon name="mic-outline" aria-hidden="true" />
+        </button>
+      }
     </form>
 
     @if (term().length >= 2) {

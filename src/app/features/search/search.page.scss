@@ -119,3 +119,51 @@
   color: var(--k-muted);
   margin-right: 2px;
 }
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+
+  .big-search {
+    flex: 1;
+  }
+}
+
+.mic {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: var(--k-surface);
+  box-shadow: var(--k-shadow);
+  color: var(--ion-color-primary);
+  font-size: 1.6rem;
+
+  &:focus-visible {
+    outline: 3px solid var(--ion-color-primary);
+    outline-offset: 2px;
+  }
+
+  &.listening {
+    color: var(--ion-color-primary-contrast);
+    background: var(--ion-color-primary);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mic.listening ion-icon {
+    animation: k-pulse 1s ease-in-out infinite;
+  }
+}
+
+@keyframes k-pulse {
+  50% {
+    transform: scale(1.18);
+  }
+}

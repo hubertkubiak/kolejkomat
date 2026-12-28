@@ -33,6 +33,12 @@ describe('Kolejkomat', () => {
     cy.contains('Dermatolog');
   });
 
+  it('voice search puts what was said into the box with its suggestions', () => {
+    cy.visitApp('/tabs/search', { speech: 'lekarz od oczu' });
+    cy.get('[data-cy=voice-search]').click();
+    cy.get('[data-cy=suggestions] ion-item').first().should('contain', 'Okulista');
+  });
+
   it('finds an inflected form: "kardiologa" (acceptance)', () => {
     cy.visitApp('/tabs/search');
     cy.get('[data-cy=search-input] input').type('kardiologa');
