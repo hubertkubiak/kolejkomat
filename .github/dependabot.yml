@@ -13,6 +13,11 @@ updates:
     commit-message:
       prefix: "chore(deps)"
       prefix-development: "chore(deps-dev)"
+    ignore:
+      # Angular pins its supported TypeScript range; a new TypeScript major waits
+      # for the Angular major that supports it (TypeScript 7 fails with Angular 22).
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     groups:
       angular:
         patterns: ["@angular/*", "@angular-devkit/*", "angular-eslint"]
