@@ -110,9 +110,34 @@ function hashId(s) {
 
 function getJson(path) {
   return fetch(BASE + path, { method: 'GET', headers: { Accept: 'application/json', 'User-Agent': UA } }).then(function (r) {
-    if (r.status >= 400) throw new Error('HTTP ' + r.status);
+    if (r.status >= 400) {
+      return r
+        .json()
+        .catch(function () {
+          return null;
+        })
+        .then(function (body) {
+          var err = new Error('HTTP ' + r.status);
+          err.status = r.status;
+          err.body = body;
+          throw err;
+        });
+    }
     return r.json();
   });
+}
+
+/** Same rule as isQueueGone() in request-queue.ts: NFZ code 1200051 ("no such id") or 404. */
+function isQueueGone(e) {
+  if (!e || !e.status) return false;
+  if (e.status === 404) return true;
+  var errors = (e.body && e.body.errors) || [];
+  return (
+    e.status === 400 &&
+    errors.some(function (x) {
+      return x && x['error-code'] === 1200051;
+    })
+  );
 }
 
 function sleep(ms) {
@@ -219,7 +244,11 @@ async function checkPlace(p, cfg, state, notifications) {
       history: addHistoryPoint(state.places[p.id] ? state.places[p.id].history : [], { at: Date.now(), days: days }),
     };
   } catch (e) {
-    /* offline or API error — try next time */
+    // the queue is no longer published: the app shows it on the watch; otherwise offline/API error, try next time
+    if (isQueueGone(e)) {
+      var old = state.places[p.id] || {};
+      state.places[p.id] = { at: Date.now(), days: old.days !== undefined ? old.days : p.lastDays, refDays: old.refDays, history: old.history || [], gone: true };
+    }
   }
   await sleep(400);
 }

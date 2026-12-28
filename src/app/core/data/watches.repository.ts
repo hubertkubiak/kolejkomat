@@ -43,6 +43,8 @@ export interface WatchedPlace {
   history?: HistoryPoint[];
   /** Caregiver mode: whom the place is watched for; absent = the user. */
   forWhom?: PersonRef | null;
+  /** When NFZ stopped publishing this queue (it may come back); absent while it is published. */
+  gone?: number | null;
 }
 
 export class WatchLimitError extends Error {}

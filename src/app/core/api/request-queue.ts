@@ -14,6 +14,17 @@ export class HttpError extends Error {
   }
 }
 
+/** NFZ "Nieprawidłowa wartość atrybutu id – W systemie nie istnieje pozycja o wskazanym id". */
+export const QUEUE_NOT_FOUND_CODE = 1200051;
+
+/** The queue is no longer published: NFZ answers 400 with code 1200051 (or 404). */
+export function isQueueGone(e: unknown): boolean {
+  if (!(e instanceof HttpError)) return false;
+  if (e.status === 404) return true;
+  const errors = (e.body as { errors?: { 'error-code'?: number }[] } | undefined)?.errors;
+  return e.status === 400 && !!errors?.some((x) => x['error-code'] === QUEUE_NOT_FOUND_CODE);
+}
+
 export class OfflineError extends Error {
   constructor(message = 'Brak połączenia z internetem') {
     super(message);

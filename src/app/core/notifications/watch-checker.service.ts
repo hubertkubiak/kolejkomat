@@ -7,6 +7,7 @@ import { SettingsService } from '../data/settings.service';
 import { WatchCheck, WatchedPlace, WatchedSearch, WatchesRepository } from '../data/watches.repository';
 import { KvStore } from '../platform/kv-store';
 import { BackgroundSyncService } from './background-sync.service';
+import { isQueueGone } from '../api/request-queue';
 import { addHistoryPoint, mergeHistory } from '../data/history';
 import { forWhomLabel } from '../data/people';
 import { compareSnapshots, nextReference, significantDrop } from './compare';
@@ -105,6 +106,7 @@ export class WatchCheckerService {
           lastDays: r.days,
           checkedAt: r.at,
           history: mergeHistory(p.history, r.history),
+          gone: r.gone ? (p.gone ?? r.at) : null,
           ...(r.refDays !== undefined ? { refDays: r.refDays } : {}),
         });
       }
@@ -139,7 +141,15 @@ export class WatchCheckerService {
   }
 
   async checkPlace(p: WatchedPlace, force = false): Promise<void> {
-    const { item, offline } = await this.search.queue(p.id, force);
+    let fetched: Awaited<ReturnType<SearchService['queue']>>;
+    try {
+      fetched = await this.search.queue(p.id, force);
+    } catch (e) {
+      // NFZ no longer publishes the queue: say so on the watch instead of failing every day
+      if (isQueueGone(e)) await this.repo.updatePlace(p.id, { gone: p.gone ?? Date.now(), checkedAt: Date.now() });
+      return;
+    }
+    const { item, offline } = fetched;
     if (offline) return;
     const days = item.wait.days;
     const ref = referenceOf(p.refDays, p.lastDays);
@@ -159,6 +169,7 @@ export class WatchCheckerService {
       checkedAt: Date.now(),
       refDays: nextReference(ref, days, notify),
       history: addHistoryPoint(p.history, { at: Date.now(), days }),
+      gone: null,
     });
   }
 
