@@ -13,6 +13,13 @@ describe('Kolejkomat', () => {
     cy.contains('Popularne');
   });
 
+  it('shows the app logo next to the title', () => {
+    cy.visitApp('/tabs/search');
+    cy.get('[data-cy=app-logo]')
+      .should('be.visible')
+      .and(($img) => expect(($img[0] as HTMLImageElement).naturalWidth).to.be.greaterThan(0));
+  });
+
   it('suggests MRI for "rezonans kolana" and "mri" (acceptance)', () => {
     cy.visitApp('/tabs/search');
     cy.get('[data-cy=search-input] input').type('rezonans kolana');
