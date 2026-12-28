@@ -6,6 +6,8 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ## [Nieopublikowane]
 
+## [1.4.1] – 2026-12-29
+
 ### Dodane
 
 - **Zniknięta kolejka.** Gdy NFZ przestaje publikować kolejkę obserwowanej placówki (np. placówka zakończyła
