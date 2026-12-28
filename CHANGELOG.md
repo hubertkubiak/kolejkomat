@@ -6,6 +6,8 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ## [Nieopublikowane]
 
+## [1.3.0] – 2026-12-28
+
 ### Dodane
 
 - **Wyszukiwanie konkretnej placówki.** Na ekranie głównym jest karta „Konkretna przychodnia lub szpital”,
@@ -20,6 +22,10 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 - Lista specjalistów bez skierowania sprawdzona z pacjent.gov.pl (stan na 12.06.2026). Doszli **psycholog**
   i **lekarz medycyny sportowej**, a ich poradnie mają teraz znaczek „bez skierowania”. Okulista i dermatolog
   nadal wymagają skierowania. Ekran „Jak to działa” podaje datę sprawdzenia, źródło i numer infolinii NFZ.
+- Mapa korzysta z nowej wersji biblioteki grupującej pinezki (leaflet.markercluster 2). Czytnik ekranu
+  odczytuje grupę po polsku, np. „3 placówki – przybliż mapę, aby zobaczyć”.
+- „Zgłoś problem lub pomysł” w Ustawieniach otwiera formularz zgłoszenia po polsku.
+- Aktualizacje bibliotek: Capacitor 9.2.1, Ionic 9.1.2, Kotlin i kompilator Compose 2.5, Gradle 9.9.
 
 ## [1.2.0] – 2026-12-20
 
