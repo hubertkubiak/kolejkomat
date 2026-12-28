@@ -26,6 +26,9 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ### Dodane
 
+- **Wyszukiwanie głosem.** Mikrofon obok pola wyszukiwania otwiera systemowe okno „Mów teraz” po polsku,
+  a powiedziane słowa trafiają do pola razem z podpowiedziami. Aplikacja nie prosi o dostęp do mikrofonu:
+  nagrywa usługa mowy telefonu, Kolejkomat dostaje tylko tekst.
 - **Tryb opiekuna („Szukam też dla bliskich”).** W Ustawieniach dodajesz bliskie osoby, np. „Mama”, z ich
   miejscowością. Na ekranie wyszukiwania wybierasz „Dla kogo”: wyszukiwanie dla Mamy liczy odległości od jej
   miejscowości, obserwowane i zapisane wizyty są podpisane, a powiadomienia brzmią np. „Mama · Neurolog:

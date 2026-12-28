@@ -53,6 +53,7 @@ Istniejące aplikacje każą wpisywać urzędowe nazwy świadczeń i czytać tab
 |---|---|
 | 🔎 **Wyszukiwanie zwykłymi słowami** | 144 ręcznie przygotowane wpisy synonimów + wyszukiwanie przybliżone w pełnym słowniku NFZ; radzi sobie z odmianą, brakiem polskich znaków i literówkami. Najpierw przyjazna nazwa, urzędowa nazwa NFZ drobnym drukiem. |
 | 🏥 **Konkretna placówka** | Wpisz nazwę przychodni lub szpitala (np. „Bielański”, „Medicover”), wybierz województwo i zobacz wszystkie jej kolejki od najkrótszej. W jednej placówce zawęzisz listę zwykłym słowem („ortopeda”). Skróty takie jak MSWiA, CZD czy WIM szukamy też pod pełną nazwą z rejestru NFZ. NFZ nie publikuje nazwisk lekarzy, więc lekarza szuka się przez placówkę, w której przyjmuje. |
+| 🎤 **Wyszukiwanie głosem** | Mikrofon obok pola wyszukiwania otwiera systemowe okno „Mów teraz” po polsku; powiedziane słowa trafiają do pola razem z podpowiedziami („lekarz od oczu” → Okulista). Aplikacja nie prosi o dostęp do mikrofonu – nagrywa usługa mowy telefonu, a Kolejkomat dostaje tylko tekst. Przycisk pojawia się tylko tam, gdzie rozpoznawanie mowy działa. |
 | 👶 **Dla dziecka / pilne** | „Dla dziecka” podmienia świadczenia na dziecięce i filtruje po wieku (`benefitForChildren_*`); „Pilne” przełącza na skierowania pilne (`case=2`) i wyjaśnia, czego to wymaga. |
 | 📍 **Twoja okolica** | GPS albo miejscowość ze słownika NFZ; promień 10/25/50/100 km, całe województwo lub cała Polska. |
 | 📋 **Wyniki** | Sortowanie: najszybciej / najbliżej / najmniej czekających; filtry: maksymalny czas, winda, podjazd, parking, toaleta dla niepełnosprawnych, tylko z telefonem; oznaczenie „bez skierowania”. |
@@ -271,13 +272,13 @@ magick -background none RSVG:docs/store/play-icon.svg -resize 512x512 -strip PNG
 
 ## Testy
 
-- **Testy jednostkowe (145)** obejmują całą logikę poza UI: parser PCUS, normalizację i obcinanie końcówek, silnik
+- **Testy jednostkowe (147)** obejmują całą logikę poza UI: parser PCUS, normalizację i obcinanie końcówek, silnik
   wyszukiwania (frazy z kryteriów akceptacji), formatowanie nazw i telefonów, mapowanie DTO, promień i województwa,
   sortowanie i filtry (w tym przesuwanie nieaktualnych prognoz), wyszukiwanie placówki po nazwie (grupowanie, zawężanie, skróty nazw, podpowiedź o polskich literach), kolejkę zapytań (współbieżność, ponawianie), reguły spadku, sprawdzanie obserwowanych
-  (w tym punkt odniesienia dla powolnego spadku i debugowe „symuluj spadek”), stan sprawdzania w tle, reguły prośby o ocenę, kolejkę podpowiedzi przy pierwszym użyciu, dopasowanie e-Rejestracji, porównanie „Czy warto dojechać?”, historię i trend kolejki, tryb opiekuna oraz polskie etykiety komponentów Ionic.
+  (w tym punkt odniesienia dla powolnego spadku i debugowe „symuluj spadek”), stan sprawdzania w tle, reguły prośby o ocenę, kolejkę podpowiedzi przy pierwszym użyciu, dopasowanie e-Rejestracji, porównanie „Czy warto dojechać?”, historię i trend kolejki, tryb opiekuna, wyszukiwanie głosem w przeglądarce oraz polskie etykiety komponentów Ionic.
 - **E2E (Cypress)** uruchamia prawdziwą aplikację w rozmiarze telefonu z zaślepionym API NFZ: onboarding, podpowiedzi
   dla MRI i odmiany, sortowanie z nieczytelnym PCUS na końcu, oznaczenie starych danych, filtrowanie po promieniu,
-  szczegóły ze ściągą „Zanim zadzwonisz”, wyszukiwanie placówki po nazwie, przewodnik po e-Rejestracji, podpowiedzi przy pierwszym użyciu, tryb opiekuna, ulubione,
+  szczegóły ze ściągą „Zanim zadzwonisz”, wyszukiwanie placówki po nazwie, przewodnik po e-Rejestracji, podpowiedzi przy pierwszym użyciu, tryb opiekuna, wyszukiwanie głosem, ulubione,
   obserwowane i stan offline „dane z pamięci”.
 - **CI (GitHub Actions)**: lint, testy i build · walidacja synonimów i skrótów nazw placówek na prawdziwym API (także co tydzień, by wyłapać
   zmienione nazwy świadczeń) · Cypress · APK debug i AAB release jako artefakty.
@@ -305,7 +306,8 @@ Aplikacja nie zbiera ani nie udostępnia żadnych danych. Ulubione, obserwowane,
 tylko w telefonie. Lokalizacja jest opcjonalna i przybliżona, służy w telefonie do liczenia odległości i **nigdy nie
 jest nigdzie wysyłana** (pozycja GPS nie jest nawet zamieniana na adres – wyświetla się jako „Moja lokalizacja”).
 Geokodowane są tylko adresy placówek i wybrana przez Ciebie miejscowość. Uprawnienia: internet, przybliżona
-lokalizacja, powiadomienia. Okno oceny w aplikacji obsługuje Google Play – aplikacja nie wie, czy i jak ją oceniono.
+lokalizacja, powiadomienia (bez mikrofonu: wyszukiwanie głosem nagrywa systemowa usługa mowy, a aplikacja dostaje
+tylko tekst). Okno oceny w aplikacji obsługuje Google Play – aplikacja nie wie, czy i jak ją oceniono.
 Pełna polityka: [`docs/privacy.html`](docs/privacy.html).
 
 ## Znane ograniczenia
