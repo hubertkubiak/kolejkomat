@@ -2,10 +2,11 @@ import { Injectable, inject, signal } from '@angular/core';
 import { SettingsService } from '../data/settings.service';
 
 /** First-use tips: few, short, about what a first-time (often older) user would miss. */
-export type TipId = 'search' | 'results-bell' | 'results-call' | 'details-appointment';
+export type TipId = 'search' | 'search-voice' | 'results-bell' | 'results-call' | 'details-appointment';
 
 export const TIP_TEXTS: Record<TipId, string> = {
   search: 'Wpisz zwykłymi słowami, czego szukasz, np. „lekarz od oczu” albo „rezonans kolana”.',
+  'search-voice': 'Wpisz albo powiedz (mikrofon obok), czego szukasz, np. „lekarz od oczu”.',
   'results-bell': 'Dotknij dzwonka, a powiadomimy Cię, gdy termin się skróci.',
   'results-call': 'Aplikacja nie umawia wizyt. Zadzwoń do rejestracji i zapisz się na termin.',
   'details-appointment': 'Masz już umówioną wizytę? Zapisz termin, a przypomnimy dzień wcześniej.',

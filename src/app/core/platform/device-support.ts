@@ -6,6 +6,25 @@ interface DeviceSupportPlugin {
   batteryStatus(): Promise<{ ignoringOptimizations: boolean }>;
   openAppSettings(): Promise<void>;
   requestReview(): Promise<void>;
+  speechAvailable(): Promise<{ available: boolean }>;
+  recognizeSpeech(options: { prompt: string }): Promise<{ text: string | null; alternatives: string[] }>;
+}
+
+/** The browser's Web Speech API (Chrome on a computer); Android's WebView does not have it. */
+interface WebSpeechRecognition {
+  lang: string;
+  interimResults: boolean;
+  maxAlternatives: number;
+  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onerror: ((e: unknown) => void) | null;
+  onend: (() => void) | null;
+  start(): void;
+}
+type WebSpeechCtor = new () => WebSpeechRecognition;
+
+function webSpeech(): WebSpeechCtor | null {
+  const w = globalThis as unknown as { SpeechRecognition?: WebSpeechCtor; webkitSpeechRecognition?: WebSpeechCtor };
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 const DeviceSupport = registerPlugin<DeviceSupportPlugin>('DeviceSupport');
 
@@ -40,5 +59,39 @@ export class DeviceSupportService {
   async requestReview(): Promise<void> {
     if (!this.native) return;
     await DeviceSupport.requestReview().catch(() => undefined);
+  }
+
+  /** Voice search is offered only where it works: a speech app on Android, or the Web Speech API. */
+  async speechAvailable(): Promise<boolean> {
+    if (!this.native) return !!webSpeech();
+    try {
+      return (await DeviceSupport.speechAvailable()).available;
+    } catch {
+      return false; // an older native build without the method
+    }
+  }
+
+  /** Listens once, in Polish; null when nothing was understood or the user cancelled. */
+  async recognizeSpeech(prompt = 'Powiedz, czego szukasz'): Promise<string | null> {
+    if (this.native) {
+      try {
+        return (await DeviceSupport.recognizeSpeech({ prompt })).text?.trim() || null;
+      } catch {
+        return null;
+      }
+    }
+    const Ctor = webSpeech();
+    if (!Ctor) return null;
+    return new Promise((resolve) => {
+      const r = new Ctor();
+      let text: string | null = null;
+      r.lang = 'pl-PL';
+      r.interimResults = false;
+      r.maxAlternatives = 1;
+      r.onresult = (e) => (text = e.results[0]?.[0]?.transcript?.trim() || null);
+      r.onerror = () => undefined;
+      r.onend = () => resolve(text);
+      r.start();
+    });
   }
 }

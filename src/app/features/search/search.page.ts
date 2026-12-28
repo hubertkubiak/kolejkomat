@@ -15,11 +15,13 @@ import {
   IonTitle,
   IonToolbar,
   ModalController,
+  ToastController,
 } from '@ionic/angular';
 import { BenefitsRepository } from '../../core/data/benefits.repository';
 import { CerRepository, cerOnlyEntryForTerm } from '../../core/data/cer';
 import { forWhomLabel } from '../../core/data/people';
 import { CoachService } from '../../core/platform/coach.service';
+import { DeviceSupportService } from '../../core/platform/device-support';
 import { RecentSearchesRepository, RecentSearch } from '../../core/data/recent-searches.repository';
 import { radiusLabel } from '../../core/data/results';
 import { SearchStore } from '../../core/data/search.store';
@@ -40,6 +42,8 @@ export class SearchPage {
   private readonly router = inject(Router);
   private readonly modal = inject(ModalController);
   private readonly actionSheet = inject(ActionSheetController);
+  private readonly toast = inject(ToastController);
+  private readonly device = inject(DeviceSupportService);
   private readonly benefits = inject(BenefitsRepository);
   private readonly recentRepo = inject(RecentSearchesRepository);
   private readonly settings = inject(SettingsService);
@@ -51,6 +55,9 @@ export class SearchPage {
   readonly term = signal('');
   readonly suggestions = signal<Suggestion[]>([]);
   readonly showUrgentInfo = signal(false);
+  /** voice search: offered only where speech recognition works */
+  readonly voice = signal(false);
+  readonly listening = signal(false);
   /** caregiver mode: the people to search for, besides the user */
   readonly people = computed(() => (this.settings.settings().caregiver ? this.settings.settings().people : []));
   readonly recent = this.recentRepo.recent;
@@ -67,6 +74,20 @@ export class SearchPage {
 
   constructor() {
     void this.cer.load();
+    void this.device.speechAvailable().then((ok) => this.voice.set(ok));
+  }
+
+  /** "Powiedz, czego szukasz": what was said goes into the box, with its suggestions. */
+  async speak(): Promise<void> {
+    this.listening.set(true);
+    const text = await this.device.recognizeSpeech('Powiedz, czego szukasz, np. „lekarz od oczu”');
+    this.listening.set(false);
+    if (!text) {
+      const t = await this.toast.create({ message: 'Nie usłyszeliśmy. Spróbuj jeszcze raz albo wpisz, czego szukasz.', duration: 3000, position: 'top' });
+      await t.present();
+      return;
+    }
+    this.onInput(text);
   }
 
   readonly popular = computed(() => (this.benefits.ready() ? this.benefits.engine.popular(12) : []));
@@ -81,7 +102,13 @@ export class SearchPage {
   });
 
   ionViewDidEnter(): void {
-    this.coach.offerWhenReady('search', this.host.nativeElement, 'ion-searchbar.big-search');
+    // one tip for the search box: with the microphone when voice search is offered
+    void this.device.speechAvailable().then((voice) => {
+      const seen = this.settings.settings().tipsSeen;
+      if (!seen.includes('search') && !seen.includes('search-voice')) {
+        this.coach.offerWhenReady(voice ? 'search-voice' : 'search', this.host.nativeElement, 'ion-searchbar.big-search');
+      }
+    });
   }
 
   ionViewWillLeave(): void {

@@ -54,7 +54,7 @@ declare global {
   namespace Cypress {
     interface Chainable {
       stubNfz(): Chainable<void>;
-      visitApp(path?: string, opts?: { onboarded?: boolean; tips?: boolean }): Chainable<void>;
+      visitApp(path?: string, opts?: { onboarded?: boolean; tips?: boolean; speech?: string }): Chainable<void>;
     }
   }
 }
@@ -118,6 +118,23 @@ Cypress.Commands.add('stubNfz', () => {
 Cypress.Commands.add('visitApp', (path = '/', opts = {}) => {
   cy.visit(path, {
     onBeforeLoad(win) {
+      // voice search: a fake Web Speech API that "hears" opts.speech (none = no microphone button)
+      const said = opts.speech;
+      const w = win as unknown as Record<string, unknown>;
+      delete w['webkitSpeechRecognition'];
+      delete w['SpeechRecognition'];
+      if (said) {
+        w['webkitSpeechRecognition'] = class {
+          onresult: ((e: unknown) => void) | null = null;
+          onend: (() => void) | null = null;
+          start() {
+            setTimeout(() => {
+              this.onresult?.({ results: [[{ transcript: said }]] });
+              this.onend?.();
+            }, 50);
+          }
+        };
+      }
       if (opts.onboarded !== false) {
         win.localStorage.setItem(
           'CapacitorStorage.settings.v1',
