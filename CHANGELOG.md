@@ -12,6 +12,8 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjon
 
 ### Poprawione
 
+- Przycisk okolicy na ekranie wyszukiwania („Warszawa · 25 km”) czytnik ekranu odczytuje jako przycisk
+  „Okolica: Warszawa · 25 km. Zmień”. Można go też otworzyć z klawiatury.
 - „Czy warto dojechać?” pokazuje się tylko wtedy, gdy wyraźnie szybciej jest **w innym mieście**. Placówka
   kilometr dalej w tym samym mieście (także w innej dzielnicy Warszawy, Krakowa, Łodzi, Wrocławia czy Poznania)
   nie jest powodem do karty. Porównanie liczy się od najszybszej placówki w Twoim mieście, a nie od
