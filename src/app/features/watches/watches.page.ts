@@ -1,4 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
+import { HistoryPoint, Trend, trendOf } from '../../core/data/history';
+import { TrendLineComponent } from '../../shared/trend-line.component';
 import { Router } from '@angular/router';
 import {
   AlertController,
@@ -35,7 +37,7 @@ import { WaitBadgeComponent } from '../../shared/wait-badge.component';
 
 @Component({
   selector: 'k-watches',
-  imports: [IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonIcon, IonContent, IonRefresher, IonRefresherContent, EmptyStateComponent, WaitBadgeComponent],
+  imports: [TrendLineComponent, IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonIcon, IonContent, IonRefresher, IonRefresherContent, EmptyStateComponent, WaitBadgeComponent],
   templateUrl: './watches.page.html',
   styleUrl: './watches.page.scss',
 })
@@ -100,6 +102,10 @@ export class WatchesPage {
 
   openDontKill(): void {
     this.actions.open(DONT_KILL_MY_APP_URL);
+  }
+
+  trend(history: HistoryPoint[] | undefined): Trend | null {
+    return trendOf(history);
   }
 
   waitOf(days: number | null | undefined) {
