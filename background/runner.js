@@ -59,6 +59,21 @@ function nextReference(ref, curr, notified) {
   return ref;
 }
 
+/** Same rule as addHistoryPoint() in history.ts: one point per calendar day, at most 90. */
+function addHistoryPoint(history, point) {
+  var d = new Date(point.at);
+  var key = d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
+  var rest = (history || []).filter(function (p) {
+    var q = new Date(p.at);
+    return q.getFullYear() + '-' + q.getMonth() + '-' + q.getDate() !== key;
+  });
+  rest.push(point);
+  rest.sort(function (a, b) {
+    return a.at - b.at;
+  });
+  return rest.slice(-90);
+}
+
 /** The stored reference, or the last check for watches saved before references existed. */
 function referenceOf(stored, fallbackDays) {
   return stored !== undefined ? stored : fallbackDays === undefined ? null : fallbackDays;
@@ -163,8 +178,10 @@ async function checkSearch(w, cfg, state, notifications) {
       extra: { route: '/place/' + best.id },
     });
   }
+  var oldHistory = state.searches[w.id] ? state.searches[w.id].history : [];
   state.searches[w.id] = {
     refDays: prev ? nextReference(ref, best.days, notified) : best.days,
+    history: addHistoryPoint(oldHistory, { at: Date.now(), days: best.days }),
     at: Date.now(),
     days: best.days,
     queueId: best.id,
@@ -195,7 +212,12 @@ async function checkPlace(p, cfg, state, notifications) {
         extra: { route: '/place/' + p.id },
       });
     }
-    state.places[p.id] = { at: Date.now(), days: days, refDays: nextReference(ref, days, notified) };
+    state.places[p.id] = {
+      at: Date.now(),
+      days: days,
+      refDays: nextReference(ref, days, notified),
+      history: addHistoryPoint(state.places[p.id] ? state.places[p.id].history : [], { at: Date.now(), days: days }),
+    };
   } catch (e) {
     /* offline or API error — try next time */
   }
@@ -212,12 +234,14 @@ addEventListener('syncConfig', function (resolve, reject, args) {
       var keepS = {};
       cfg.searches.forEach(function (w) {
         // the app just checked: its snapshot is the freshest baseline
-        if (w.last) keepS[w.id] = { at: Date.now(), days: w.last.days, queueId: w.last.queueId, queueIds: w.last.queueIds, refDays: w.refDays };
+        // background checks the app has not merged yet stay; merging twice is harmless (one point per day)
+        var oldS = state.searches[w.id] || {};
+        if (w.last) keepS[w.id] = { at: Date.now(), days: w.last.days, queueId: w.last.queueId, queueIds: w.last.queueIds, refDays: w.refDays, history: oldS.history || [] };
         else if (state.searches[w.id]) keepS[w.id] = state.searches[w.id];
       });
       var keepP = {};
       cfg.places.forEach(function (p) {
-        keepP[p.id] = { at: Date.now(), days: p.lastDays, refDays: p.refDays };
+        keepP[p.id] = { at: Date.now(), days: p.lastDays, refDays: p.refDays, history: (state.places[p.id] || {}).history || [] };
       });
       writeJson(STATE_KEY, { searches: keepS, places: keepP, lastRunAt: state.lastRunAt || null });
     }

@@ -7,6 +7,7 @@ import { SettingsService } from '../data/settings.service';
 import { WatchCheck, WatchedPlace, WatchedSearch, WatchesRepository } from '../data/watches.repository';
 import { KvStore } from '../platform/kv-store';
 import { BackgroundSyncService } from './background-sync.service';
+import { addHistoryPoint, mergeHistory } from '../data/history';
 import { compareSnapshots, nextReference, significantDrop } from './compare';
 import { hashId, NotificationsService } from './notifications.service';
 
@@ -87,7 +88,12 @@ export class WatchCheckerService {
       const r = state.searches?.[w.id];
       if (r && (!w.last || r.at > w.last.at)) {
         const snap: WatchCheck = { at: r.at, days: r.days, queueId: r.queueId, placeName: r.placeName ?? w.last?.placeName ?? null, queueIds: r.queueIds ?? [], count: r.count ?? 0 };
-        await this.repo.updateSearch(w.id, { previous: w.last, last: snap, ...(r.refDays !== undefined ? { refDays: r.refDays } : {}) });
+        await this.repo.updateSearch(w.id, {
+          previous: w.last,
+          last: snap,
+          history: mergeHistory(w.history, r.history),
+          ...(r.refDays !== undefined ? { refDays: r.refDays } : {}),
+        });
       }
     }
     for (const p of this.repo.places()) {
@@ -97,6 +103,7 @@ export class WatchCheckerService {
           previousDays: p.lastDays,
           lastDays: r.days,
           checkedAt: r.at,
+          history: mergeHistory(p.history, r.history),
           ...(r.refDays !== undefined ? { refDays: r.refDays } : {}),
         });
       }
@@ -125,6 +132,7 @@ export class WatchCheckerService {
       last: snap,
       coords: coordsMap(outcome.results),
       refDays: w.last ? nextReference(ref, snap.days, notify) : snap.days,
+      history: addHistoryPoint(w.history, { at: snap.at, days: snap.days }),
     });
     return snap;
   }
@@ -149,6 +157,7 @@ export class WatchCheckerService {
       lastDays: days,
       checkedAt: Date.now(),
       refDays: nextReference(ref, days, notify),
+      history: addHistoryPoint(p.history, { at: Date.now(), days }),
     });
   }
 

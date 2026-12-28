@@ -1,4 +1,5 @@
 import { Injectable, inject } from '@angular/core';
+import { HistoryPoint } from '../data/history';
 import { BackgroundRunner } from '@capacitor/background-runner';
 import { Capacitor } from '@capacitor/core';
 import { buildQuery, queuesParams } from '../api/nfz-api.service';
@@ -30,9 +31,18 @@ export interface RunnerConfig {
 export interface RunnerState {
   searches: Record<
     string,
-    { at: number; days: number | null; queueId: string | null; placeName?: string; queueIds: string[]; count?: number; refDays?: number | null }
+    {
+      at: number;
+      days: number | null;
+      queueId: string | null;
+      placeName?: string;
+      queueIds: string[];
+      count?: number;
+      refDays?: number | null;
+      history?: HistoryPoint[];
+    }
   >;
-  places: Record<string, { at: number; days: number | null; refDays?: number | null }>;
+  places: Record<string, { at: number; days: number | null; refDays?: number | null; history?: HistoryPoint[] }>;
   /** Last time the OS ran the daily task (set by runner.js). */
   lastRunAt?: number | null;
 }
